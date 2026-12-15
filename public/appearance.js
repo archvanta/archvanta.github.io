@@ -7,6 +7,6 @@ try {
   localStorage.setItem('archvanta:unified-preferences:v1','1');
  }
  const theme=localStorage.getItem('signal-ai:theme');const locale=localStorage.getItem('signal-ai:locale');
- document.documentElement.dataset.theme=theme==='light'?'light':'dark';
+ document.documentElement.dataset.theme=location.hash.indexOf('#/frontier')===0&&theme!=='light'?'dark':'light';
  document.documentElement.lang=locale==='fa'?'fa':'en';document.documentElement.dir=locale==='fa'?'rtl':'ltr';
 }catch{/* Storage is optional; the application has in-memory preferences. */}
