@@ -11,6 +11,7 @@ import { EditorialNav } from "./components/GlobalHeader";
 import { SiteHeader, SiteFooter } from "./site/SiteChrome";
 import "./site/site.css";
 import "./site/redesign.css";
+import './site/frontier-look.css';
 import { AccountToast } from "./components/account/AccountToast";
 import { Loading } from "./components/States";
 import { AccountProvider } from "./lib/account/AccountProvider";
