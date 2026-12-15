@@ -30,7 +30,7 @@ export const copy = {
     toLight: { en: 'Switch to light theme', fa: 'تم روشن' },
     toDark: { en: 'Switch to dark theme', fa: 'تم تیره' },
     lang: { en: 'فا', fa: 'EN' },
-    langLabel: { en: 'Switch language to Persian', fa: 'Switch language to English' },
+    langLabel: { en: 'Switch language to Persian', fa: 'تغییر زبان به انگلیسی' },
     home: { en: 'ARCHVANTA home', fa: 'صفحه اصلی ARCHVANTA' },
   },
   hero: {
@@ -313,7 +313,7 @@ export const practice = [
       en: 'Concept to drawing set: site reading, massing, plans, sections, façade systems and presentation boards.',
       fa: 'از ایده تا مجموعه نقشه: خوانش سایت، توده‌گذاری، پلان، برش، سیستم نما و شیت‌های ارائه.',
     },
-    tags: ['Revit', 'AutoCAD', 'SketchUp'],
+    tags: ['Revit', 'AutoCAD', 'SketchUp'] as (string | L)[],
   },
   {
     kind: 'technical' as const,
@@ -326,7 +326,11 @@ export const practice = [
       en: 'Client work in this field is shown without client, site or team details.',
       fa: 'کارهای کارفرمایی این حوزه بدون نام کارفرما، محل پروژه و اعضای تیم نمایش داده می‌شود.',
     },
-    tags: ['Retrofit', 'Zoning', 'Clearances'],
+    tags: [
+      { en: 'Retrofit', fa: 'بهسازی' },
+      { en: 'Zoning', fa: 'پهنه‌بندی' },
+      { en: 'Clearances', fa: 'فاصله‌های سرویس' },
+    ] as (string | L)[],
   },
   {
     kind: 'bim' as const,
@@ -335,7 +339,7 @@ export const practice = [
       en: 'Models built at true size, then read as cutaways, exploded axonometrics, renders and assembly sequences.',
       fa: 'مدل‌هایی با ابعاد واقعی که به‌صورت برش سه‌بعدی، اکسونومتریک انفجاری، رندر و توالی مونتاژ خوانده می‌شوند.',
     },
-    tags: ['Enscape', 'D5', '3ds Max', 'IFC / DXF'],
+    tags: ['Enscape', 'D5', '3ds Max', 'IFC / DXF'] as (string | L)[],
   },
   {
     kind: 'digital' as const,
@@ -344,7 +348,7 @@ export const practice = [
       en: 'Websites, data tools and object libraries for architects, built with AI agents as a disciplined team.',
       fa: 'وب‌سایت، ابزار داده و کتابخانهٔ آبجکت برای معماران، ساخته‌شده با عامل‌های هوش مصنوعی به‌عنوان یک تیم منظم.',
     },
-    tags: ['React', 'Three.js', 'GIS'],
+    tags: ['React', 'Three.js', 'GIS'] as (string | L)[],
   },
 ];
 

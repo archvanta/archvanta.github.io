@@ -161,12 +161,16 @@ html[lang='fa'] .sx-btn { font-family: var(--sx-fa); }
   inset-block-start: 0;
   z-index: 120;
   block-size: var(--sx-header);
-  background: color-mix(in srgb, var(--sx-bg) 82%, transparent);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  /* Nearly opaque: page text scrolling underneath must not read through the menu (AA contrast on any background). */
+  background: color-mix(in srgb, var(--sx-bg) 94%, transparent);
+  backdrop-filter: blur(20px) saturate(1.1);
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
   border-block-end: 1px solid var(--sx-line);
   color: var(--sx-ink);
   font-family: var(--sx-font);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sx-header { background: var(--sx-bg); }
 }
 .sx-header-in {
   block-size: 100%;

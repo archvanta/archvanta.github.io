@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useI18n } from '../lib/i18n';
-import { copy, pick, type Sheet } from './content';
+import { tr } from '../content/portfolio';
+import { copy, pick, projects, type Sheet } from './content';
 import { I } from './icons';
+import { formatNum, joinList } from '../lib/faText';
 
 interface View { s: number; x: number; y: number }
 const MIN = 0.05;
@@ -9,6 +11,13 @@ const MAX = 8;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 /** Parse a same-origin SVG drawing, drop anything executable, and expose its `data-layer` groups. */
+/** Second line of a sheet in the list: its kind (unless the title already says it) and its project. */
+function sheetSub(s: Sheet, locale: 'en' | 'fa'): string {
+  const kind = pick(s.kind, locale);
+  const proj = projects().find((p) => p.slug === s.project);
+  return joinList([pick(s.title, locale) === kind ? '' : kind, proj ? tr(proj.title, locale) : ''], locale);
+}
+
 export function sanitizeSvg(text: string): SVGSVGElement | null {
   const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
   const svg = doc.documentElement;
@@ -235,12 +244,12 @@ export function PlanViewer({
           )}
         </div>
         <div className="sx-stage-hud">
-          <span className="sx-chip">{pick(sheet.kind, locale)} · {sheet.id}</span>
+          <span className="sx-chip" data-sheet={sheet.id}>{pick(sheet.kind, locale)}</span>
           {!compact && <span className="sx-chip sx-hide-sm">{pick(t.hint, locale)}</span>}
         </div>
         <div className="sx-tools-bar" onPointerDown={(e) => e.stopPropagation()}>
           <button type="button" onClick={() => zoomAt(0.8)} aria-label={pick(t.zoomOut, locale)} title={pick(t.zoomOut, locale)}><I name="minus" /></button>
-          <span className="sx-zoom" aria-live="polite" data-testid="zoom-level">{Math.round(view.s * 100)}%</span>
+          <span className="sx-zoom" aria-live="polite" data-testid="zoom-level">{formatNum(Math.round(view.s * 100), locale)}{locale === 'fa' ? '٪' : '%'}</span>
           <button type="button" onClick={() => zoomAt(1.25)} aria-label={pick(t.zoomIn, locale)} title={pick(t.zoomIn, locale)}><I name="plus" /></button>
           <button type="button" onClick={() => fit()} aria-label={pick(t.fit, locale)} title={pick(t.fit, locale)}><I name="fit" /></button>
           <button type="button" onClick={() => setInk((v) => !v)} aria-pressed={ink} aria-label={pick(t.ink, locale)} title={pick(t.ink, locale)}><I name="ink" /></button>
@@ -249,7 +258,7 @@ export function PlanViewer({
       </div>
       <aside className="sx-sheets" aria-label={pick(t.sheets, locale)}>
         <header>
-          <span className="sx-mono sx-fa-ok">{pick(t.sheets, locale)} · {sheets.length}</span>
+          <span className="sx-mono sx-fa-ok">{pick(t.sheets, locale)} · {formatNum(sheets.length, locale)}</span>
           {title && <h3>{title}</h3>}
         </header>
         <ol>
@@ -259,7 +268,7 @@ export function PlanViewer({
                 <span className="sx-thumb"><img src={s.src} alt="" loading="lazy" decoding="async" /></span>
                 <span>
                   <strong>{pick(s.title, locale)}</strong>
-                  <small>{pick(s.kind, locale)} · {s.id}</small>
+                  <small data-sheet={s.id}>{sheetSub(s, locale)}</small>
                 </span>
               </button>
             </li>

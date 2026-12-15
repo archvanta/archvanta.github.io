@@ -12,8 +12,9 @@ const t = (en: string, fa: string): L => ({ en, fa });
 
 /** A generic plan diagram of the method: existing grid, zones, clearances. It depicts no real project. */
 function CapabilityDiagram() {
+  const { locale } = useI18n();
   return (
-    <svg viewBox="0 0 420 300" fill="none" stroke="currentColor" strokeWidth="1" role="img" aria-label="Abstract method diagram: grid, zones and clearances">
+    <svg viewBox="0 0 420 300" fill="none" stroke="currentColor" strokeWidth="1" role="img" aria-label={locale === 'fa' ? 'نمودار انتزاعی روش کار: شبکه، پهنه‌ها و فاصله‌های سرویس' : 'Abstract method diagram: grid, zones and clearances'}>
       <defs>
         <pattern id="sx-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" strokeWidth="0.6" opacity="0.45" />

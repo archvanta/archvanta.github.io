@@ -17,7 +17,8 @@
     "test:e2e": "playwright test",
     "check:media": "node scripts/check-work-media.mjs",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run check:media -- dist && npm run check:confidential",
-    "check:confidential": "node scripts/check-confidential.mjs public src"
+    "check:confidential": "node scripts/check-confidential.mjs public src",
+    "check:strings": "node scripts/find-hardcoded-en.mjs src/site"
   },
   "dependencies": {
     "@fontsource-variable/estedad": "^5.3.1",

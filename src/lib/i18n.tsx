@@ -5,7 +5,7 @@ import type { CategoryId, Locale, PickWindow, SectionId } from './types';
 const en = {
   brand: 'FRONTIER',
   tagline: 'News from the frontier of technology',
-  skipToContent: 'Skip to news',
+  skipToContent: 'Skip to content',
   nav_home: 'Home',
   nav_picks: 'Picks',
   nav_daily: 'Daily',
@@ -248,7 +248,7 @@ export type MessageKey = keyof typeof en;
 const fa: Record<MessageKey, string> = {
   brand: 'فرانتیر',
   tagline: 'خبر از مرز فناوری',
-  skipToContent: 'رفتن به اخبار',
+  skipToContent: 'رفتن به محتوا',
   nav_home: 'خانه',
   nav_picks: 'منتخب‌ها',
   nav_daily: 'روزانه',
