@@ -41,7 +41,10 @@ describe('Home', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getAllByRole('link', { name: /see the work/i })[0]).toHaveAttribute('href', '#/work');
     expect(container.querySelector('a[href^="mailto:"]')).not.toBeNull();
-    expect(container.querySelectorAll('img')).toHaveLength(0);
+    // the only image is Amin's own portrait, no project imagery
+    const imgs = [...container.querySelectorAll('img')];
+    expect(imgs).toHaveLength(1);
+    expect(imgs[0]!.getAttribute('src')).toMatch(/amin-cutout-studio\.webp$/);
     expect(container.textContent).not.toMatch(/@/);
     expect(screen.getByRole('heading', { level: 2, name: /nothing\s*assumed/i })).toBeInTheDocument();
   });

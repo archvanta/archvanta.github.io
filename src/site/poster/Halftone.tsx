@@ -33,8 +33,13 @@ const smooth = (a: number, b: number, v: number) => {
   return x * x * (3 - 2 * x);
 };
 
-/** Builds the two screens (ink: shadows, hair, shirt; orange: mid tones, skin, off register). */
-function buildDots(data: Uint8ClampedArray, W: number, H: number, pitch: number, dpr: number): Dot[] {
+/**
+ * Builds the two screens from a softened copy of the portrait (each dot reads the average tone
+ * of its cell, so the print is clean, not noisy):
+ * ink at 45 degrees carries hair, beard, shirt and shadows only; orange at 15 degrees carries the
+ * skin's mid tones, slightly off register. Highlights stay bare paper.
+ */
+function buildDots(tone: Uint8ClampedArray, alpha: Uint8ClampedArray, W: number, H: number, pitch: number, dpr: number): Dot[] {
   const dots: Dot[] = [];
   const diag = Math.hypot(W, H);
   const lattice = (angle: number, orange: boolean, ox: number, oy: number) => {
@@ -46,18 +51,17 @@ function buildDots(data: Uint8ClampedArray, W: number, H: number, pitch: number,
         const y = H / 2 + u * s + v * c;
         if (x < 0 || y < 0 || x >= W || y >= H) continue;
         const i = ((y | 0) * W + (x | 0)) * 4;
-        if (data[i + 3]! < 128) continue;
-        const lum = (0.299 * data[i]! + 0.587 * data[i + 1]! + 0.114 * data[i + 2]!) / 255;
-        const d = orange
-          ? Math.max(0, Math.min(1, (0.9 - lum) / 0.55)) * 0.78
-          : Math.max(0, Math.min(1, (0.66 - lum) / 0.58));
-        if (d < 0.04) continue;
-        dots.push({ x: x + ox, y: y + oy, r: pitch * 0.5 * Math.sqrt(d) * 1.12, orange, k: y / H });
+        if (alpha[i + 3]! < 150) continue;
+        const raw = (0.299 * tone[i]! + 0.587 * tone[i + 1]! + 0.114 * tone[i + 2]!) / 255;
+        // a gentle S-curve: deeper darks, cleaner highlights
+        const lum = smooth(0.06, 0.94, raw);
+        const d = orange ? smooth(0.97, 0.38, lum) * 0.72 : smooth(0.5, 0.08, lum);
+        if (d < 0.05) continue;
+        dots.push({ x: x + ox, y: y + oy, r: pitch * 0.53 * Math.sqrt(d), orange, k: y / H });
       }
     }
-    void dpr;
   };
-  lattice(Math.PI / 12, true, -1.6 * dpr, 1.6 * dpr);
+  lattice(Math.PI / 12, true, -1.2 * dpr, 1.2 * dpr);
   lattice(Math.PI / 4, false, 0, 0);
   return dots;
 }
@@ -135,7 +139,20 @@ export function Halftone({
       const o = off.getContext('2d', { willReadFrequently: true });
       if (!o) return;
       o.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
-      const data = o.getImageData(0, 0, W, H).data;
+      const alpha = o.getImageData(0, 0, W, H).data;
+      // the softened copy each dot samples (falls back to the sharp one where canvas filters are missing)
+      const soft = document.createElement('canvas');
+      soft.width = W;
+      soft.height = H;
+      const so = soft.getContext('2d', { willReadFrequently: true });
+      let tone = alpha;
+      if (so) {
+        so.fillStyle = PAPER;
+        so.fillRect(0, 0, W, H);
+        so.filter = `blur(${Math.max(1, cell * dpr * 0.42).toFixed(1)}px)`;
+        so.drawImage(off, 0, 0);
+        tone = so.getImageData(0, 0, W, H).data;
+      }
       // Paper silhouette under the dots so the cut-out hides what is behind it.
       sil = document.createElement('canvas');
       sil.width = W;
@@ -147,7 +164,7 @@ export function Halftone({
         s.fillStyle = PAPER;
         s.fillRect(0, 0, W, H);
       }
-      dots = buildDots(data, W, H, cell * dpr, dpr);
+      dots = buildDots(tone, alpha, W, H, cell * dpr, dpr);
     };
 
     loadPortrait()

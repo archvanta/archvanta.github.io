@@ -6,8 +6,8 @@ import { home } from '../poster/copy';
 import { Halftone } from '../poster/Halftone';
 import '../poster/poster.css';
 
-const HERO_CROP: [number, number, number, number] = [0, 0, 1, 1];
-const STATEMENT_CROP: [number, number, number, number] = [0.12, 0, 0.78, 0.5];
+const PORTRAIT = `${import.meta.env.BASE_URL}images/amin-cutout-studio.webp`;
+const STATEMENT_CROP: [number, number, number, number] = [0.1, 0, 0.8, 0.56];
 
 function Arr() {
   return <i className="pz-arr" aria-hidden="true" />;
@@ -119,7 +119,7 @@ function Hero() {
       </p>
 
       <div className="pz-figure">
-        <Halftone crop={HERO_CROP} cell={6} animate label={pick(h.portrait, locale)} />
+        <img src={PORTRAIT} alt={pick(h.portrait, locale)} width={1275} height={1682} fetchPriority="high" decoding="async" />
       </div>
 
       <DeskObjects />
@@ -162,7 +162,7 @@ function Statement() {
         {s.big.map((w, i) => <span key={i} className="pz-l">{pick(w, locale)}</span>)}
       </h2>
 
-      <Halftone crop={STATEMENT_CROP} cell={7} className="pz-figure2" label={pick(s.portrait, locale)} />
+      <Halftone crop={STATEMENT_CROP} cell={5} className="pz-figure2" label={pick(s.portrait, locale)} />
 
       <div className="pz-st-left">
         <p>
@@ -189,7 +189,6 @@ function What() {
   const w = home.what;
   return (
     <section className="pz-do" id="what" aria-labelledby="pz-h2d">
-      <svg className="pz-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="49" /></svg>
       <header className="pz-do-head">
         <h2 id="pz-h2d">{pick(w.title, locale)}</h2>
         <p className="pz-meta">{pick(w.meta, locale)}</p>
@@ -216,7 +215,6 @@ function Closer() {
   const c = home.contact;
   return (
     <section className="pz-contact" id="contact" aria-labelledby="pz-h2c">
-      <div className="pz-dots" aria-hidden="true" />
       <Meta cls="pz-m-tl" text={c.metaTl} />
       <Meta cls="pz-m-tr" text={c.metaTr} />
       <h2 id="pz-h2c" className="pz-close">

@@ -341,8 +341,10 @@ test("home is the poster: one h1, hero portrait, four screens, no project work",
   await page.goto("/#/");
   await expect(page.locator("main h1")).toHaveCount(1);
   await expect(page.locator("main h1")).toContainText("Amin Sadeghi");
-  await expect(page.locator("canvas[role=img]")).toHaveCount(2);
-  await expect(page.locator("main img")).toHaveCount(0);
+  // hero: Amin's real photo; statement: the halftone print of it. No project imagery anywhere.
+  await expect(page.locator(".pz-figure img")).toHaveCount(1);
+  await expect(page.locator("main img")).toHaveCount(1);
+  await expect(page.locator("canvas[role=img]")).toHaveCount(1);
   await expect(page.getByTestId("plan-viewer")).toHaveCount(0);
   for (const id of ["top", "statement", "what", "contact"]) await expect(page.locator("#" + id)).toBeAttached();
   await expect(page.locator("main")).not.toContainText("@");

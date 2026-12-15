@@ -88,7 +88,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
             type="button"
             className="sx-lang"
             onClick={() => setLocale(locale === 'en' ? 'fa' : 'en')}
-            aria-label={pick(shell.langLabel, locale)}
+            aria-label={`EN / فا, ${pick(shell.langLabel, locale)}`}
           >
             <span className={locale === 'en' ? 'is-on' : undefined} lang="en" aria-hidden="true">EN</span>
             <span className="pz-sep" aria-hidden="true">/</span>

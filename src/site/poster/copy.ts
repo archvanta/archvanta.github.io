@@ -31,7 +31,7 @@ export const home = {
     sr: l('Amin Sadeghi, architectural designer in Tehran: plan, model, build. Spaces that work.', 'امین صادقی، طراح معماری در تهران: طرح، مدل، ساخت. فضاهایی که کار می‌کنند.'),
     stackA: [l('Plan', 'طرح'), l('Model', 'مدل'), l('Build', 'ساخت')],
     stackB: [l('Spaces', 'فضاهایی'), l('that', 'که'), l('work', 'کار می‌کنند')],
-    portrait: l('Portrait of Amin Sadeghi, halftone print', 'پرتره امین صادقی، چاپ هافتون'),
+    portrait: l('Amin Sadeghi, rolling up his sleeve', 'امین صادقی در حال بالا زدن آستین'),
     stickers: [l('Revit + BIM', 'رویت + BIM'), l('Data centers', 'دیتاسنتر'), l('Tehran', 'تهران')],
     hand: l('Correct first, then clear.', 'اول درست، بعد زیبا.'),
     role: l('Architectural designer in Tehran. Technical spaces, data centers, BIM and visualization.', 'طراح معماری در تهران. فضاهای فنی، دیتاسنتر، BIM و تجسم.'),

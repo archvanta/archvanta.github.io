@@ -221,8 +221,15 @@ html[data-motion='reduced'] [data-reveal] .story-media img {
     opacity var(--dur-tab) var(--ease-out);
 }
 
-.has-indicator[data-ind-ready] > :is([aria-selected='true'], [aria-pressed='true'], [aria-current='page']) {
-  background: transparent;
+/* with reduced motion nothing glides, so the active item keeps painting its own background
+   (also what contrast checkers can see; a pseudo-element highlight is invisible to them) */
+@media (prefers-reduced-motion: no-preference) {
+  .has-indicator[data-ind-ready] > :is([aria-selected='true'], [aria-pressed='true'], [aria-current='page']) {
+    background: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .has-indicator[data-ind-ready]::before { opacity: 0; }
 }
 
 /* ---------- Menus and panels: open and close ---------- */
