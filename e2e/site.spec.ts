@@ -277,6 +277,20 @@ test("Persian layout is right-to-left with Persian copy and fonts", async ({ pag
   expect(await page.evaluate(() => localStorage.getItem("signal-ai:locale"))).toBe("en");
 });
 
+test("Persian pages use Persian digits and commas, and hide internal sheet codes", async ({ page }) => {
+  await prefs(page, "fa", "dark");
+  for (const path of ["/#/", "/#/work", "/#/drawings", "/#/work/the-last-shadow-of-time"]) {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("lang", "fa");
+    const text = await page.locator("main").innerText();
+    // A Latin comma right after a Persian word, or a Latin digit right before/after Persian text.
+    expect(text, path).not.toMatch(/[\u0600-\u06FF]\s*,/);
+    expect(text, path).not.toMatch(/[\u0600-\u06FF] · [0-9]/);
+    expect(text, path).not.toMatch(/\b(v\d{2}|ls-[a-z]+|pe-[a-z-]+)\b/i);
+  }
+  await expect(page.locator(".sx-header .sx-lang")).toHaveAccessibleName(/تغییر زبان به انگلیسی/);
+});
+
 test("theme toggle switches and persists", async ({ page }) => {
   await prefs(page, "en", "dark");
   await page.goto("/#/about");

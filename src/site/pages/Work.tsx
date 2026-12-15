@@ -10,6 +10,7 @@ import { Arrow, ContactCta, PageHead, SecHead, useScrollReveal } from '../shared
 import { DataHallGallery } from '../DataHallGallery';
 import { HALL_QUERY } from '../dataHall';
 import { entryIsFresh } from '../../lib/historyEntry';
+import { formatNum, formatYear } from '../../lib/faText';
 
 const DC = 'Data Center Design';
 /** A cover made with an image generator is labelled where it is shown, never passed off as a photograph. */
@@ -89,7 +90,7 @@ export function WorkPage({ params }: { params?: URLSearchParams }) {
       </div>
       <section className="sx-section sx-wrap" style={{ paddingBlockStart: 40 }}>
         <div className="sx-filter" role="group" aria-label={locale === 'fa' ? 'دسته‌بندی' : 'Category'}>
-          <button type="button" aria-pressed={cat === null} onClick={() => setCat(null)}>{pick(p.filterAll, locale)} · {list.length + 1}</button>
+          <button type="button" aria-pressed={cat === null} onClick={() => setCat(null)}>{pick(p.filterAll, locale)} · {formatNum(list.length + 1, locale)}</button>
           {cats.map((c) => (
             <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>{tr(c, locale)}</button>
           ))}
@@ -220,7 +221,7 @@ export function ProjectPage({ slug }: { slug?: string }) {
             <nav className="sx-crumbs sx-mono sx-fa-ok" aria-label={locale === 'fa' ? 'مسیر' : 'Breadcrumb'}>
               <a href={brandHref('/work')}>{pick(copy.nav.work, locale)}</a>
               <span aria-hidden="true">/</span>
-              <span>{[tr(pr.category, locale), pr.year].filter(Boolean).join(' · ')}</span>
+              <span>{[tr(pr.category, locale), pr.year ? formatYear(pr.year, locale) : ''].filter(Boolean).join(' · ')}</span>
             </nav>
             <h1>{tr(pr.title, locale)}</h1>
           </div>
@@ -307,7 +308,7 @@ export function DrawingsPage({ params }: { params: URLSearchParams }) {
       </div>
       <section className="sx-section sx-wrap" style={{ paddingBlockStart: 40 }}>
         <div className="sx-filter" role="group" aria-label={locale === 'fa' ? 'پروژه' : 'Project'}>
-          <button type="button" aria-pressed={proj === null} onClick={() => setProj(null)}>{pick(copy.page.filterAll, locale)} · {all.length}</button>
+          <button type="button" aria-pressed={proj === null} onClick={() => setProj(null)}>{pick(copy.page.filterAll, locale)} · {formatNum(all.length, locale)}</button>
           {byProject.map((p) => (
             <button key={p.slug} type="button" aria-pressed={proj === p.slug} onClick={() => setProj(p.slug)}>{tr(p.title, locale)}</button>
           ))}

@@ -10,6 +10,7 @@ import { HeroHall } from '../DataHallGallery';
 import { ArchitectureFilm } from '../ArchitectureFilm';
 import { hallCopy, HALL_QUERY } from '../dataHall';
 import { Arrow, ContactCta, SecHead, useScrollReveal } from '../shared';
+import { joinList } from '../../lib/faText';
 
 
 /** Two or three translucent oblique forms behind the cover picture. Decorative only. */
@@ -225,7 +226,7 @@ function DrawingPreview() {
                 <span className="sx-sheet-mat"><img src={s.src} alt="" loading="lazy" decoding="async" /></span>
                 <span className="sx-sheet-label">
                   <strong>{pick(s.title, locale)}</strong>
-                  <span>{pick(s.kind, locale)}{proj ? `, ${tr(proj.title, locale)}` : ''}</span>
+                  <span>{joinList([pick(s.kind, locale), proj ? tr(proj.title, locale) : ''], locale)}</span>
                 </span>
               </a>
             </li>
@@ -284,7 +285,7 @@ function Practice() {
             {'confidential' in p && p.confidential && (
               <p className="sx-confidential"><I name="lock" /> {pick(p.confidential, locale)}</p>
             )}
-            <ul>{p.tags.map((t) => <li key={t} className="sx-tag">{t}</li>)}</ul>
+            <ul>{p.tags.map((t) => { const s = typeof t === 'string' ? t : pick(t, locale); return <li key={s} className="sx-tag">{s}</li>; })}</ul>
           </article>
         ))}
       </div>
@@ -300,7 +301,7 @@ export function VentureCards() {
   return (
     <div className="sx-ventures">
       <a className="sx-venture sx-venture--lead sx-reveal" href={brandHref('/ventures/frontier')}>
-        <div className="sx-venture-media"><img src={lead.image} alt={`${lead.name} — screenshot`} loading="lazy" decoding="async" /></div>
+        <div className="sx-venture-media"><img src={lead.image} alt={`${lead.name} — ${locale === 'fa' ? 'تصویر صفحه' : 'screenshot'}`} loading="lazy" decoding="async" /></div>
         <div className="sx-venture-body">
           <div className="sx-venture-top">
             <span className="sx-mono sx-fa-ok">{pick(lead.kind, locale)}</span>

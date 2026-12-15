@@ -2,7 +2,7 @@
 
 ARCHVANTA is the parent brand for architecture, infrastructure, digital tools and FRONTIER news, with MohammadAmin Sadeghi's real portfolio integrated as native routes.
 
-This integration is on `feat/archvanta-unification` for review before production replacement. Legacy FRONTIER and portfolio deployments are preserved.
+This integration is live on `main` and deployed to https://archvanta.github.io/ by `.github/workflows/pages.yml`. FRONTIER itself lives in its own repository and is served at https://archvanta.github.io/frontier/.
 
 ## Development
 
