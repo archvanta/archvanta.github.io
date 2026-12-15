@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useI18n } from '../lib/i18n';
 import type { L } from './content';
 import { pick } from './content';
@@ -33,11 +33,13 @@ const copy = {
 const clamp = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 
 function useCalm() {
-  const [calm, setCalm] = useState(() => {
-    if (typeof window === 'undefined') return true;
+  // Starts as the built HTML has it (moving), then follows this reader's settings before the first paint after
+  // hydration, so the prerendered page and the first render match.
+  const [calm, setCalm] = useState(false);
+  useLayoutEffect(() => {
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    return saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
+    setCalm(saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const on = () => setCalm(mq.matches);

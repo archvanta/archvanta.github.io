@@ -2,13 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../lib/i18n';
 import { useTheme } from '../lib/theme';
 import { brandHref, type AppRoute } from '../lib/unifiedRouter';
+import { pathFor } from '../lib/paths';
+import { useRoute } from '../lib/router';
 import { UserMenu } from '../components/account/UserMenu';
 import { copy, person, pick } from './content';
 import { I } from './icons';
 import { Mark, Wordmark } from './Logo';
 
 type Key = 'work' | 'drawings' | 'about' | 'ventures' | 'frontier' | 'contact';
-const NAV: { key: Key; href: string }[] = [
+/** Built at render time, so the links follow the language on screen. */
+const nav = (): { key: Key; href: string }[] => [
   { key: 'work', href: brandHref('/work') },
   { key: 'drawings', href: brandHref('/drawings') },
   { key: 'about', href: brandHref('/about') },
@@ -39,7 +42,9 @@ function activeKey(route: AppRoute): Key | null {
 }
 
 export function SiteHeader({ route }: { route: AppRoute }) {
-  const { locale, setLocale } = useI18n();
+  const { locale } = useI18n();
+  const here = useRoute();
+  const other = locale === 'en' ? 'fa' : 'en';
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -59,7 +64,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   }, [open]);
 
   const links = (numbered: boolean) =>
-    (numbered ? NAV : NAV.filter((x) => x.key !== 'contact')).map((item, i) => (
+    (numbered ? nav() : nav().filter((x) => x.key !== 'contact')).map((item, i) => (
       <li key={item.key}>
         <a href={item.href} aria-current={active === item.key ? 'page' : undefined}>
           {numbered && <span>{String(i + 1).padStart(2, '0')}</span>}
@@ -73,15 +78,11 @@ export function SiteHeader({ route }: { route: AppRoute }) {
       <a className="sx-icon-btn sx-hide-sm" href={brandHref('/search')} aria-label={pick(n.search, locale)} title={pick(n.search, locale)}>
         <I name="search" />
       </a>
-      <button
-        type="button"
-        className="sx-icon-btn sx-lang"
-        onClick={() => setLocale(locale === 'en' ? 'fa' : 'en')}
-        title={pick(n.langLabel, locale)}
-      >
-        <span aria-hidden="true" lang={locale === 'en' ? 'fa' : 'en'}>{pick(n.lang, locale)}</span>
+      {/* A real link to the same page in the other language, so both versions can be found and shared. */}
+      <a className="sx-icon-btn sx-lang" href={pathFor(here, other)} hrefLang={other} title={pick(n.langLabel, locale)}>
+        <span aria-hidden="true" lang={other}>{pick(n.lang, locale)}</span>
         <span className="sx-visually-hidden">{pick(n.langLabel, locale)}</span>
-      </button>
+      </a>
       <button
         type="button"
         className="sx-icon-btn"
@@ -163,7 +164,7 @@ export function SiteFooter() {
           <div>
             <h3>{pick(f.site, locale)}</h3>
             <ul>
-              {NAV.map((item) => (
+              {nav().map((item) => (
                 <li key={item.key}>
                   <a href={item.href}>{pick(copy.nav[item.key], locale)}</a>
                 </li>

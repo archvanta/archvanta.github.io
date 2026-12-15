@@ -8,6 +8,16 @@ import { I } from './icons';
 export function useScrollReveal(dep?: unknown) {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>('.sx-reveal:not(.is-in)'));
+    const root = document.documentElement;
+    if (root.dataset.boot) {
+      // Taking over a prerendered page: what is already on screen stays shown (no replayed entrance), then the
+      // usual scroll reveal applies to the rest.
+      for (const e of els) {
+        const r = e.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) e.classList.add('is-in');
+      }
+      requestAnimationFrame(() => delete root.dataset.boot);
+    }
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       els.forEach((e) => e.classList.add('is-in'));
       return;

@@ -22,7 +22,10 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      - run: npm run build
+      # Chromium renders every page to HTML at build time (scripts/prerender.mjs) and runs the browser tests.
+      - run: npx playwright install --with-deps chromium
+      # The build and the prerender must see the same variables, or the HTML would not match the app.
+      - run: npm run build && npm run prerender
         env:
           # Sign-in stays off until the owner sets these repository *variables*
           # (Settings > Secrets and variables > Actions > Variables). Only the
@@ -34,7 +37,6 @@ jobs:
       - run: npm run check:media -- dist
       - run: node scripts/check-confidential.mjs public src dist
       - run: npm run build:mock
-      - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1

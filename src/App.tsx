@@ -1,5 +1,4 @@
 import {
-  lazy,
   Suspense,
   useEffect,
   useLayoutEffect,
@@ -18,15 +17,18 @@ import type { AccountBackend } from "./lib/account/types";
 import { createDataSource, type DataSource } from "./lib/data";
 import { DataProvider } from "./lib/dataContext";
 import { useI18n } from "./lib/i18n";
-import { useHash, routePath } from "./lib/router";
-import { appRoute } from "./lib/unifiedRouter";
+import { go, interceptLinks, routePath, useRoute } from "./lib/router";
+import { pathFor } from "./lib/paths";
+import { applyHead } from "./lib/head";
+import { pageMeta } from "./site/meta";
+import { appRoute, canonicalRoute } from "./lib/unifiedRouter";
 import { focusSection } from "./lib/focus";
 import { syncThemeColor } from "./lib/theme";
-import { projectCatalog } from "./content/catalog";
 import { restoreScroll, useSmoothScroll } from "./lib/smoothScroll";
 import { claimEntry } from "./lib/historyEntry";
 import { frontierUrlFromHash } from "./lib/frontierLink";
-const SitePages = lazy(() => import("./site/SitePages"));
+import { preloadable } from "./lib/preloadable";
+export const SitePages = preloadable(() => import("./site/SitePages"));
 export function App({
   source,
   account,
@@ -36,10 +38,24 @@ export function App({
 }) {
   const data = useMemo(() => source ?? createDataSource(), [source]);
   const { t, locale } = useI18n();
-  const hash = useHash();
-  const route = useMemo(() => appRoute(hash), [hash]);
+  const current = useRoute();
+  const route = useMemo(() => appRoute(current), [current]);
   const positions = useRef(new Map<string, number>());
-  const path = routePath(hash);
+  const path = routePath(current);
+  // Same-site links navigate in place.
+  useEffect(() => interceptLinks(), []);
+  // Taking over a prerendered page ends with the first page effects (site/shared.tsx); never later than this.
+  useEffect(() => {
+    // Marks that the live app is on screen (tests and the prerender wait for it).
+    document.documentElement.dataset.app = "ready";
+    const t = window.setTimeout(() => delete document.documentElement.dataset.boot, 1500);
+    return () => window.clearTimeout(t);
+  }, []);
+  // An older name of a page (/projects/x/, /portfolio/, /lab/) is shown at the page's one address.
+  useEffect(() => {
+    const canonical = canonicalRoute(current);
+    if (canonical !== current && route.kind === "brand") go(pathFor(canonical, locale) + window.location.hash, true);
+  }, [current, route.kind, locale]);
   useSmoothScroll();
   const shownPath = useRef<string | null>(null);
   useLayoutEffect(() => {
@@ -50,22 +66,12 @@ export function App({
     const record = () => positions.current.set(key, window.scrollY);
     window.addEventListener("scroll", record, { passive: true });
     return () => window.removeEventListener("scroll", record);
-  }, [hash, path]);
+  }, [current, path]);
   useLayoutEffect(() => {
     document.documentElement.dataset.site = route.kind;
     syncThemeColor();
   }, [route.kind]);
-  useEffect(() => {
-    const label =
-      route.kind === "editorial"
-        ? "FRONTIER | News & Insights — ARCHVANTA"
-        : route.page === "project"
-          ? `${projectCatalog(locale).find((p) => p.slug === route.slug)?.title || "Project"} — ARCHVANTA`
-          : route.page === "home"
-            ? "ARCHVANTA — MohammadAmin Sadeghi, architectural designer"
-            : `${route.page === "venture" && route.slug === "frontier" ? "FRONTIER" : route.page.charAt(0).toUpperCase() + route.page.slice(1)} — ARCHVANTA`;
-    document.title = label;
-  }, [route, locale]);
+  useEffect(() => applyHead(pageMeta(route, locale), locale), [route, locale]);
   return (
     <DataProvider source={data}>
       <AccountProvider config={account?.config} backend={account?.backend}>
@@ -89,7 +95,7 @@ export function App({
             {route.kind === "brand" ? (
               <SitePages key={path} route={route} />
             ) : (
-              <FrontierHandover hash={hash} />
+              <FrontierHandover hash={current} />
             )}
           </Suspense>
         </main>

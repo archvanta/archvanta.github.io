@@ -13,7 +13,9 @@ function contentSecurityPolicy(supabaseOrigin: string | null): string {
   return [
     "default-src 'self'",
     "script-src 'self'",
-    "style-src 'self'",
+    // Inline style attributes: the prerendered HTML carries React's style="" props, and hydration keeps them as
+    // they are. <style> elements and stylesheets still come only from this origin's files.
+    "style-src 'self' 'unsafe-inline'",
     "img-src 'self' https: data:",
     "media-src 'self' https:",
     "frame-src 'self' https://www.youtube-nocookie.com",
@@ -57,6 +59,8 @@ export default defineConfig(({ mode }) => ({
     __SIGNAL_DATA_MODE__: JSON.stringify(mode === 'mock' ? 'mock' : 'live'),
   },
   build: {
+    // PRERENDER=1 builds only the build-time renderer (prerender.html → src/prerender-entry.tsx); never deployed.
+    ...(process.env.PRERENDER === '1' ? { rollupOptions: { input: 'prerender.html' } } : {}),
     target: 'es2022',
     sourcemap: false,
     chunkSizeWarningLimit: 400,

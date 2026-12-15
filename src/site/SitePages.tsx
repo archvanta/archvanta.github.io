@@ -1,12 +1,16 @@
-import { lazy } from 'react';
+import { preloadable } from '../lib/preloadable';
 import type { AppRoute } from '../lib/unifiedRouter';
 import Home from './pages/Home';
 import { DrawingsPage, ProjectPage, WorkPage } from './pages/Work';
 import { AboutPage, ContactPage, FrontierPage, VenturesPage } from './pages/Studio';
+import { useI18n } from '../lib/i18n';
+import { brandHref } from '../lib/unifiedRouter';
+import { pick } from './content';
+import { Arrow, PageHead } from './shared';
 import './site.css';
 
 // The model viewer and global search keep their earlier implementation.
-const LegacyBrandPages = lazy(() => import('../brand/pages/BrandPages'));
+export const LegacyBrandPages = preloadable(() => import('../brand/pages/BrandPages'));
 
 type BrandRoute = Extract<AppRoute, { kind: 'brand' }>;
 
@@ -41,8 +45,28 @@ export default function SitePages({ route }: { route: BrandRoute }) {
     case 'contact':
       body = <ContactPage />;
       break;
+    case 'not-found':
+      body = <NotFound />;
+      break;
     default:
       return <LegacyBrandPages route={route} />;
   }
   return <div className="sx-site">{body}</div>;
+}
+
+function NotFound() {
+  const { locale } = useI18n();
+  return (
+    <div className="sx-wrap">
+      <PageHead
+        title={{ en: 'Page not found', fa: 'صفحه پیدا نشد' }}
+        body={{ en: 'There is no page at this address. It may have moved.', fa: 'در این نشانی صفحه‌ای نیست. شاید جابه‌جا شده باشد.' }}
+      />
+      <p style={{ paddingBlock: 40 }}>
+        <a className="sx-link" href={brandHref('/')}>
+          {pick({ en: 'Back to the home page', fa: 'بازگشت به صفحهٔ اصلی' }, locale)} <Arrow />
+        </a>
+      </p>
+    </div>
+  );
 }

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useAccount } from '../../lib/account/AccountProvider';
 import { useAccountText } from '../../lib/account/messages';
 import { useI18n } from '../../lib/i18n';
-import { href, navigate, type Route } from '../../lib/router';
+import { go, href, type Route } from '../../lib/router';
+import { getLinkLocale, pathFor } from '../../lib/paths';
 import { Icon, type IconName } from '../Icon';
 import { Avatar, displayNameOf } from './Avatar';
 
@@ -96,7 +97,7 @@ export function UserMenu({ route }: { route: Route }) {
       await account.signOut();
     } finally {
       account.showToast('signed_out');
-      navigate('/');
+      go(pathFor('/', getLinkLocale()));
     }
   };
 
