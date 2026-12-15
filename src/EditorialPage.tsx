@@ -1,3 +1,4 @@
+import './styles/editorial-stack';
 import { EmptyState } from './components/States';
 import { useI18n } from './lib/i18n';
 import { href, type Route } from './lib/router';

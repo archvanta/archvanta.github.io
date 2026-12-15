@@ -30,6 +30,12 @@ function walk(value) {
 
 walk(source);
 walk(manifest.assets);
+// srcset copies made by scripts/make-derivatives.py work-media (listed in src/site/derivatives.json).
+const derivatives = JSON.parse(readFileSync("src/site/derivatives.json", "utf8"));
+for (const [src, widths] of Object.entries(derivatives)) {
+  checkUrl(src);
+  for (const w of widths.slice(0, -1)) checkUrl(src.replace("/work-media/images/", "/work-media/sized/").replace(/\.webp$/, `-${w}.webp`));
+}
 for (const item of source.objects ?? []) {
   checkUrl(`/work-media/models/${item.file}.html`);
 }

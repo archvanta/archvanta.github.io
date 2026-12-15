@@ -11,6 +11,7 @@ import { ArchitectureFilm } from '../ArchitectureFilm';
 import { hallCopy, HALL_QUERY } from '../dataHall';
 import { Arrow, ContactCta, SecHead, useScrollReveal } from '../shared';
 import { joinList } from '../../lib/faText';
+import { responsive, SIZES } from '../responsive';
 
 
 /** Two or three translucent oblique forms behind the cover picture. Decorative only. */
@@ -143,6 +144,7 @@ function FeaturedProject() {
       <a className="sx-feature-banner" href={href} aria-label={`${pick(m.featOpen, locale)}: ${title}`}>
         <img
           src={FEATURE.aerial.src}
+          {...responsive(FEATURE.aerial.src, SIZES.full)}
           width={FEATURE.aerial.w}
           height={FEATURE.aerial.h}
           alt={locale === 'fa' ? `${title}: نمای هوایی مفهومی با عنوان پروژه` : `${title}: aerial concept view with the project title`}
@@ -152,11 +154,11 @@ function FeaturedProject() {
       </a>
       <div className="sx-feature-row">
         <figure className="sx-feature-fig sx-feature-fig--wide">
-          <span className="sx-feature-mat"><img src={FEATURE.exploded.src} width={FEATURE.exploded.w} height={FEATURE.exploded.h} alt={locale === 'fa' ? 'دیاگرام انفجاری: پوستهٔ متحرک نما روی حجم اصلی' : 'Exploded diagram: the kinetic façade skin above the main volume'} loading="lazy" decoding="async" /></span>
+          <span className="sx-feature-mat"><img src={FEATURE.exploded.src} {...responsive(FEATURE.exploded.src, SIZES.half)} width={FEATURE.exploded.w} height={FEATURE.exploded.h} alt={locale === 'fa' ? 'دیاگرام انفجاری: پوستهٔ متحرک نما روی حجم اصلی' : 'Exploded diagram: the kinetic façade skin above the main volume'} loading="lazy" decoding="async" /></span>
           <figcaption>{locale === 'fa' ? 'دیاگرام انفجاری' : 'Exploded diagram'}</figcaption>
         </figure>
         <figure className="sx-feature-fig">
-          <span className="sx-feature-mat"><img src={FEATURE.sheet.src} width={FEATURE.sheet.w} height={FEATURE.sheet.h} alt={locale === 'fa' ? 'شیت نمای شرقی، نمای شمالی و برش A–A' : 'Sheet with the east and north elevations and section A–A'} loading="lazy" decoding="async" /></span>
+          <span className="sx-feature-mat"><img src={FEATURE.sheet.src} {...responsive(FEATURE.sheet.src, SIZES.half)} width={FEATURE.sheet.w} height={FEATURE.sheet.h} alt={locale === 'fa' ? 'شیت نمای شرقی، نمای شمالی و برش A–A' : 'Sheet with the east and north elevations and section A–A'} loading="lazy" decoding="async" /></span>
           <figcaption>{locale === 'fa' ? 'نما و برش' : 'Elevations & section'}</figcaption>
         </figure>
         <div className="sx-feature-text">
@@ -223,7 +225,7 @@ function DrawingPreview() {
           return (
             <li key={s.id}>
               <a href={brandHref('/drawings', { sheet: s.id })}>
-                <span className="sx-sheet-mat"><img src={s.src} alt="" loading="lazy" decoding="async" /></span>
+                <span className="sx-sheet-mat"><img src={s.src} {...responsive(s.src, SIZES.card)} alt="" loading="lazy" decoding="async" /></span>
                 <span className="sx-sheet-label">
                   <strong>{pick(s.title, locale)}</strong>
                   <span>{joinList([pick(s.kind, locale), proj ? tr(proj.title, locale) : ''], locale)}</span>

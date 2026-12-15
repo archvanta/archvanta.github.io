@@ -673,3 +673,7 @@ html[data-site='brand'] { --font-latin: var(--sx-font); --font-fa: var(--sx-fa);
 /* English display lines inside the Persian site: same face as English, set to the RTL column's edge. */
 html[lang='fa'] .sx-cover h1:lang(en) { font-family: var(--sx-display); letter-spacing: -0.055em; line-height: 0.92; text-align: right; }
 html[lang='fa'] .sx-cta h2:lang(en) { font-family: var(--sx-display); letter-spacing: -0.06em; line-height: 0.9; text-align: right; }
+
+/* Keep the footer out of the first screen while a page chunk loads: without this the footer is
+   painted at the top and then pushed down (CLS 0.62 on desktop in the 2026-12-15 baseline). */
+#main { min-block-size: calc(100svh - var(--sx-header)); }

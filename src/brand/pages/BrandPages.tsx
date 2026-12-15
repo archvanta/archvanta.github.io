@@ -33,6 +33,7 @@ import { About } from "../sections/About";
 import { Contact } from "../sections/Contact";
 import { useReveal } from "../lib/useReveal";
 import { GlobalSearchPage } from "./SearchPage";
+import "../../styles/editorial-stack";
 import "../../styles/brand.css";
 
 type BrandRoute = Extract<AppRoute, { kind: "brand" }>;
