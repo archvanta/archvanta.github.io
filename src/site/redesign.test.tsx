@@ -58,7 +58,7 @@ describe('morph card motion helpers', () => {
 describe('featured projects on Home', () => {
   it('shows the three named projects with their own published pictures', () => {
     const list = featured();
-    expect(list.map((f) => f.slug)).toEqual(['the-last-shadow-of-time', 'tennis-volleyball-complex', 'ramsar-urban-baseline-study']);
+    expect(list.map((f) => f.slug)).toEqual(['the-last-shadow-of-time', 'physical-education-faculty', 'ramsar-urban-baseline-study']);
     for (const f of list) {
       expect(f.project.category).not.toBe('Data Center Design');
       for (const s of f.scenes) expect(exists(s.src), s.src).toBe(true);

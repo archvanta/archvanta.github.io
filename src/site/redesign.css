@@ -47,8 +47,8 @@ html[lang='fa'] .sx-header .sx-nav a { font-size: 14.5px; padding-inline: 12px; 
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(20px, 1.8vw, 28px);
   align-items: center;
-  /* content on the wrap's start line; the picture runs to the viewport's end edge */
-  padding-inline-start: max(var(--sx-gutter), calc((100% - var(--sx-max)) / 2));
+  /* text and picture both sit inside the page margins (the owner read an edge-to-edge picture as cut off) */
+  padding-inline: max(var(--sx-gutter), calc((100% - var(--sx-max)) / 2));
   min-block-size: min(calc(100svh - var(--sx-header) - 96px), 860px);
 }
 .sx-cover-text { grid-column: 1 / span 6; grid-row: 1; position: relative; z-index: 3; display: grid; gap: 22px; padding-block: 24px; }
@@ -85,16 +85,17 @@ html[lang='fa'] .sx-cover-intro { line-height: 1.95; max-inline-size: 40em; }
 
 /* Cover picture: the four data hall views (AI concept images), entrance first, full 4:3 framing.
    Caption, controls and thumbnails sit below the picture so nothing covers the doorway. */
-.sx-hero-hall { position: relative; z-index: 1; display: grid; gap: 12px; }
+.sx-hero-hall { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-inline-size: 0; }
 .sx-hero-hall-frame { position: relative; }
-.sx-hero-hall .sx-hall-open { border-radius: var(--sx-radius-media) 0 0 var(--sx-radius-media); }
-[dir='rtl'] .sx-hero-hall .sx-hall-open { border-radius: 0 var(--sx-radius-media) var(--sx-radius-media) 0; }
-.sx-hero-hall-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding-inline-end: max(var(--sx-gutter), calc((100vw - var(--sx-max)) / 2)); }
+/* the whole picture, caption and thumbnails fit a laptop screen: the frame never grows taller than the viewport allows */
+.sx-cover-media .sx-hero-hall { inline-size: min(100%, max(360px, calc((100svh - var(--sx-header) - 270px) * 4 / 3))); margin-inline-start: auto; }
+.sx-hero-hall-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
 .sx-hero-hall-cap { margin: 0; display: grid; gap: 4px; font-size: 14px; color: var(--sx-ink-2); min-inline-size: 0; }
 .sx-hero-hall-cap .sx-mono { color: var(--sx-accent-ink); margin-inline-end: 8px; }
 .sx-hero-hall .sx-hall-nav { flex: none; }
 .sx-hero-hall .sx-hall-nav .sx-icon-btn { inline-size: 44px; block-size: 44px; border-color: var(--sx-line-2); }
-.sx-hero-hall-thumbs { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 10px; padding-inline-end: max(var(--sx-gutter), calc((100vw - var(--sx-max)) / 2)); }
+.sx-hero-hall-thumbs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+@media (max-width: 1120px) { .sx-hero-hall-thumbs button, .sx-hero-hall-thumbs img { inline-size: 64px; } .sx-hero-hall-thumbs img { block-size: 48px; } }
 .sx-hero-hall-thumbs button { display: block; padding: 0; border: 0; background: none; cursor: pointer; inline-size: 76px; border-radius: 8px; outline-offset: 3px; }
 .sx-hero-hall-thumbs img { display: block; inline-size: 76px; block-size: 57px; object-fit: cover; border-radius: 8px; opacity: 0.55; box-shadow: inset 0 0 0 1px var(--sx-line-2); transition: opacity var(--sx-t-mid); }
 .sx-hero-hall-thumbs button:hover img { opacity: 0.85; }
@@ -489,8 +490,8 @@ html[lang='fa'] .sx-hello-body .sx-lede { line-height: 1.6; letter-spacing: 0; f
   .sx-cover-grid { grid-template-columns: minmax(0, 1fr); padding-inline: var(--sx-gutter); min-block-size: 0; row-gap: 28px; }
   .sx-cover-text, .sx-cover-media { grid-column: 1; }
   .sx-cover-media { grid-row: 2; }
-  .sx-hero-hall .sx-hall-open, [dir='rtl'] .sx-hero-hall .sx-hall-open { border-radius: 12px; }
-  .sx-hero-hall-bar, .sx-hero-hall-thumbs { padding-inline-end: 0; }
+  .sx-hero-hall .sx-hall-open { border-radius: 12px; }
+  .sx-cover-media .sx-hero-hall { inline-size: 100%; }
   .sx-cover h1 { inline-size: auto; max-inline-size: none; font-size: clamp(42px, 10.2vw, 88px); }
   html[lang='fa'] .sx-cover h1:not(:lang(en)) { max-inline-size: none; font-size: clamp(34px, 9.6vw, 72px); }
   .sx-geo { display: none; }
@@ -502,3 +503,13 @@ html[lang='fa'] .sx-hello-body .sx-lede { line-height: 1.6; letter-spacing: 0; f
   .sx-hero-hall-all { grid-column: 1 / -1; margin-inline-start: 0; }
   .sx-hero-actions .sx-btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* An AI-generated picture in a project card says so where it is shown. */
+.pmc-static-media { position: relative; }
+.pmc-ai {
+  position: absolute; z-index: 2; inset-block-end: 50%; inset-inline-start: 14px;
+  padding: 6px 10px; border-radius: 999px; background: rgb(16 17 16 / 0.62); color: #f7f4ed;
+  font: 500 10.5px/1 var(--sx-mono); letter-spacing: 0.06em; text-transform: uppercase; pointer-events: none;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+html[lang='fa'] .pmc-ai { font: 500 12px/1.2 var(--sx-fa); letter-spacing: 0; text-transform: none; }

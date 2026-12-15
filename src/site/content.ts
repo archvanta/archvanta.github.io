@@ -59,8 +59,8 @@ export const copy = {
     workLabel: { en: '02 — Selected work', fa: '۰۲ — پروژه‌های منتخب' },
     workTitle: { en: 'Three projects, three scales', fa: 'سه پروژه، سه مقیاس' },
     workIntro: {
-      en: 'A museum, a sports ground on a slope and a coastal town. Hover, focus or tap a card to look through its pictures and drawings.',
-      fa: 'یک موزه، یک مجموعهٔ ورزشی روی شیب و یک شهر ساحلی. روی کارت بروید، با کیبورد به آن برسید یا لمسش کنید تا تصاویر و نقشه‌هایش را ببینید.',
+      en: 'A museum, a physical education faculty and a coastal town. Hover, focus or tap a card to look through its pictures and drawings.',
+      fa: 'یک موزه، یک دانشکدهٔ تربیت بدنی و یک شهر ساحلی. روی کارت بروید، با کیبورد به آن برسید یا لمسش کنید تا تصاویر و نقشه‌هایش را ببینید.',
     },
     workAll: { en: 'All projects', fa: 'همهٔ پروژه‌ها' },
     dcTitle: { en: 'Data center design', fa: 'طراحی دیتاسنتر' },

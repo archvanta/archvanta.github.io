@@ -27,6 +27,8 @@ export function brandHref(
   });
   return `#${path}${q.size ? "?" + q : ""}`;
 }
+const REMOVED_PROJECTS = new Set(["tennis-volleyball-complex"]);
+const REMOVED_MODELS = new Set(["obj-tennis-volleyball-complex"]);
 export function appRoute(hash: string): AppRoute {
   const raw = hash.replace(/^#/, "") || "/";
   const [path = "/", query = ""] = raw.split("?");
@@ -44,11 +46,15 @@ export function appRoute(hash: string): AppRoute {
   if (head === "frontier") return { kind: "editorial", route: parseHash(hash) };
   if (!head || ["home", "perspective", "systems", "process"].includes(head))
     return { kind: "brand", page: "home", params };
+  // Projects taken off the site at the owner's request: old links land on the Work index.
+  if ((head === "work" || head === "projects") && slug && REMOVED_PROJECTS.has(slug))
+    return { kind: "brand", page: "work", params };
   if (head === "work" || head === "projects")
     return { kind: "brand", page: slug ? "project" : "work", slug, params };
   if (head === "drawings") return { kind: "brand", page: "drawings", slug, params };
   if (head === "ventures")
     return { kind: "brand", page: slug ? "venture" : "ventures", slug, params };
+  if (head === "lab" && slug && REMOVED_MODELS.has(slug)) return { kind: "brand", page: "ventures", params };
   if (head === "lab")
     return slug
       ? { kind: "brand", page: "model", slug, params }
