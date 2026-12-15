@@ -106,7 +106,8 @@ export function href(path: string, params?: Record<string, string | number | und
     if (v !== undefined && v !== null && v !== '') qs.set(k, String(v));
   }
   const q = qs.toString();
-  return `#/frontier${clean}${q ? `?${q}` : ''}`;
+  // FRONTIER pages live on the standalone site now (see lib/frontierLink.ts).
+  return `/frontier/#${clean}${q ? `?${q}` : ''}`;
 }
 
 export function navigate(path: string, params?: Record<string, string | number | undefined | null>, replace = false) {

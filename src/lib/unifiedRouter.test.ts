@@ -13,7 +13,7 @@ describe("canonical application boundaries", () => {
         kind: "editorial",
         route: { name: "story", id: "abc123" },
       });
-    expect(href("/saved")).toBe("#/frontier/saved");
+    expect(href("/saved")).toBe("/frontier/#/saved");
   });
   it("keeps creator, project and editorial about routes distinct", () => {
     expect(appRoute("#/about")).toMatchObject({ kind: "brand", page: "about" });

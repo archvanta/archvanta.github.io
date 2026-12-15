@@ -13,7 +13,7 @@ const NAV: { key: Key; href: string }[] = [
   { key: 'drawings', href: brandHref('/drawings') },
   { key: 'about', href: brandHref('/about') },
   { key: 'ventures', href: brandHref('/ventures') },
-  { key: 'frontier', href: '#/frontier/' },
+  { key: 'frontier', href: '/frontier/' },
   { key: 'contact', href: brandHref('/contact') },
 ];
 
