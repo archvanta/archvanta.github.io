@@ -59,7 +59,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   }, [open]);
 
   const links = (numbered: boolean) =>
-    NAV.map((item, i) => (
+    (numbered ? NAV : NAV.filter((x) => x.key !== 'contact')).map((item, i) => (
       <li key={item.key}>
         <a href={item.href} aria-current={active === item.key ? 'page' : undefined}>
           {numbered && <span>{String(i + 1).padStart(2, '0')}</span>}
@@ -107,6 +107,9 @@ export function SiteHeader({ route }: { route: AppRoute }) {
         <div className="sx-tools">
           {tools}
           <UserMenu route={route.kind === 'editorial' ? route.route : { name: 'home', page: 1 }} />
+          <a className="sx-btn sx-btn--sm sx-contact-btn" href={brandHref('/contact')} aria-current={active === 'contact' ? 'page' : undefined}>
+            {pick(n.contact, locale)}
+          </a>
           <button
             ref={opener}
             type="button"
@@ -134,7 +137,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
           <ol>{links(true)}</ol>
         </nav>
         <div className="sx-drawer-foot">
-          <a className="sx-btn" href={`mailto:${person.email}`}>
+          <a className="sx-btn" href={`mailto:${person.email}`} dir="ltr">
             <I name="mail" /> {person.email}
           </a>
         </div>

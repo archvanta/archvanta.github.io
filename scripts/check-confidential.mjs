@@ -8,6 +8,8 @@
 //  3. Data-center projects carry no client/team wording or exact plate sizes.
 //  4. A data-center project may reference an image only when that exact file
 //     is listed in scripts/dc-approved-media.json (owner-approved, redacted).
+//  5. The AI-generated data-hall concept views (conceptViews in the same file)
+//     never appear in any project record, so they cannot pass as project work.
 //
 // Usage: node scripts/check-confidential.mjs [dir ...]   (default: public src)
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -92,7 +94,12 @@ if (existsSync(sourcePath)) {
   };
   const images = (p) => [p.cover, ...(p.gallery ?? []), ...(p.boards?.items ?? [])].filter(Boolean).map((i) => i.src)
     .concat((p.groups ?? []).flatMap((g) => g[1] ?? []));
+  const concept = existsSync(approvedPath) ? JSON.parse(readFileSync(approvedPath, 'utf8')).conceptViews ?? [] : [];
   for (const p of source.projects ?? []) {
+    const raw = JSON.stringify(p);
+    if (raw.includes('/images/data-hall/') || concept.some((c) => raw.includes(c))) {
+      problems.push(`${sourcePath} [${p.slug}]: AI concept views (/images/data-hall/) must not be used as project media`);
+    }
     if (p.category !== DC) continue;
     for (const s of strings(p)) {
       for (const text of [s, fa[s]].filter(Boolean)) {

@@ -12,42 +12,42 @@
   --sx-mono: 'Geist Mono Variable', 'JetBrains Mono Variable', 'Vazirmatn Variable', ui-monospace, monospace;
   --sx-serif: 'Instrument Serif', 'Times New Roman', serif;
   --sx-fa: 'Vazirmatn Variable', 'Vazirmatn', Tahoma, sans-serif;
-  --sx-gutter: clamp(16px, 4vw, 56px);
-  --sx-max: 1440px;
+  --sx-gutter: clamp(18px, 5vw, 96px);
+  --sx-max: 1504px;
   --sx-header: 64px;
   --sx-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --sx-section: clamp(88px, 12vw, 176px);
+  --sx-section: clamp(56px, 9vw, 136px);
 
   /* graphite (default) */
-  --sx-bg: #0f0f0e;
-  --sx-bg-2: #161614;
-  --sx-surface: #1c1c19;
-  --sx-ink: #ece8df;
-  --sx-ink-2: #b7b2a7;
-  --sx-muted: #8d887d;
-  --sx-line: rgb(236 232 223 / 0.12);
-  --sx-line-2: rgb(236 232 223 / 0.22);
-  --sx-grid: rgb(236 232 223 / 0.045);
-  --sx-accent: #ff6a3d;
-  --sx-accent-ink: #ff8a64;
-  --sx-on-accent: #160b06;
-  --sx-sheet: #f3efe6;
+  --sx-bg: #101110;
+  --sx-bg-2: #171816;
+  --sx-surface: #1c1d1b;
+  --sx-ink: #f7f4ed;
+  --sx-ink-2: #c1beb6;
+  --sx-muted: #9c998f;
+  --sx-line: #2c2d29;
+  --sx-line-2: #41423d;
+  --sx-grid: rgb(247 244 237 / 0.045);
+  --sx-accent: #ff7438;
+  --sx-accent-ink: #ff935f;
+  --sx-on-accent: #1a0a02;
+  --sx-sheet: #f7f4ed;
   --sx-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.7);
 }
 :root[data-theme='light'] {
-  --sx-bg: #f1eee7;
-  --sx-bg-2: #e9e5dc;
-  --sx-surface: #fbfaf6;
-  --sx-ink: #151513;
-  --sx-ink-2: #3f3c36;
-  --sx-muted: #66625a;
-  --sx-line: rgb(21 21 19 / 0.13);
-  --sx-line-2: rgb(21 21 19 / 0.24);
-  --sx-grid: rgb(21 21 19 / 0.05);
-  --sx-accent: #e4572e;
-  --sx-accent-ink: #b23a14;
-  --sx-on-accent: #fff8f3;
-  --sx-sheet: #ffffff;
+  --sx-bg: #f7f4ed;
+  --sx-bg-2: #efebe2;
+  --sx-surface: #fffcf6;
+  --sx-ink: #171714;
+  --sx-ink-2: #575750;
+  --sx-muted: #66655e;
+  --sx-line: #e2ded4;
+  --sx-line-2: #d1cec5;
+  --sx-grid: rgb(23 23 20 / 0.05);
+  --sx-accent: #f45b16;
+  --sx-accent-ink: #af3600;
+  --sx-on-accent: #fffcf6;
+  --sx-sheet: #fffcf6;
   --sx-shadow: 0 30px 70px -45px rgb(40 30 10 / 0.45);
 }
 

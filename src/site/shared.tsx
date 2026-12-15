@@ -38,7 +38,7 @@ export function SecHead({ id, label, title, action }: { id?: string; label: L; t
   return (
     <header className="sx-sec-head sx-reveal">
       <span className="sx-mono sx-fa-ok">{pick(label, locale)}</span>
-      <h2 id={id}>{pick(title, locale)}</h2>
+      <h2 id={id} tabIndex={-1}>{pick(title, locale)}</h2>
       {action}
     </header>
   );

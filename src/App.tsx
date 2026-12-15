@@ -10,6 +10,7 @@ import {
 import { EditorialNav } from "./components/GlobalHeader";
 import { SiteHeader, SiteFooter } from "./site/SiteChrome";
 import "./site/site.css";
+import "./site/redesign.css";
 import { AccountToast } from "./components/account/AccountToast";
 import { Loading } from "./components/States";
 import { AccountProvider } from "./lib/account/AccountProvider";
@@ -22,8 +23,10 @@ import { useI18n } from "./lib/i18n";
 import { useHash, routePath } from "./lib/router";
 import { appRoute } from "./lib/unifiedRouter";
 import { focusSection } from "./lib/focus";
+import { syncThemeColor } from "./lib/theme";
 import { projectCatalog } from "./content/catalog";
 import { restoreScroll, useSmoothScroll } from "./lib/smoothScroll";
+import { claimEntry } from "./lib/historyEntry";
 const SitePages = lazy(() => import("./site/SitePages"));
 const EditorialPage = lazy(() =>
   import("./EditorialPage").then((m) => ({ default: m.EditorialPage })),
@@ -49,14 +52,19 @@ export function App({
   const positions = useRef(new Map<string, number>());
   const path = routePath(hash);
   useSmoothScroll();
+  const shownPath = useRef<string | null>(null);
   useLayoutEffect(() => {
-    restoreScroll(positions.current.get(path) || 0);
-    const record = () => positions.current.set(path, window.scrollY);
+    // New visits start at the top; Back/Forward return to the position saved for that history entry.
+    const { key, fresh } = claimEntry();
+    if (shownPath.current !== path) restoreScroll(fresh ? 0 : positions.current.get(key) || 0);
+    shownPath.current = path;
+    const record = () => positions.current.set(key, window.scrollY);
     window.addEventListener("scroll", record, { passive: true });
     return () => window.removeEventListener("scroll", record);
-  }, [path]);
+  }, [hash, path]);
   useLayoutEffect(() => {
     document.documentElement.dataset.site = route.kind;
+    syncThemeColor();
   }, [route.kind]);
   useEffect(() => {
     const label =

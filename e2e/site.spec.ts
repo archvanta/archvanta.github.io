@@ -76,13 +76,18 @@ test("header navigation marks the current section and links every page", async (
     ["Drawings", /#\/drawings$/, /Drawing/],
     ["About", /#\/about$/, /About/],
     ["Ventures", /#\/ventures$/, /Ventures/],
-    ["Contact", /#\/contact$/, /Contact|talk/i],
   ] as const) {
     await nav.getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(url);
     await expect(page.locator("main h1")).toContainText(heading);
     await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("aria-current", "page");
   }
+  // Contact is the button at the end of the header, not a nav item
+  const contact = page.locator(".sx-header-in").getByRole("link", { name: "Contact", exact: true });
+  await contact.click();
+  await expect(page).toHaveURL(/#\/contact$/);
+  await expect(page.locator("main h1")).toContainText(/Contact|talk/i);
+  await expect(contact).toHaveAttribute("aria-current", "page");
   await nav.getByRole("link", { name: "FRONTIER", exact: true }).click();
   await expect(page).toHaveURL(/#\/frontier\/$/);
   await expect(page.locator("html")).toHaveAttribute("data-site", "editorial");
@@ -232,7 +237,10 @@ test("data-center projects lead the work index as redacted text with no drawings
   const group = page.getByTestId("work-dc");
   await expect(group).toBeVisible();
   await expect(group.getByTestId("work-card")).toHaveCount(6);
-  await expect(group.locator("img")).toHaveCount(0);
+  // client entries carry no pictures; the only images in the group are the labelled AI concept views
+  await expect(group.getByTestId("work-card").locator("img")).toHaveCount(0);
+  const groupImgs = await group.locator("img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute("src") ?? ""));
+  expect(groupImgs.every((s) => s.startsWith("/images/data-hall/"))).toBe(true);
   // The data-center group comes before every other project.
   const first = await page.getByTestId("work-card").first().getAttribute("href");
   expect(first).toBe("#/work/modular-data-centre");
@@ -336,18 +344,79 @@ test("social and icon metadata point at the new brand files", async ({ page }) =
   await expect(page).toHaveTitle(/ARCHVANTA/);
 });
 
-test("home page introduces the site without showing project work", async ({ page }) => {
+test("home page leads with one headline, the three featured projects and the data hall entry", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/");
-  const projectImages = await page
-    .locator("main img")
-    .evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute("src") ?? "").filter((src) => src.includes("/work-media/") && !src.endsWith("/v00.webp")));
-  expect(projectImages).toEqual([]);
+  await expect(page.locator("main h1")).toHaveCount(1);
+  await expect(page.locator(".pmc, .pmc-static")).toHaveCount(3);
   await expect(page.getByTestId("plan-viewer")).toHaveCount(0);
+  // the data hall is shown with its entrance view only; the other three load on #/work
+  const dc = page.getByTestId("home-dc");
+  await dc.scrollIntoViewIfNeeded();
+  await expect(dc.getByText("AI-generated concept views")).toBeVisible();
+  const hallImgs = await page.locator("main img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).currentSrc || (e as HTMLImageElement).src).filter((s) => s.includes("/images/data-hall/")));
+  expect(hallImgs.every((s) => s.includes("/entrance-"))).toBe(true);
   const map = page.getByTestId("site-map");
   await expect(map.locator("a")).toHaveCount(6);
-  await page.getByRole("button", { name: "What is on this site" }).click();
+  await page.getByRole("link", { name: "What is on this site" }).click();
   await expect(map).toBeInViewport();
   await map.getByRole("link", { name: /Drawings/ }).click();
   await expect(page).toHaveURL(/#\/drawings$/);
+});
+
+test("data hall: Home opens the four views on Work, the viewer closes back, and Back restores Home", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#/");
+  const dc = page.getByTestId("home-dc");
+  await dc.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  await dc.getByRole("link", { name: "View all four images" }).click();
+  await expect(page).toHaveURL(/#\/work\?view=data-hall$/);
+  const heading = page.getByRole("heading", { name: "Inside a data hall" });
+  await expect(heading).toBeFocused();
+  const gallery = page.getByTestId("data-hall");
+  await expect(gallery).toHaveCount(1);
+  // the gallery sits in the data center area, above the client entries, and is not a project card
+  const order = await page.evaluate(() => {
+    const g = document.querySelector('[data-testid="data-hall"]')!;
+    const firstCard = document.querySelector('[data-testid="work-dc"] [data-testid="work-card"]')!;
+    return !!(g.compareDocumentPosition(firstCard) & Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  expect(order).toBe(true);
+  await expect(page.getByTestId("work-dc").getByTestId("work-card")).toHaveCount(6);
+  const thumbs = gallery.locator(".sx-hall-thumbs button");
+  const seen = new Set<string>();
+  for (let i = 0; i < 4; i++) {
+    await thumbs.nth(i).click();
+    await expect(thumbs.nth(i)).toHaveAttribute("aria-current", "true");
+    seen.add(await gallery.locator(".sx-hall-active img").evaluate((e) => (e as HTMLImageElement).currentSrc.replace(/-\d+\.(webp|jpg)$/, "")));
+  }
+  expect(seen.size).toBe(4);
+  await thumbs.nth(0).click();
+  await gallery.locator(".sx-hall-open").click();
+  const viewer = page.locator("dialog.sx-hall-viewer");
+  await expect(viewer).toBeVisible();
+  await expect(viewer.getByRole("button", { name: "Close viewer" })).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(viewer.getByText("Between the rows")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(gallery.locator(".sx-hall-open")).toBeFocused();
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/$/);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 40);
+});
+
+test("about page shows Sheet A-02 with the original sheet on request", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#/about");
+  const sheet = page.getByTestId("about-sheet");
+  await expect(sheet.getByRole("heading", { level: 1 })).toContainText(/nothing/i);
+  const open = page.getByTestId("original-sheet");
+  await open.click();
+  const dialog = page.locator("dialog[open]");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await expect(open).toBeFocused();
 });

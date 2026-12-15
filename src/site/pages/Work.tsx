@@ -7,6 +7,9 @@ import { I } from '../icons';
 import { Mark } from '../Logo';
 import { PlanViewer } from '../PlanViewer';
 import { Arrow, ContactCta, PageHead, SecHead, useScrollReveal } from '../shared';
+import { DataHallGallery } from '../DataHallGallery';
+import { HALL_QUERY } from '../dataHall';
+import { entryIsFresh } from '../../lib/historyEntry';
 
 const DC = 'Data Center Design';
 
@@ -46,13 +49,31 @@ function PendingCard() {
   );
 }
 
-export function WorkPage() {
+export function WorkPage({ params }: { params?: URLSearchParams }) {
   const { locale } = useI18n();
   const p = copy.page;
   const w = copy.work;
   const list = projects();
   const cats = useMemo(() => Array.from(new Set(list.map((x) => x.category))), [list]);
   const [cat, setCat] = useState<string | null>(null);
+  const toHall = params?.get('view') === HALL_QUERY.view;
+  // #/work?view=data-hall (from Home): show the data center area and move focus to the gallery heading.
+  // Back/Forward keep the reader's own position instead. Wait two frames so layout and fonts settle.
+  useEffect(() => {
+    if (!toHall || !entryIsFresh()) return;
+    let b = 0;
+    const a = requestAnimationFrame(() => {
+      b = requestAnimationFrame(() => {
+        const h = document.getElementById('sx-hall-title');
+        h?.closest('section')?.scrollIntoView({ block: 'start' });
+        h?.focus({ preventScroll: true });
+      });
+    });
+    return () => {
+      cancelAnimationFrame(a);
+      cancelAnimationFrame(b);
+    };
+  }, [toHall]);
   useScrollReveal(`${locale}${cat}`);
   const shown = list.filter((x) => !cat || x.category === cat);
   const dc = list.filter((x) => x.category === DC);
@@ -70,15 +91,24 @@ export function WorkPage() {
           ))}
         </div>
         {cat ? (
-          <div className="sx-cards">
-            {shown.map((x) => <WorkCard key={x.slug} x={x} />)}
-          </div>
+          <>
+            {cat === DC && (
+              <>
+                <p className="sx-work-note sx-reveal"><I name="lock" /> {pick(w.dcNote, locale)}</p>
+                <DataHallGallery />
+              </>
+            )}
+            <div className="sx-cards">
+              {shown.map((x) => <WorkCard key={x.slug} x={x} />)}
+            </div>
+          </>
         ) : (
           <>
             {dc.length > 0 && (
               <div className="sx-work-group sx-work-group--dc" data-testid="work-dc">
                 <SecHead id="sx-work-dc" label={w.dcLabel} title={w.dcTitle} />
                 <p className="sx-work-note sx-reveal"><I name="lock" /> {pick(w.dcNote, locale)}</p>
+                <DataHallGallery />
                 <div className="sx-cards">
                   {dc.map((x, k) => <WorkCard key={x.slug} x={x} n={k + 1} />)}
                 </div>

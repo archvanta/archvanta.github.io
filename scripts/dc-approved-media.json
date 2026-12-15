@@ -1,4 +1,31 @@
 {
   "note": "Images a data-center project may use. Add a path only after the owner has approved that exact file with client, site and team details removed.",
-  "files": []
+  "files": [],
+  "conceptViewsNote": "AI-generated concept views of a data hall, supplied and approved by the owner on 2026-12-15. They illustrate the data-center practice as a category (Home and the Data center area of #/work), carry no client, site or team details, and must never be placed in any project's gallery, cover or boards.",
+  "conceptViews": [
+    "/images/data-hall/aisle-1440.webp",
+    "/images/data-hall/aisle-1920.webp",
+    "/images/data-hall/aisle-2336.webp",
+    "/images/data-hall/aisle-480.webp",
+    "/images/data-hall/aisle-960.jpg",
+    "/images/data-hall/aisle-960.webp",
+    "/images/data-hall/entrance-1440.webp",
+    "/images/data-hall/entrance-1920.webp",
+    "/images/data-hall/entrance-2336.webp",
+    "/images/data-hall/entrance-480.webp",
+    "/images/data-hall/entrance-960.jpg",
+    "/images/data-hall/entrance-960.webp",
+    "/images/data-hall/overhead-1440.webp",
+    "/images/data-hall/overhead-1920.webp",
+    "/images/data-hall/overhead-2336.webp",
+    "/images/data-hall/overhead-480.webp",
+    "/images/data-hall/overhead-960.jpg",
+    "/images/data-hall/overhead-960.webp",
+    "/images/data-hall/overview-1440.webp",
+    "/images/data-hall/overview-1920.webp",
+    "/images/data-hall/overview-2336.webp",
+    "/images/data-hall/overview-480.webp",
+    "/images/data-hall/overview-960.jpg",
+    "/images/data-hall/overview-960.webp"
+  ]
 }
