@@ -1,17 +1,18 @@
 /*
  * ARCHVANTA site layer — "drawing board" system.
- * Paper and graphite grounds, hairline drafting grid, title-block metadata, one survey-orange accent.
+ * White and graphite grounds, hairline drafting grid, title-block metadata, one survey-orange accent.
  * Everything here is scoped to .sx-* classes so the FRONTIER editorial styles stay untouched.
  */
-@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/estedad/wght.css';
 @import '@fontsource-variable/geist-mono/wght.css';
 @import '@fontsource/instrument-serif/400-italic.css';
 
 :root {
-  --sx-font: 'Geist Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --sx-mono: 'Geist Mono Variable', 'JetBrains Mono Variable', 'Vazirmatn Variable', ui-monospace, monospace;
+  --sx-font: 'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --sx-mono: 'Geist Mono Variable', 'JetBrains Mono Variable', 'Estedad Variable', ui-monospace, monospace;
   --sx-serif: 'Instrument Serif', 'Times New Roman', serif;
-  --sx-fa: 'Vazirmatn Variable', 'Vazirmatn', Tahoma, sans-serif;
+  --sx-fa: 'Estedad Variable', 'Vazirmatn Variable', Tahoma, sans-serif;
   --sx-gutter: clamp(18px, 5vw, 96px);
   --sx-max: 1504px;
   --sx-header: 64px;
@@ -35,20 +36,21 @@
   --sx-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.7);
 }
 :root[data-theme='light'] {
-  --sx-bg: #f7f4ed;
-  --sx-bg-2: #efebe2;
-  --sx-surface: #fffcf6;
-  --sx-ink: #171714;
-  --sx-ink-2: #575750;
-  --sx-muted: #66655e;
-  --sx-line: #e2ded4;
-  --sx-line-2: #d1cec5;
-  --sx-grid: rgb(23 23 20 / 0.05);
+  /* white (owner's choice, 2026-12-15): pure white ground, neutral greys, no cream */
+  --sx-bg: #ffffff;
+  --sx-bg-2: #f5f5f4;
+  --sx-surface: #ffffff;
+  --sx-ink: #111111;
+  --sx-ink-2: #545454;
+  --sx-muted: #6b6b6b;
+  --sx-line: #ebebeb;
+  --sx-line-2: #d4d4d4;
+  --sx-grid: rgb(17 17 17 / 0.045);
   --sx-accent: #f45b16;
-  --sx-accent-ink: #af3600;
-  --sx-on-accent: #fffcf6;
-  --sx-sheet: #fffcf6;
-  --sx-shadow: 0 30px 70px -45px rgb(40 30 10 / 0.45);
+  --sx-accent-ink: #b23a00;
+  --sx-on-accent: #ffffff;
+  --sx-sheet: #ffffff;
+  --sx-shadow: 0 30px 70px -45px rgb(0 0 0 / 0.28);
 }
 
 /* Brand routes take over the page ground; FRONTIER routes keep their own. */
@@ -173,7 +175,7 @@ html[lang='fa'] .sx-btn { font-family: var(--sx-fa); }
 }
 .sx-brand { display: inline-flex; align-items: center; gap: 12px; color: var(--sx-ink); text-decoration: none; flex: none; }
 .sx-brand .sx-mark { inline-size: 30px; block-size: 30px; }
-.sx-brand .sx-wordmark { block-size: 13px; inline-size: auto; }
+.sx-wordmark { font: 700 15px/1 var(--sx-font); letter-spacing: 0.24em; margin-inline-end: -0.24em; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 .sx-nav { margin-inline-start: auto; }
 .sx-nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .sx-nav a {
@@ -586,7 +588,7 @@ html[lang='fa'] .sx-footer h3 { font-family: var(--sx-fa); letter-spacing: 0; fo
 .sx-footer a { color: var(--sx-ink-2); text-decoration: none; transition: color 0.2s; }
 .sx-footer a:hover { color: var(--sx-ink); }
 .sx-footer-about p { color: var(--sx-ink-2); max-inline-size: 36ch; margin-block-start: 16px; }
-.sx-footer-big { display: block; inline-size: 100%; block-size: auto; color: var(--sx-ink); opacity: 0.95; padding-block: 8px 24px; }
+.sx-footer-big { display: block; color: var(--sx-ink); opacity: 0.95; padding-block: 8px 24px; font: 800 clamp(44px, 13.2vw, 212px)/0.9 var(--sx-font); letter-spacing: -0.02em; white-space: nowrap; direction: ltr; text-align: start; overflow: hidden; }
 .sx-footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 18px 28px; border-block-start: 1px solid var(--sx-line); }
 @media (max-width: 860px) { .sx-footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sx-footer-about { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .sx-footer-top { grid-template-columns: minmax(0, 1fr); } }
@@ -655,3 +657,6 @@ html[lang='fa'] .sx-card-kicker { font-family: var(--sx-fa); font-style: normal;
 .sx-work-group--dc .sx-card-kicker { font-size: clamp(22px, 2vw, 30px); }
 @media (max-width: 1100px) { .sx-work-group--dc .sx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .sx-work-group--dc .sx-cards { grid-template-columns: 1fr; gap: 44px; } }
+
+/* Portfolio routes: shared text roles use the site faces (Manrope / Estedad); FRONTIER keeps its own. */
+html[data-site='brand'] { --font-latin: var(--sx-font); --font-fa: var(--sx-fa); }

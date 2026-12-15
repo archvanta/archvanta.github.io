@@ -183,11 +183,11 @@ test("Persian layout is right-to-left with Persian copy and fonts", async ({ pag
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator("main h1")).toHaveText("آخرین سایه‌ی زمان");
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Vazirmatn");
+  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Estedad");
   await page.locator(".sx-header .sx-lang").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page).toHaveURL(/#\/work\/the-last-shadow-of-time$/);
-  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Geist");
+  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Manrope");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   expect(await page.evaluate(() => localStorage.getItem("signal-ai:locale"))).toBe("en");
@@ -344,18 +344,23 @@ test("social and icon metadata point at the new brand files", async ({ page }) =
   await expect(page).toHaveTitle(/ARCHVANTA/);
 });
 
-test("home page leads with one headline, the three featured projects and the data hall entry", async ({ page }) => {
+test("home page leads with one headline, the four data hall views and the three featured projects", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/");
   await expect(page.locator("main h1")).toHaveCount(1);
+  const hero = page.getByTestId("hero-hall");
+  await expect(hero.getByText("AI-generated concept views")).toBeVisible();
+  await expect(hero.getByText("01 / 04", { exact: true })).toBeVisible();
+  await expect(hero.locator(".sx-hero-hall-thumbs button")).toHaveCount(4);
+  await hero.getByRole("button", { name: "Next view" }).click();
+  await expect(hero.getByText("02 / 04", { exact: true })).toBeVisible();
+  await expect(hero.locator(".sx-hero-hall-thumbs button").nth(1)).toHaveAttribute("aria-current", "true");
+  await hero.locator(".sx-hall-open").click();
+  await expect(page.locator("dialog.sx-hall-viewer")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog.sx-hall-viewer")).toHaveCount(0);
   await expect(page.locator(".pmc, .pmc-static")).toHaveCount(3);
   await expect(page.getByTestId("plan-viewer")).toHaveCount(0);
-  // the data hall is shown with its entrance view only; the other three load on #/work
-  const dc = page.getByTestId("home-dc");
-  await dc.scrollIntoViewIfNeeded();
-  await expect(dc.getByText("AI-generated concept views")).toBeVisible();
-  const hallImgs = await page.locator("main img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).currentSrc || (e as HTMLImageElement).src).filter((s) => s.includes("/images/data-hall/")));
-  expect(hallImgs.every((s) => s.includes("/entrance-"))).toBe(true);
   const map = page.getByTestId("site-map");
   await expect(map.locator("a")).toHaveCount(6);
   await page.getByRole("link", { name: "What is on this site" }).click();
@@ -407,16 +412,20 @@ test("data hall: Home opens the four views on Work, the viewer closes back, and 
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 40);
 });
 
-test("about page shows Sheet A-02 with the original sheet on request", async ({ page }) => {
+test("architecture film is scrubbed by scrolling, and is a still under reduced motion", async ({ page }) => {
+  await page.goto("/#/");
+  const film = page.getByTestId("arch-film");
+  await film.scrollIntoViewIfNeeded();
+  const video = film.locator("video");
+  await expect(video).toHaveCount(1);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0);
+  const start = await page.evaluate(() => document.querySelector(".sx-film-run")!.getBoundingClientRect().top + scrollY);
+  const span = await page.evaluate(() => (document.querySelector(".sx-film-run") as HTMLElement).offsetHeight - innerHeight);
+  await page.evaluate((y) => scrollTo(0, y), start + span * 0.5);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(8);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/#/about");
-  const sheet = page.getByTestId("about-sheet");
-  await expect(sheet.getByRole("heading", { level: 1 })).toContainText(/nothing/i);
-  const open = page.getByTestId("original-sheet");
-  await open.click();
-  const dialog = page.locator("dialog[open]");
-  await expect(dialog).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.locator("dialog[open]")).toHaveCount(0);
-  await expect(open).toBeFocused();
+  await page.reload();
+  await expect(page.getByTestId("arch-film").locator("video")).toHaveCount(0);
+  await expect(page.getByTestId("arch-film").locator("img.sx-film-media")).toHaveCount(1);
 });

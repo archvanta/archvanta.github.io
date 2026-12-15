@@ -6,19 +6,11 @@ import { copy, person, pick, practice, projects, sheets, ventures } from '../con
 import { Discipline, I } from '../icons';
 import { featured } from '../featured';
 import { ProjectMorphCard } from '../ProjectMorphCard';
-import { DataHallTeaser } from '../DataHallGallery';
-import { HALL_QUERY } from '../dataHall';
+import { HeroHall } from '../DataHallGallery';
+import { ArchitectureFilm } from '../ArchitectureFilm';
+import { hallCopy, HALL_QUERY } from '../dataHall';
 import { Arrow, ContactCta, SecHead, useScrollReveal } from '../shared';
 
-/** The Last Shadow of Time, aerial view (real project render). */
-const HERO = {
-  // work-media/images/v43.webp with its white export margin trimmed (scripts/make-derivatives.py cover)
-  src: '/images/home/cover-last-shadow-1476.webp',
-  srcSet: '/images/home/cover-last-shadow-960.webp 960w, /images/home/cover-last-shadow-1476.webp 1476w',
-  w: 1476,
-  h: 708,
-  slug: 'the-last-shadow-of-time',
-};
 
 /** Two or three translucent oblique forms behind the cover picture. Decorative only. */
 function HeroGeometry() {
@@ -79,11 +71,6 @@ function Ticker() {
 function Hero() {
   const { locale } = useI18n();
   const h = copy.hero;
-  const fmt = (n: number) => n.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US');
-  const counts = [
-    projects().length ? `${fmt(projects().length)} ${locale === 'fa' ? 'پروژه' : 'projects'}` : '',
-    sheets().length ? `${fmt(sheets().length)} ${locale === 'fa' ? 'شیت آنلاین' : 'sheets online'}` : '',
-  ].filter(Boolean);
   return (
     <section className="sx-hero sx-cover" aria-labelledby="sx-hero-title">
       <div className="sx-cover-grid">
@@ -119,31 +106,63 @@ function Hero() {
             </a>
           </p>
         </div>
-        <figure className="sx-cover-media">
+        <div className="sx-cover-media">
           <HeroGeometry />
-          <div className="sx-cover-frame">
-            <img
-              src={HERO.src}
-              srcSet={HERO.srcSet}
-              sizes="(max-width: 900px) 100vw, 50vw"
-              width={HERO.w}
-              height={HERO.h}
-              alt={pick(h.capAlt, locale)}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </div>
-          <figcaption className="sx-cover-cap">
-            <span className="sx-cover-cap-title">{pick(h.capTitle, locale)}</span>
-            <span className="sx-cover-cap-note">{pick(h.capNote, locale)}</span>
-            <span className="sx-cover-cap-row">
-              {counts.length > 0 && <span className="sx-mono sx-fa-ok">{counts.join(locale === 'fa' ? '، ' : ', ')}</span>}
-              <a className="sx-link" href={brandHref(`/work/${HERO.slug}`)}>{pick(h.capLink, locale)} <Arrow /></a>
-            </span>
-          </figcaption>
-        </figure>
+          <HeroHall href={brandHref('/work', HALL_QUERY)} />
+        </div>
       </div>
       <Ticker />
+    </section>
+  );
+}
+
+const FEATURE = {
+  slug: 'the-last-shadow-of-time',
+  aerial: { src: '/work-media/images/ls-aerial-title.webp', w: 2000, h: 797 },
+  exploded: { src: '/work-media/images/ls-exploded.webp', w: 2000, h: 972 },
+  sheet: { src: '/work-media/images/ls-sheet.webp', w: 1500, h: 2000 },
+};
+
+/** The Last Shadow of Time: the aerial banner (its title is part of the picture, so no headline over it) and two drawings. */
+function FeaturedProject() {
+  const { locale } = useI18n();
+  const m = copy.home;
+  const p = projects().find((x) => x.slug === FEATURE.slug);
+  if (!p) return null;
+  const title = tr(p.title, locale);
+  const href = brandHref(`/work/${FEATURE.slug}`);
+  return (
+    <section className="sx-section sx-wrap sx-feature" aria-labelledby="sx-feature" data-testid="home-feature">
+      <header className="sx-feature-head">
+        <span className="sx-mono sx-fa-ok">{pick(m.featLabel, locale)}</span>
+        <h2 id="sx-feature" tabIndex={-1} className="sx-visually-hidden">{title}</h2>
+        <p className="sx-feature-meta">{pick(m.featMeta, locale)}</p>
+      </header>
+      <a className="sx-feature-banner" href={href} aria-label={`${pick(m.featOpen, locale)}: ${title}`}>
+        <img
+          src={FEATURE.aerial.src}
+          width={FEATURE.aerial.w}
+          height={FEATURE.aerial.h}
+          alt={locale === 'fa' ? `${title}: نمای هوایی مفهومی با عنوان پروژه` : `${title}: aerial concept view with the project title`}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <div className="sx-feature-row">
+        <figure className="sx-feature-fig sx-feature-fig--wide">
+          <span className="sx-feature-mat"><img src={FEATURE.exploded.src} width={FEATURE.exploded.w} height={FEATURE.exploded.h} alt={locale === 'fa' ? 'دیاگرام انفجاری: پوستهٔ متحرک نما روی حجم اصلی' : 'Exploded diagram: the kinetic façade skin above the main volume'} loading="lazy" decoding="async" /></span>
+          <figcaption>{locale === 'fa' ? 'دیاگرام انفجاری' : 'Exploded diagram'}</figcaption>
+        </figure>
+        <figure className="sx-feature-fig">
+          <span className="sx-feature-mat"><img src={FEATURE.sheet.src} width={FEATURE.sheet.w} height={FEATURE.sheet.h} alt={locale === 'fa' ? 'شیت نمای شرقی، نمای شمالی و برش A–A' : 'Sheet with the east and north elevations and section A–A'} loading="lazy" decoding="async" /></span>
+          <figcaption>{locale === 'fa' ? 'نما و برش' : 'Elevations & section'}</figcaption>
+        </figure>
+        <div className="sx-feature-text">
+          <p>{pick(m.featBody, locale)}</p>
+          <p className="sx-hall-label sx-fa-ok">{pick(m.featAi, locale)}</p>
+          <a className="sx-btn sx-btn--solid" href={href}>{pick(m.featOpen, locale)} <Arrow /></a>
+        </div>
+      </div>
     </section>
   );
 }
@@ -159,10 +178,12 @@ function SelectedWork() {
       <div className="sx-morph-grid">
         {featured().map((f) => <ProjectMorphCard key={f.slug} item={f} />)}
       </div>
-      <article className="sx-dc-feature" aria-labelledby="sx-dc-feature">
-        <DataHallTeaser href={brandHref('/work', HALL_QUERY)}>
-          <p className="sx-kicker sx-fa-ok">{pick(m.dcKicker, locale)}</p>
+      <article className="sx-dc-feature" aria-labelledby="sx-dc-feature" data-testid="home-dc">
+        <div className="sx-dc-feature-head">
+          <p className="sx-hall-label sx-fa-ok">{pick(m.dcKicker, locale)}</p>
           <h3 id="sx-dc-feature">{pick(m.dcTitle, locale)}</h3>
+        </div>
+        <div className="sx-dc-feature-body">
           <p>{pick(m.dcBody, locale)}</p>
           {dcCount > 0 && (
             <p className="sx-dc-meta">
@@ -172,14 +193,17 @@ function SelectedWork() {
               </span>
             </p>
           )}
-          <a className="sx-link" href={brandHref('/work')}>{pick(m.dcLink, locale)} <Arrow /></a>
-        </DataHallTeaser>
+          <p className="sx-dc-links">
+            <a className="sx-link" href={brandHref('/work')}>{pick(m.dcLink, locale)} <Arrow /></a>
+            <a className="sx-link" href={brandHref('/work', HALL_QUERY)}>{pick(hallCopy.viewAll, locale)} <Arrow /></a>
+          </p>
+        </div>
       </article>
     </section>
   );
 }
 
-const PREVIEW_SHEETS = ['v34', 'v38', 'tv-04', 'tv-05'];
+const PREVIEW_SHEETS = ['ls-sheet', 'v38', 'tv-04', 'tv-05'];
 
 function DrawingPreview() {
   const { locale } = useI18n();
@@ -308,8 +332,7 @@ function AboutTeaser() {
       <SecHead id="sx-about" label={m.aboutLabel} title={m.aboutTitle} />
       <div className="sx-hello">
         <figure className="sx-hello-portrait">
-          <img className="sx-ht-light" src="/images/about/amin-halftone-light.webp" alt={pick(person.name, locale)} width={1400} height={1460} loading="lazy" decoding="async" />
-          <img className="sx-ht-dark" src="/images/about/amin-halftone-dark.webp" alt={pick(person.name, locale)} width={1400} height={1460} loading="lazy" decoding="async" />
+          <img src={person.portrait} alt={pick(person.name, locale)} width={1186} height={1197} loading="lazy" decoding="async" />
         </figure>
         <div className="sx-hello-body">
           <p className="sx-lede">{pick(copy.about.lede, locale)}</p>
@@ -336,7 +359,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <SelectedWork />
+      <FeaturedProject />
+      <ArchitectureFilm>
+        <SelectedWork />
+      </ArchitectureFilm>
       <DrawingPreview />
       <AboutTeaser />
       <SiteMap />

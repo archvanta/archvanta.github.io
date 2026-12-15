@@ -34,7 +34,7 @@ const R_OUT = 18;
 const INSET = 8;
 const R_IN = R_OUT - INSET;
 const OMEGA = 6.5;
-const T_REST = 22;
+const T_REST = 19;
 const T_OPEN = 28;
 
 const copyFor = {

@@ -6,7 +6,6 @@ import { portfolio, tr } from '../../content/portfolio';
 import { capabilitySteps, copy, person, pick, sheets, type L } from '../content';
 import { I } from '../icons';
 import { VentureCards } from './Home';
-import { AboutMethodSheet } from '../AboutSheet';
 import { Arrow, ContactCta, PageHead, SecHead, useScrollReveal } from '../shared';
 
 const t = (en: string, fa: string): L => ({ en, fa });
@@ -59,15 +58,17 @@ export function AboutPage() {
   ];
   return (
     <>
-      <AboutMethodSheet />
-      <section className="sx-section sx-wrap sx-about-intro" aria-labelledby="sx-intro">
-        <SecHead id="sx-intro" label={t('01 — Profile', '۰۱ — معرفی')} title={t('Architectural designer, Tehran', 'طراح معماری، تهران')} />
+      <div className="sx-wrap">
+        <PageHead title={copy.page.aboutTitle} />
+      </div>
+      <section className="sx-section sx-wrap" style={{ paddingBlockStart: 56 }}>
         <div className="sx-about">
-          <figure className="sx-portrait">
-            <img src={person.portrait} alt={pick(t('MohammadAmin Sadeghi, studio photograph', 'محمدامین صادقی، عکس استودیویی'), locale)} width="1186" height="1197" loading="lazy" decoding="async" />
+          <figure className="sx-portrait sx-reveal">
+            <img src={person.portrait} alt={pick(person.name, locale)} width="791" height="798" decoding="async" />
             <figcaption><span>{pick(person.name, locale)}</span><span>{pick(person.city, locale)}</span></figcaption>
           </figure>
-          <div className="sx-about-body">
+          <div className="sx-about-body sx-reveal">
+            <span className="sx-mono sx-fa-ok">{pick(person.role, locale)} · {pick(person.city, locale)}</span>
             <p className="sx-lede">{tr(prof.aboutLead, locale)}</p>
             {prof.about.map((para) => <p key={para}>{tr(para, locale)}</p>)}
             <div className="sx-stats">
@@ -84,7 +85,7 @@ export function AboutPage() {
       </section>
 
       <section className="sx-section sx-wrap" aria-labelledby="sx-cap">
-        <SecHead id="sx-cap" label={t('02 — Method', '۰۲ — روش کار')} title={t('Technical spaces: the method', 'فضاهای فنی: روش کار')} />
+        <SecHead id="sx-cap" label={t('Capability', 'توانمندی')} title={t('Technical spaces: the method', 'فضاهای فنی: روش کار')} />
         <div className="sx-capability sx-reveal">
           <CapabilityDiagram />
           <div style={{ display: 'grid', gap: 20 }}>
@@ -104,7 +105,7 @@ export function AboutPage() {
       </section>
 
       <section className="sx-section sx-wrap" aria-labelledby="sx-cv">
-        <SecHead id="sx-cv" label={t('03 — Record', '۰۳ — سوابق')} title={t('Experience & skills', 'سابقه و مهارت‌ها')} />
+        <SecHead id="sx-cv" label={t('Record', 'سوابق')} title={t('Experience & skills', 'سابقه و مهارت‌ها')} />
         <div className="sx-cv sx-reveal">
           <h3>{pick(t('Experience', 'سابقهٔ کاری'), locale)}</h3>
           <ul className="sx-cv-list">

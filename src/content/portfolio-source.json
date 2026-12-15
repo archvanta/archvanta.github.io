@@ -591,6 +591,7 @@
           "Exterior",
           [
             "/work-media/images/v29.webp",
+            "/work-media/images/ls-aerial-title.webp",
             "/work-media/images/v30.webp"
           ]
         ],
@@ -603,19 +604,18 @@
           ]
         ],
         [
-          "Plans, elevations & section",
+          "Elevations & section",
           [
-            "/work-media/images/v34.webp",
-            "/work-media/images/v35.webp",
             "/work-media/images/v36.webp",
             "/work-media/images/v37.webp",
-            "/work-media/images/v38.webp"
+            "/work-media/images/v38.webp",
+            "/work-media/images/ls-sheet.webp"
           ]
         ],
         [
           "Massing & envelope",
           [
-            "/work-media/images/v39.webp",
+            "/work-media/images/ls-exploded.webp",
             "/work-media/images/v40.webp"
           ]
         ],
@@ -682,6 +682,13 @@
           "r": 1.64
         },
         {
+          "src": "/work-media/images/ls-aerial-title.webp",
+          "label": "Aerial concept",
+          "caption": "AI-generated concept visual of the design, with its title.",
+          "aspect": "wide",
+          "r": 2.51
+        },
+        {
           "src": "/work-media/images/v31.webp",
           "label": "Colonnade",
           "caption": "The fin colonnade along the glazed face.",
@@ -710,11 +717,11 @@
           "r": 1.52
         },
         {
-          "src": "/work-media/images/v39.webp",
+          "src": "/work-media/images/ls-exploded.webp",
           "label": "Exploded assembly",
-          "caption": "Structure, envelope and roof separated.",
+          "caption": "AI-generated concept visual: the kinetic façade skin lifted off the main volume.",
           "aspect": "plan",
-          "r": 2.15
+          "r": 2.06
         },
         {
           "src": "/work-media/images/v40.webp",
@@ -743,16 +750,11 @@
           "r": 3.12
         },
         {
-          "src": "/work-media/images/v34.webp",
-          "label": "Plan — level 01",
+          "src": "/work-media/images/ls-sheet.webp",
+          "label": "Elevations & section sheet",
+          "caption": "AI-generated concept sheet: east and north elevations and section A–A.",
           "aspect": "plan",
-          "r": 0.61
-        },
-        {
-          "src": "/work-media/images/v35.webp",
-          "label": "Plan — level 02",
-          "aspect": "plan",
-          "r": 0.61
+          "r": 0.75
         }
       ],
       "boards": {

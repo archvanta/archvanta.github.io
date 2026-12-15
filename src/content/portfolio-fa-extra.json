@@ -41,8 +41,6 @@
   "North elevation": "نمای شمالی",
   "Section": "برش",
   "Through the central void.": "از میان فضای خالی مرکزی.",
-  "Plan — level 01": "پلان — طبقهٔ ۱",
-  "Plan — level 02": "پلان — طبقهٔ ۲",
   "Board 01": "شیت ارائهٔ ۱",
   "Concept, site, volumetric development, sections, plans and exterior views.": "ایده، سایت، توسعهٔ حجمی، برش‌ها، پلان‌ها و نماهای بیرونی.",
   "Board 02": "شیت ارائهٔ ۲",
@@ -219,5 +217,11 @@
   "Retrofit rewards resolving the immovable constraints first. Once the grid, slab and risers were drawn accurately, the cabinet row had far fewer viable positions than it first appeared — and the right one became obvious rather than negotiated.": "در بازسازی، حل کردن محدودیت‌های جابه‌جانشدنی در ابتدا نتیجه می‌دهد. وقتی شبکه، دال و رایزرها دقیق ترسیم شدند، ردیف کابینت‌ها جاهای ممکن بسیار کمتری از آنچه در ابتدا به نظر می‌رسید داشت و جای درست بدیهی شد، نه موضوع مذاکره.",
   "1.20 m": "۱٫۲۰ متر",
   "48": "۴۸",
-  "1": "۱"
+  "1": "۱",
+  "Elevations & section": "نما و برش",
+  "Aerial concept": "نمای هوایی مفهومی",
+  "AI-generated concept visual of the design, with its title.": "تصویر مفهومی طرح، ساخته‌شده با هوش مصنوعی، همراه با عنوان پروژه.",
+  "AI-generated concept visual: the kinetic façade skin lifted off the main volume.": "تصویر مفهومی ساخته‌شده با هوش مصنوعی: پوستهٔ متحرک نما جدا از حجم اصلی.",
+  "Elevations & section sheet": "شیت نما و برش",
+  "AI-generated concept sheet: east and north elevations and section A–A.": "شیت مفهومی ساخته‌شده با هوش مصنوعی: نمای شرقی، نمای شمالی و برش A–A."
 }

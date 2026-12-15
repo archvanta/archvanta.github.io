@@ -51,9 +51,9 @@ describe("canonical application boundaries", () => {
       slug: "ramsar-urban-baseline-study",
     });
     expect(appRoute("#/projects")).toMatchObject({ page: "work" });
-    const drawings = appRoute("#/drawings?sheet=v35");
+    const drawings = appRoute("#/drawings?sheet=v38");
     expect(drawings).toMatchObject({ kind: "brand", page: "drawings" });
-    expect(drawings.kind === "brand" && drawings.params.get("sheet")).toBe("v35");
+    expect(drawings.kind === "brand" && drawings.params.get("sheet")).toBe("v38");
     expect(appRoute("#/ventures")).toMatchObject({ page: "ventures" });
     expect(appRoute("#/ventures/frontier")).toMatchObject({ page: "venture", slug: "frontier" });
     expect(appRoute("#/lab")).toMatchObject({ page: "ventures" });

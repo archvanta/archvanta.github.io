@@ -29,7 +29,7 @@ describe('theme', () => {
   it('uses paper and graphite chrome colours on the portfolio routes', () => {
     document.documentElement.dataset.site = 'brand';
     setTheme('light');
-    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#f7f4ed');
+    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#ffffff');
     setTheme('dark');
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#101110');
     delete document.documentElement.dataset.site;
