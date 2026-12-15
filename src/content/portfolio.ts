@@ -21,6 +21,8 @@ export interface PortfolioProject {
   model?: string;
   tools?: string[];
   kind?: string;
+  /** Professional (client) work or an academic project; left out where the owner has not said. */
+  context?: 'professional' | 'academic';
   kicker?: string;
   discipline?: string;
   overview?: string;

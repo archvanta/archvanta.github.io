@@ -350,7 +350,8 @@
       "challenge": "A container gives almost no tolerance. Cabinet depth, in-row cooling width, door swing and the service aisle all have to fit inside a fixed internal width, with cable ladder and cooling pipework sharing one ceiling void.",
       "approach": "The enclosure was modelled as separable layers — floor, walls, ceiling, cabinets, cooling, electrical, cabling, security — each exported individually, so the assembly could be shown building up one system at a time. A white-model language carries depth through shadow alone, which keeps a cutaway of thirty components legible.",
       "solution": "A single-sided cabinet row with in-row cooling interleaved between cabinets, plant concentrated at the door end, and a full-length service aisle opposite — one clear walking route end to end, whichever cabinet is being worked on.",
-      "learned": "Modelling every component at true dimensions costs the time up front and saves all of it later. The clashes it exposed — a door swing against a panel, a ladder against a cooling pipe — would each have been a site problem."
+      "learned": "Modelling every component at true dimensions costs the time up front and saves all of it later. The clashes it exposed — a door swing against a panel, a ladder against a cooling pipe — would each have been a site problem.",
+      "context": "professional"
     },
     {
       "slug": "two-level-facility",
@@ -400,7 +401,8 @@
       "challenge": "Making one organisational rule work across two floors of different depth, so that pod, cooling bays and circulation all resolve against the same column grid and the same access-floor module rather than each floor being planned from scratch.",
       "approach": "Zoning drives the plan: every zone reads directly off the structural grid, so nothing has a position that has to be explained. A restrained material base — white raised flooring, grey suspended ceiling, black cabinetry — with colour used as function, not decoration: one colour marks IT equipment, another marks in-room cooling, consistently across both floors.",
       "solution": "One repeating unit — a contained cold-aisle pair with its cooling bay — set out on the grid and simply repeated. The upper level develops it fully around a twelve-cabinet central pod; the lower level keeps its existing arrangement and is documented as reference.",
-      "learned": "Drawing the zoning diagram before the rack layout, rather than after, made the layout almost self-evident. Tying the colour logic to function meant the same drawings worked for the design presentation and for the engineers."
+      "learned": "Drawing the zoning diagram before the rack layout, rather than after, made the layout almost self-evident. Tying the colour logic to function meant the same drawings worked for the design presentation and for the engineers.",
+      "context": "professional"
     },
     {
       "slug": "technical-level-48-racks",
@@ -448,7 +450,8 @@
       "challenge": "The proposal had to be read and approved by people who do not read technical drawings, without simplifying the content to the point of being useless to the engineers who would build it.",
       "approach": "Four axonometrics in sequence — the whole length, the interior, the shell alone, then a close view. Each adds exactly one layer of information, from a consistent viewing angle so the eye never has to reorient. Every value in the document is marked as observed, documented or scaled, so a reader can tell a printed dimension from a measured one.",
       "solution": "A layered drawing sequence that works as both a narrative for decision-makers and a technical reference — the same geometry filtered four ways, rather than two separate sets to keep in sync.",
-      "learned": "Deciding what each image is allowed to say — and what it must leave out — did more for the proposal than any amount of added detail would have."
+      "learned": "Deciding what each image is allowed to say — and what it must leave out — did more for the proposal than any amount of added detail would have.",
+      "context": "professional"
     },
     {
       "slug": "rack-room-reorganisation",
@@ -496,7 +499,8 @@
       "challenge": "The room existed and was in use. Everything had to be resolved inside it: an orderly, disciplined equipment arrangement, clear access and circulation throughout, provision for maintenance and servicing, and coordination between installed equipment and the architectural shell.",
       "approach": "Existing condition captured as an axonometric first, then the proposal drawn from exactly the same viewpoint, so the change reads without explanation. The layout was then issued as a properly titled technical drawing rather than a presentation image.",
       "solution": "Twenty-four racks in two parallel rows of twelve, positioned back-to-back around a shared aisle with cooling units at both flanks, and 1.20 m maintained along the rows for servicing and circulation.",
-      "learned": "Drawing the existing condition properly — not as a sketch, but at the same quality as the proposal — is what made the improvement arguable rather than merely asserted."
+      "learned": "Drawing the existing condition properly — not as a sketch, but at the same quality as the proposal — is what made the improvement arguable rather than merely asserted.",
+      "context": "professional"
     },
     {
       "slug": "existing-hall-conversion",
@@ -530,7 +534,8 @@
           "1.20 m clear width"
         ]
       ],
-      "challenge": "Working within an existing shell places the design problem where the constraints are: fixed column positions, fixed clear dimensions, an existing glazed perimeter, an existing floor build-up, and support rooms and a stair core that cannot be relocated."
+      "challenge": "Working within an existing shell places the design problem where the constraints are: fixed column positions, fixed clear dimensions, an existing glazed perimeter, an existing floor build-up, and support rooms and a stair core that cannot be relocated.",
+      "context": "professional"
     },
     {
       "slug": "data-hall-retrofit",
@@ -575,7 +580,8 @@
       "challenge": "Fitting a coherent, serviceable cabinet row into a shell whose column grid, slab level and riser positions were already fixed, while keeping the contained aisle, door swings and maintenance clearances within acceptable limits.",
       "approach": "The proposal was written to one strict rule: every quantity stated is read from the drawings or counted from them. Where the documentation carried no figure, it was recorded as not specified rather than estimated. Capacities and equipment specifications are absent from the source material and are asserted nowhere.",
       "solution": "A single continuous contained row on the long axis, plant pushed to the row ends, and a perimeter technical corridor that lets a technician reach any cabinet face without entering the contained aisle.",
-      "learned": "Retrofit rewards resolving the immovable constraints first. Once the grid, slab and risers were drawn accurately, the cabinet row had far fewer viable positions than it first appeared — and the right one became obvious rather than negotiated."
+      "learned": "Retrofit rewards resolving the immovable constraints first. Once the grid, slab and risers were drawn accurately, the cabinet row had far fewer viable positions than it first appeared — and the right one became obvious rather than negotiated.",
+      "context": "professional"
     },
     {
       "slug": "the-last-shadow-of-time",
@@ -775,7 +781,8 @@
             "r": 0.7
           }
         ]
-      }
+      },
+      "context": "academic"
     },
     {
       "slug": "physical-education-faculty",
@@ -918,7 +925,8 @@
           "Package",
           "38 slides · 77-page report · 15 GIS maps"
         ]
-      ]
+      ],
+      "context": "academic"
     }
   ],
   "objects": [
