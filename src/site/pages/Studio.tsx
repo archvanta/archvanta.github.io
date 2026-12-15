@@ -5,7 +5,7 @@ import { brandHref } from '../../lib/unifiedRouter';
 import { portfolio, tr } from '../../content/portfolio';
 import { capabilitySteps, copy, person, pick, sheets, type L } from '../content';
 import { I } from '../icons';
-import { VentureCards } from './VentureCards';
+import { VentureCards } from './Home';
 import { Arrow, ContactCta, PageHead, SecHead, useScrollReveal } from '../shared';
 
 const t = (en: string, fa: string): L => ({ en, fa });

@@ -1,7 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { useI18n } from '../lib/i18n';
 import { brandHref } from '../lib/unifiedRouter';
-import { brandName } from './brand';
 import { copy, pick, type L } from './content';
 import { I } from './icons';
 
@@ -50,7 +49,7 @@ export function PageHead({ crumb, title, body }: { crumb?: L; title: L; body?: L
   return (
     <header className="sx-page-head">
       <nav className="sx-crumbs sx-mono sx-fa-ok" aria-label={locale === 'fa' ? 'مسیر' : 'Breadcrumb'}>
-        <a href={brandHref("/")}>{brandName(locale)}</a>
+        <a href={brandHref('/')}>ARCHVANTA</a>
         <span aria-hidden="true">/</span>
         <span>{pick(crumb ?? title, locale)}</span>
       </nav>

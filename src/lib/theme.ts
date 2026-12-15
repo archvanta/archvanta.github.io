@@ -41,12 +41,6 @@ export function initTheme(): void {
   apply(readStoredTheme());
 }
 
-/** Brand routes are light-only: apply light without touching the stored FRONTIER preference. */
-export function lockLightTheme(): void {
-  apply('light');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#EFE6D6');
-}
-
 export function useTheme(): { theme: Theme; setTheme: (t: Theme) => void; toggle: () => void } {
   const theme = useSyncExternalStore(
     (cb) => {

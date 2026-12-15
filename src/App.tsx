@@ -23,10 +23,7 @@ import { useHash, routePath } from "./lib/router";
 import { appRoute } from "./lib/unifiedRouter";
 import { focusSection } from "./lib/focus";
 import { projectCatalog } from "./content/catalog";
-import { restoreScroll } from "./lib/smoothScroll";
-import { initTheme, lockLightTheme } from "./lib/theme";
-import { brandName } from "./site/brand";
-import { home } from "./site/poster/copy";
+import { restoreScroll, useSmoothScroll } from "./lib/smoothScroll";
 const SitePages = lazy(() => import("./site/SitePages"));
 const EditorialPage = lazy(() =>
   import("./EditorialPage").then((m) => ({ default: m.EditorialPage })),
@@ -51,6 +48,7 @@ export function App({
   const meta = useAsync(() => data.meta(), [data]);
   const positions = useRef(new Map<string, number>());
   const path = routePath(hash);
+  useSmoothScroll();
   useLayoutEffect(() => {
     restoreScroll(positions.current.get(path) || 0);
     const record = () => positions.current.set(path, window.scrollY);
@@ -59,20 +57,16 @@ export function App({
   }, [path]);
   useLayoutEffect(() => {
     document.documentElement.dataset.site = route.kind;
-    // The brand shell is light-only; FRONTIER keeps its own stored theme.
-    if (route.kind === "brand") lockLightTheme();
-    else initTheme();
   }, [route.kind]);
   useEffect(() => {
-    const who = brandName(locale);
     const label =
       route.kind === "editorial"
-        ? `FRONTIER | News & Insights — ${who}`
+        ? "FRONTIER | News & Insights — ARCHVANTA"
         : route.page === "project"
-          ? `${projectCatalog(locale).find((p) => p.slug === route.slug)?.title || "Project"} — ${who}`
+          ? `${projectCatalog(locale).find((p) => p.slug === route.slug)?.title || "Project"} — ARCHVANTA`
           : route.page === "home"
-            ? home.title[locale]
-            : `${route.page === "venture" && route.slug === "frontier" ? "FRONTIER" : route.page.charAt(0).toUpperCase() + route.page.slice(1)} — ${who}`;
+            ? "ARCHVANTA — MohammadAmin Sadeghi, architectural designer"
+            : `${route.page === "venture" && route.slug === "frontier" ? "FRONTIER" : route.page.charAt(0).toUpperCase() + route.page.slice(1)} — ARCHVANTA`;
     document.title = label;
   }, [route, locale]);
   return (

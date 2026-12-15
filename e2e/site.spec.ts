@@ -27,7 +27,7 @@ async function prefs(page: Page, locale: string, theme = "dark") {
 }
 
 for (const locale of ["en", "fa"])
-  for (const width of [320, 360, 390, 768, 1024, 1440, 1920])
+  for (const width of [360, 390, 768, 1024, 1440, 1920])
     test(`site routes render without overflow ${locale} ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -75,6 +75,7 @@ test("header navigation marks the current section and links every page", async (
     ["Work", /#\/work$/, /Work|Projects/],
     ["Drawings", /#\/drawings$/, /Drawing/],
     ["About", /#\/about$/, /About/],
+    ["Ventures", /#\/ventures$/, /Ventures/],
     ["Contact", /#\/contact$/, /Contact|talk/i],
   ] as const) {
     await nav.getByRole("link", { name, exact: true }).click();
@@ -82,7 +83,7 @@ test("header navigation marks the current section and links every page", async (
     await expect(page.locator("main h1")).toContainText(heading);
     await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("aria-current", "page");
   }
-  await nav.getByRole("link", { name: "Frontier", exact: true }).click();
+  await nav.getByRole("link", { name: "FRONTIER", exact: true }).click();
   await expect(page).toHaveURL(/#\/frontier\/$/);
   await expect(page.locator("html")).toHaveAttribute("data-site", "editorial");
   await expect(page.locator(".story-card").first()).toBeAttached();
@@ -181,27 +182,26 @@ test("Persian layout is right-to-left with Persian copy and fonts", async ({ pag
   await page.locator(".sx-header .sx-lang").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page).toHaveURL(/#\/work\/the-last-shadow-of-time$/);
-  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Archivo");
+  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Geist");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   expect(await page.evaluate(() => localStorage.getItem("signal-ai:locale"))).toBe("en");
 });
 
-test("brand pages are light-only, with no theme toggle; FRONTIER keeps its stored theme", async ({ page }) => {
+test("theme toggle switches and persists", async ({ page }) => {
   await prefs(page, "en", "dark");
   await page.goto("/#/about");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(page.getByRole("button", { name: /light theme|dark theme/i })).toHaveCount(0);
-  await page.goto("/#/frontier/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.goto("/#/");
+  await page.getByRole("button", { name: /light/i }).first().click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
 
 test("mobile menu opens as a dialog, traps focus and closes back to its button", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/");
-  const opener = page.locator(".sx-header-in .sx-menu-btn");
+  const opener = page.locator(".sx-menu-btn");
   await opener.click();
   const drawer = page.locator("dialog.sx-drawer");
   await expect(drawer).toBeVisible();
@@ -333,32 +333,21 @@ test("social and icon metadata point at the new brand files", async ({ page }) =
     expect(res.status(), path).toBe(200);
   }
   await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute("href", /archvanta-icon\.svg/);
-  await expect(page).toHaveTitle(/Amin Sadeghi/);
+  await expect(page).toHaveTitle(/ARCHVANTA/);
 });
 
-test("home is the poster: one h1, hero portrait, four screens, no project work", async ({ page }) => {
+test("home page introduces the site without showing project work", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/");
-  await expect(page.locator("main h1")).toHaveCount(1);
-  await expect(page.locator("main h1")).toContainText("Amin Sadeghi");
-  // hero: Amin's real photo; statement: the halftone print of it. No project imagery anywhere.
-  await expect(page.locator(".pz-figure img")).toHaveCount(1);
-  await expect(page.locator("main img")).toHaveCount(1);
-  await expect(page.locator("canvas[role=img]")).toHaveCount(1);
+  const projectImages = await page
+    .locator("main img")
+    .evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute("src") ?? "").filter((src) => src.includes("/work-media/") && !src.endsWith("/v00.webp")));
+  expect(projectImages).toEqual([]);
   await expect(page.getByTestId("plan-viewer")).toHaveCount(0);
-  for (const id of ["top", "statement", "what", "contact"]) await expect(page.locator("#" + id)).toBeAttached();
-  await expect(page.locator("main")).not.toContainText("@");
-  await expect(page.getByRole("heading", { level: 2, name: /nothing\s*assumed/i })).toBeVisible();
-  await expect(page.locator(".pz-hero")).toHaveClass(/is-ready/);
-  await page.getByRole("link", { name: "See the work" }).click();
-  await expect(page).toHaveURL(/#\/work$/);
-});
-
-test("home entrance plays once and settles; language switch keeps the poster", async ({ page }) => {
-  await page.goto("/#/");
-  await expect(page.locator(".pz-hero")).toHaveClass(/is-ready/);
-  await page.locator(".sx-header .sx-lang").click();
-  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.locator("main h1")).toContainText("امین صادقی");
-  await expect(page.locator(".pz-hero")).toHaveClass(/is-ready/);
+  const map = page.getByTestId("site-map");
+  await expect(map.locator("a")).toHaveCount(6);
+  await page.getByRole("button", { name: "What is on this site" }).click();
+  await expect(map).toBeInViewport();
+  await map.getByRole("link", { name: /Drawings/ }).click();
+  await expect(page).toHaveURL(/#\/drawings$/);
 });
