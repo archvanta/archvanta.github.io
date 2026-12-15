@@ -258,7 +258,7 @@ function SiteMap() {
       <ol className="sx-index sx-index--map" data-testid="site-map">
         {m.sections.map((x, i) => (
           <li key={x.key} className="sx-reveal">
-            <a href={x.href.startsWith('#') ? x.href : brandHref(x.href)}>
+            <a href={x.href.startsWith('#') || x.href.startsWith('/frontier') ? x.href : brandHref(x.href)}>
               <span className="sx-mono sx-n">{String(i + 1).padStart(2, '0')}</span>
               <h3>{pick(x.title, locale)}</h3>
               <span className="sx-index-meta">{pick(x.body, locale)}</span>

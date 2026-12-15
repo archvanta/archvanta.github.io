@@ -23,8 +23,12 @@ describe("canonical application boundaries", () => {
       slug: "the-last-shadow-of-time",
     });
     expect(brandHref("/search", { q: "BIM & architecture" })).toBe(
-      "#/search?q=BIM+%26+architecture",
+      "/search/?q=BIM+%26+architecture",
     );
+    expect(brandHref("/projects/x", undefined, "fa")).toBe("/fa/work/x/");
+    expect(brandHref("/portfolio")).toBe("/about/");
+    expect(brandHref("/lab")).toBe("/ventures/");
+    expect(brandHref("/lab/tower.glb")).toBe("/lab/tower.glb/");
   });
   it("preserves actual portfolio projects separately from concept studies", () => {
     const items = projectCatalog("en");

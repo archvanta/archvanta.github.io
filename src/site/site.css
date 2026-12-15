@@ -318,6 +318,9 @@ html[lang='fa'] .sx-lede { letter-spacing: 0; line-height: 1.7; }
 /* Reveal on scroll */
 .sx-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--sx-ease), transform 0.9s var(--sx-ease); }
 .sx-reveal.is-in { opacity: 1; transform: none; }
+html[data-boot] .sx-reveal { opacity: 1; transform: none; transition: none; }
+/* The project cards measure themselves on load and may switch to their flowing layout; keep that switch out of sight. */
+html[data-boot] .sx-morph-grid { visibility: hidden; }
 
 /* ---------- Work index (hover preview) ---------- */
 .sx-index { list-style: none; margin: 0; padding: 0; position: relative; }

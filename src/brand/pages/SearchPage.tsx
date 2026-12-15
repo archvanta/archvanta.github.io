@@ -3,7 +3,7 @@ import { useI18n } from "../../lib/i18n";
 import { useData } from "../../lib/dataContext";
 import { useAsync } from "../../lib/hooks";
 import { searchEntries, filtersFromParams } from "../../lib/search";
-import { href } from "../../lib/router";
+import { go, href } from "../../lib/router";
 import { brandHref } from "../../lib/unifiedRouter";
 import { localSearch } from "../../content/search";
 import { messages } from "../../content/messages";
@@ -36,7 +36,7 @@ export function GlobalSearchPage({ params }: { params: URLSearchParams }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            location.hash = brandHref("/search", { q: input.trim() });
+            go(brandHref("/search", { q: input.trim() }));
           }}
           role="search"
         >

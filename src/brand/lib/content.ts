@@ -4,7 +4,7 @@ export const site = {
   name: "ARCHVANTA",
   url: "https://archvanta.github.io/",
   github: "https://github.com/archvanta",
-  frontier: "#/frontier/",
+  frontier: "/frontier/",
   // Configure a real address to enable the email contact action. Never ship a placeholder address.
   email: "sadeghimohammadamin83@gmail.com" as string,
 };

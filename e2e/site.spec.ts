@@ -2,15 +2,15 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const BRAND_ROUTES = [
-  "/#/",
-  "/#/work",
-  "/#/work/the-last-shadow-of-time",
-  "/#/work/two-level-facility",
-  "/#/drawings",
-  "/#/about",
-  "/#/ventures",
-  "/#/ventures/frontier",
-  "/#/contact",
+  "/",
+  "/work/",
+  "/work/the-last-shadow-of-time/",
+  "/work/two-level-facility/",
+  "/drawings/",
+  "/about/",
+  "/ventures/",
+  "/ventures/frontier/",
+  "/contact/",
 ];
 
 async function prefs(page: Page, locale: string, theme = "dark") {
@@ -68,14 +68,14 @@ for (const locale of ["en", "fa"])
       });
 
 test("header navigation marks the current section and links every page", async ({ page }) => {
-  await page.goto("/#/");
+  await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-site", "brand");
   const nav = page.getByRole("navigation", { name: "Main" }).first();
   for (const [name, url, heading] of [
-    ["Work", /#\/work$/, /Work|Projects/],
-    ["Drawings", /#\/drawings$/, /Drawing/],
-    ["About", /#\/about$/, /About/],
-    ["Ventures", /#\/ventures$/, /Ventures/],
+    ["Work", /\/work\/$/, /Work|Projects/],
+    ["Drawings", /\/drawings\/$/, /Drawing/],
+    ["About", /\/about\/$/, /About/],
+    ["Ventures", /\/ventures\/$/, /Ventures/],
   ] as const) {
     await nav.getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(url);
@@ -85,7 +85,7 @@ test("header navigation marks the current section and links every page", async (
   // Contact is the button at the end of the header, not a nav item
   const contact = page.locator(".sx-header-in").getByRole("link", { name: "Contact", exact: true });
   await contact.click();
-  await expect(page).toHaveURL(/#\/contact$/);
+  await expect(page).toHaveURL(/\/contact\/$/);
   await expect(page.locator("main h1")).toContainText(/Contact|talk/i);
   await expect(contact).toHaveAttribute("aria-current", "page");
   await nav.getByRole("link", { name: "FRONTIER", exact: true }).click();
@@ -93,17 +93,64 @@ test("header navigation marks the current section and links every page", async (
   await expect(page).toHaveURL(/\/frontier\/$/);
 });
 
-test("older links still land on the right pages", async ({ page }) => {
-  for (const [from, h1] of [
-    ["/#/projects", /Work|Projects/],
-    ["/#/projects/the-last-shadow-of-time", /The Last Shadow of Time/],
-    ["/#/portfolio", /About/],
-    ["/#/expertise", /About/],
-    ["/#/lab", /Ventures/],
+test("older links still land on the right pages, at their new addresses", async ({ page }) => {
+  for (const [from, to, h1] of [
+    ["/#/", "/", /Architecture/],
+    ["/#/work", "/work/", /Work|Projects/],
+    ["/#/work/the-last-shadow-of-time", "/work/the-last-shadow-of-time/", /The Last Shadow of Time/],
+    ["/#/projects", "/work/", /Work|Projects/],
+    ["/#/projects/the-last-shadow-of-time", "/work/the-last-shadow-of-time/", /The Last Shadow of Time/],
+    ["/#/drawings?sheet=v38", "/drawings/?sheet=v38", /Drawing/],
+    ["/#/portfolio", "/about/", /About/],
+    ["/#/expertise", "/about/", /About/],
+    ["/#/lab", "/ventures/", /Ventures/],
+    ["/#/contact", "/contact/", /Contact|talk/i],
+    ["/projects/the-last-shadow-of-time/", "/work/the-last-shadow-of-time/", /The Last Shadow of Time/],
   ] as const) {
     await page.goto(from);
+    await expect(page, from).toHaveURL((u) => u.pathname + u.search + u.hash === to);
     await expect(page.locator("main h1"), from).toContainText(h1);
   }
+});
+
+test("built pages carry their content, head and language without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/fa/work/the-last-shadow-of-time/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fa");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator("main h1")).toHaveText("آخرین سایه‌ی زمان");
+  await expect(page).toHaveTitle("آخرین سایه‌ی زمان — ARCHVANTA");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://archvanta.github.io/fa/work/the-last-shadow-of-time/");
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href", "https://archvanta.github.io/work/the-last-shadow-of-time/");
+  await expect(page.locator('link[hreflang="x-default"]')).toHaveCount(1);
+  expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain("CreativeWork");
+  await page.goto("/");
+  expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain('"Person"');
+  const sitemap = await (await page.request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("<loc>https://archvanta.github.io/fa/work/the-last-shadow-of-time/</loc>");
+  expect(sitemap).not.toContain("/search/");
+  await context.close();
+});
+
+test("the app takes over a built page without a loading flash or errors", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.goto("/work/the-last-shadow-of-time/");
+  await expect(page.locator("main h1")).toHaveText("The Last Shadow of Time");
+  await expect(page.locator("main .skeleton, main [aria-busy='true']")).toHaveCount(0);
+  await page.locator(".sx-header-in").getByRole("link", { name: "Work", exact: true }).click();
+  await expect(page).toHaveURL(/\/work\/$/);
+  await expect(page.locator("main h1")).toContainText(/Work|Projects/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/work\/the-last-shadow-of-time\/$/);
+  expect(errors).toEqual([]);
+});
+
+test("an address that is no page says so", async ({ page }) => {
+  await page.goto("/no-such-page/");
+  await expect(page.locator("main h1")).toHaveText("Page not found");
 });
 
 test("the tennis and volleyball complex is gone; old links land on Work", async ({ page, request }) => {
@@ -113,17 +160,21 @@ test("the tennis and volleyball complex is gone; old links land on Work", async 
   }
   await page.goto("/#/work/tennis-volleyball-complex");
   await expect(page.locator("main h1")).toContainText(/Work|Projects/);
-  for (const path of ["/#/", "/#/work", "/#/drawings", "/#/search?q=tennis"]) {
+  for (const path of ["/", "/work/", "/drawings/"]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     const html = await page.content();
     expect(html, path).not.toMatch(/tennis|volleyball|\/tv-/i);
   }
+  // Search echoes the query (input, links to the same search); it must find nothing.
+  await page.goto("/search/?q=tennis");
+  await page.waitForLoadState("networkidle");
+  expect(await page.locator(".av-search-results").first().innerHTML()).not.toMatch(/volleyball|\/tv-|work\//i);
 });
 
 test("work index filters projects and opens a project with its story, drawings and gallery", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/#/work");
+  await page.goto("/work/");
   const cards = page.getByTestId("work-card");
   await expect(cards).toHaveCount(9);
   const filters = page.locator(".sx-filter button");
@@ -133,7 +184,7 @@ test("work index filters projects and opens a project with its story, drawings a
   await filters.first().click();
   await expect(cards).toHaveCount(9);
   await page.getByRole("link", { name: /The Last Shadow of Time/ }).first().click();
-  await expect(page).toHaveURL(/#\/work\/the-last-shadow-of-time$/);
+  await expect(page).toHaveURL(/\/work\/the-last-shadow-of-time\/$/);
   await expect(page.locator("main h1")).toHaveText("The Last Shadow of Time");
   await expect(page.getByTestId("project-credit")).toBeVisible();
   await expect(page.locator(".sx-story-part").first()).toBeVisible();
@@ -151,12 +202,12 @@ test("work index filters projects and opens a project with its story, drawings a
 
 test("physical education faculty: Work card, labelled AI cover, drawings without floor plans, Persian, search", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/#/work");
+  await page.goto("/work/");
   const card = page.getByTestId("work-card").filter({ hasText: "Faculty of Physical Education" });
   await expect(card).toHaveCount(1);
   await expect(card.getByTestId("ai-cover")).toHaveText("AI concept image");
   await card.click();
-  await expect(page).toHaveURL(/#\/work\/physical-education-faculty$/);
+  await expect(page).toHaveURL(/\/work\/physical-education-faculty\/$/);
   await expect(page.locator("main h1")).toHaveText("Faculty of Physical Education");
   await expect(page.getByTestId("ai-cover")).toBeVisible();
   await expect(page.locator(".sx-facts")).toContainText("+12.00");
@@ -166,7 +217,7 @@ test("physical education faculty: Work card, labelled AI cover, drawings without
   const html = await page.content();
   expect(html).not.toMatch(/Plan — level|Ground floor plan|Basement plan/i);
   await expect(page.locator(".sx-gallery button")).toHaveCount(2);
-  await page.goto("/#/search?q=physical");
+  await page.goto("/search/?q=physical");
   await expect(page.locator(".av-search-results").first()).toContainText("Faculty of Physical Education");
 });
 
@@ -175,7 +226,7 @@ for (const locale of ["fa", "en"]) {
     await prefs(page, locale, "dark");
     for (const [width, height] of [[1280, 720], [1366, 768], [1440, 900], [1536, 864], [1024, 683], [960, 640], [853, 512]]) {
       await page.setViewportSize({ width, height });
-      await page.goto("/#/");
+      await page.goto("/");
       await page.waitForLoadState("networkidle");
       const r = await page.evaluate(() => {
         const vw = document.documentElement.clientWidth;
@@ -196,7 +247,7 @@ for (const locale of ["fa", "en"]) {
 
 test("big display lines stay in English on the Persian site", async ({ page }) => {
   await prefs(page, "fa", "dark");
-  await page.goto("/#/");
+  await page.goto("/");
   const h1 = page.locator("main h1");
   await expect(h1).toHaveAttribute("lang", "en");
   await expect(h1).toHaveText("Architecture,drawnwith intent.");
@@ -213,14 +264,15 @@ test("big display lines stay in English on the Persian site", async ({ page }) =
 
 test("physical education faculty reads in Persian", async ({ page }) => {
   await page.addInitScript(() => { localStorage.setItem("archvanta:unified-preferences:v1", "1"); localStorage.setItem("signal-ai:locale", "fa"); });
-  await page.goto("/#/work/physical-education-faculty");
+  await page.goto("/work/physical-education-faculty/");
   await expect(page.locator("main h1")).toHaveText("دانشکده تربیت بدنی");
   await expect(page.getByTestId("ai-cover")).toHaveText("تصویر مفهومی هوش مصنوعی");
 });
 
 test("plan viewer zooms, fits, switches sheets and keeps the sheet in the URL", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/#/drawings");
+  await page.goto("/drawings/");
+  await expect(page.locator("html")).toHaveAttribute("data-app", "ready");
   const viewer = page.getByTestId("plan-viewer");
   const zoom = viewer.getByTestId("zoom-level");
   await expect(zoom).toHaveText(/\d+%/);
@@ -249,7 +301,7 @@ test("plan viewer zooms, fits, switches sheets and keeps the sheet in the URL", 
   const second = viewer.locator(".sx-sheets li button").nth(1);
   await second.click();
   await expect(second).toHaveAttribute("aria-current", "true");
-  await expect(page).toHaveURL(/#\/drawings\?sheet=/);
+  await expect(page).toHaveURL(/\/drawings\/\?sheet=/);
   const url = page.url();
   await page.reload();
   expect(page.url()).toBe(url);
@@ -258,7 +310,7 @@ test("plan viewer zooms, fits, switches sheets and keeps the sheet in the URL", 
 
 test("Persian layout is right-to-left with Persian copy and fonts", async ({ page }) => {
   await prefs(page, "fa", "light");
-  await page.goto("/#/work/the-last-shadow-of-time");
+  await page.goto("/work/the-last-shadow-of-time/");
   await expect(page.locator("html")).toHaveAttribute("lang", "fa");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator("main h1")).toHaveText("آخرین سایه‌ی زمان");
@@ -266,7 +318,7 @@ test("Persian layout is right-to-left with Persian copy and fonts", async ({ pag
   expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Estedad");
   await page.locator(".sx-header .sx-lang").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page).toHaveURL(/#\/work\/the-last-shadow-of-time$/);
+  await expect(page).toHaveURL(/\/work\/the-last-shadow-of-time\/$/);
   expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Manrope");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -275,7 +327,7 @@ test("Persian layout is right-to-left with Persian copy and fonts", async ({ pag
 
 test("Persian pages use Persian digits and commas, and hide internal sheet codes", async ({ page }) => {
   await prefs(page, "fa", "dark");
-  for (const path of ["/#/", "/#/work", "/#/drawings", "/#/work/the-last-shadow-of-time"]) {
+  for (const path of ["/", "/work/", "/drawings/", "/work/the-last-shadow-of-time/"]) {
     await page.goto(path);
     await expect(page.locator("html")).toHaveAttribute("lang", "fa");
     const text = await page.locator("main").innerText();
@@ -289,7 +341,7 @@ test("Persian pages use Persian digits and commas, and hide internal sheet codes
 
 test("theme toggle switches and persists", async ({ page }) => {
   await prefs(page, "en", "dark");
-  await page.goto("/#/about");
+  await page.goto("/about/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: /light/i }).first().click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
@@ -299,7 +351,7 @@ test("theme toggle switches and persists", async ({ page }) => {
 
 test("mobile menu opens as a dialog, traps focus and closes back to its button", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/#/");
+  await page.goto("/");
   const opener = page.locator(".sx-menu-btn");
   await opener.click();
   const drawer = page.locator("dialog.sx-drawer");
@@ -310,12 +362,12 @@ test("mobile menu opens as a dialog, traps focus and closes back to its button",
   await expect(opener).toBeFocused();
   await opener.click();
   await drawer.getByRole("link", { name: /Drawings/ }).click();
-  await expect(page).toHaveURL(/#\/drawings$/);
+  await expect(page).toHaveURL(/\/drawings\/$/);
   await expect(drawer).toBeHidden();
 });
 
 test("about page offers the résumé PDF and describes data-center skills without project drawings", async ({ page }) => {
-  await page.goto("/#/about");
+  await page.goto("/about/");
   const resume = page.locator(".studio-resume-link");
   await expect(resume).toHaveAttribute("href", /MohammadAmin_Sadeghi_Resume\.pdf$/);
   const response = await page.request.get("/documents/MohammadAmin_Sadeghi_Resume.pdf");
@@ -327,7 +379,7 @@ test("about page offers the résumé PDF and describes data-center skills withou
 
 test("data-center projects lead the work index as redacted text with no drawings yet", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/#/work");
+  await page.goto("/work/");
   const group = page.getByTestId("work-dc");
   await expect(group).toBeVisible();
   await expect(group.getByTestId("work-card")).toHaveCount(6);
@@ -337,7 +389,7 @@ test("data-center projects lead the work index as redacted text with no drawings
   expect(groupImgs.every((s) => s.startsWith("/images/data-hall/"))).toBe(true);
   // The data-center group comes before every other project.
   const first = await page.getByTestId("work-card").first().getAttribute("href");
-  expect(first).toBe("#/work/modular-data-centre");
+  expect(first).toBe("/work/modular-data-centre/");
   for (const slug of [
     "modular-data-centre",
     "two-level-facility",
@@ -346,7 +398,7 @@ test("data-center projects lead the work index as redacted text with no drawings
     "existing-hall-conversion",
     "data-hall-retrofit",
   ]) {
-    await page.goto(`/#/work/${slug}`);
+    await page.goto(`/work/${slug}/`);
     await expect(page.locator("main h1")).toHaveCount(1);
     await expect(page.getByTestId("project-redacted")).toBeVisible();
     await expect(page.locator("main article img")).toHaveCount(0);
@@ -355,28 +407,28 @@ test("data-center projects lead the work index as redacted text with no drawings
     const res = await page.request.get(`/work-media/images/pp-${slug}-01.webp`);
     expect(res.headers()["content-type"] ?? "", slug).not.toContain("image");
   }
-  await page.goto("/#/drawings");
+  await page.goto("/drawings/");
   const ids = await page.locator(".sx-sheets li small").allTextContents();
   expect(ids.join(" ")).not.toMatch(/data-hall|rack/i);
 });
 
 test("ventures link FRONTIER inside the site and the other products outside it", async ({ page }) => {
-  await page.goto("/#/ventures");
+  await page.goto("/ventures/");
   await expect(page.locator(".sx-venture")).toHaveCount(4);
   const external = page.locator(".sx-venture[target=_blank]");
   for (const a of await external.all()) await expect(a).toHaveAttribute("rel", "noopener noreferrer");
   await expect(page.locator('.sx-venture[href="https://archvanta.github.io/cheghad/"]')).toHaveCount(1);
   await page.locator(".sx-venture--lead").click();
-  await expect(page).toHaveURL(/#\/ventures\/frontier$/);
+  await expect(page).toHaveURL(/\/ventures\/frontier\/$/);
   await expect(page.getByTestId("frontier-stats")).toBeVisible();
   await page.getByRole("link", { name: /Open FRONTIER|Visit FRONTIER|Open the site/i }).first().click();
   await expect(page).toHaveURL(/\/frontier\/$/);
 });
 
 test("global search covers portfolio and FRONTIER articles", async ({ page }) => {
-  await page.goto("/#/search?q=museum");
+  await page.goto("/search/?q=museum");
   await expect(page.locator(".av-search-results").first()).toContainText("The Last Shadow of Time");
-  await page.goto("/#/search?q=OpenAI");
+  await page.goto("/search/?q=OpenAI");
   await expect(page.locator(".av-search-results")).toContainText("FRONTIER");
   await page.locator(".av-search-results a").first().click();
   await expect(page).toHaveURL(/\/frontier\/#\/story\//);
@@ -401,17 +453,17 @@ test("3D models stay behind an explicit request", async ({ page }) => {
   page.on("request", (r) => {
     if (/\.(glb|obj)$/i.test(r.url())) glb.push(r.url());
   });
-  await page.goto("/#/ventures");
-  const model = page.locator('a[href^="#/lab/"]').first();
+  await page.goto("/ventures/");
+  const model = page.locator('a[href^="/lab/"]').first();
   await expect(model).toBeVisible();
   expect(glb).toEqual([]);
   await model.click();
-  await expect(page).toHaveURL(/#\/lab\//);
+  await expect(page).toHaveURL(/\/lab\//);
   await expect(page.locator("main h1")).toHaveCount(1);
 });
 
 test("social and icon metadata point at the new brand files", async ({ page }) => {
-  await page.goto("/#/");
+  await page.goto("/");
   for (const path of ["/archvanta-icon.svg", "/favicon.png", "/apple-touch-icon.png", "/social-preview.png"]) {
     const res = await page.request.get(path);
     expect(res.status(), path).toBe(200);
@@ -422,7 +474,7 @@ test("social and icon metadata point at the new brand files", async ({ page }) =
 
 test("home page leads with one headline, the four data hall views and the three featured projects", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/#/");
+  await page.goto("/");
   await expect(page.locator("main h1")).toHaveCount(1);
   // the headline the owner approved: three lines, the last word in the italic serif accent
   const h1 = page.locator("main h1");
@@ -450,17 +502,17 @@ test("home page leads with one headline, the four data hall views and the three 
   await page.getByRole("link", { name: "What is on this site" }).click();
   await expect(map).toBeInViewport();
   await map.getByRole("link", { name: /Drawings/ }).click();
-  await expect(page).toHaveURL(/#\/drawings$/);
+  await expect(page).toHaveURL(/\/drawings\/$/);
 });
 
 test("data hall: Home opens the four views on Work, the viewer closes back, and Back restores Home", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/#/");
+  await page.goto("/");
   const dc = page.getByTestId("home-dc");
   await dc.scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => scrollY);
   await dc.getByRole("link", { name: "View all four images" }).click();
-  await expect(page).toHaveURL(/#\/work\?view=data-hall$/);
+  await expect(page).toHaveURL(/\/work\/\?view=data-hall$/);
   const heading = page.getByRole("heading", { name: "Inside a data hall" });
   await expect(heading).toBeFocused();
   const gallery = page.getByTestId("data-hall");
@@ -492,12 +544,12 @@ test("data hall: Home opens the four views on Work, the viewer closes back, and 
   await expect(viewer).toHaveCount(0);
   await expect(gallery.locator(".sx-hall-open")).toBeFocused();
   await page.goBack();
-  await expect(page).toHaveURL(/#\/$/);
+  await expect(page).toHaveURL(/:\d+\/$/);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 40);
 });
 
 test("architecture film is scrubbed by scrolling, and is a still under reduced motion", async ({ page }) => {
-  await page.goto("/#/");
+  await page.goto("/");
   const film = page.getByTestId("arch-film");
   await film.scrollIntoViewIfNeeded();
   const video = film.locator("video");
