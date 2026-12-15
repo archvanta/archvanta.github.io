@@ -10,6 +10,8 @@ const paths = {
   expand: <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   menu: <path d="M4 8h16M4 16h16" />,
+  pause: <path d="M9 5v14M15 5v14" />,
+  play: <path d="M8 5v14l11-7z" />,
   sun: (
     <>
       <circle cx="12" cy="12" r="4" />

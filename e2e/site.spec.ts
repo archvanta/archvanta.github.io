@@ -76,13 +76,18 @@ test("header navigation marks the current section and links every page", async (
     ["Drawings", /#\/drawings$/, /Drawing/],
     ["About", /#\/about$/, /About/],
     ["Ventures", /#\/ventures$/, /Ventures/],
-    ["Contact", /#\/contact$/, /Contact|talk/i],
   ] as const) {
     await nav.getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(url);
     await expect(page.locator("main h1")).toContainText(heading);
     await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("aria-current", "page");
   }
+  // Contact is the button at the end of the header, not a nav item
+  const contact = page.locator(".sx-header-in").getByRole("link", { name: "Contact", exact: true });
+  await contact.click();
+  await expect(page).toHaveURL(/#\/contact$/);
+  await expect(page.locator("main h1")).toContainText(/Contact|talk/i);
+  await expect(contact).toHaveAttribute("aria-current", "page");
   await nav.getByRole("link", { name: "FRONTIER", exact: true }).click();
   await expect(page).toHaveURL(/#\/frontier\/$/);
   await expect(page.locator("html")).toHaveAttribute("data-site", "editorial");
@@ -105,17 +110,31 @@ test("older links still land on the right pages", async ({ page }) => {
   }
 });
 
+test("the sports complex south-east aerial and its isometric sheet are not used anywhere", async ({ page, request }) => {
+  for (const f of ["tv-01.webp", "tv-b3.webp"]) {
+    const r = await request.get(`/work-media/images/${f}`);
+    expect(r.status() === 404 || !(r.headers()["content-type"] || "").startsWith("image/")).toBeTruthy();
+  }
+  for (const path of ["/#/", "/#/work", "/#/work/tennis-volleyball-complex"]) {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const html = await page.content();
+    expect(html).not.toContain("tv-01");
+    expect(html).not.toContain("tv-b3");
+  }
+});
+
 test("work index filters projects and opens a project with its story, drawings and gallery", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/work");
   const cards = page.getByTestId("work-card");
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(10);
   const filters = page.locator(".sx-filter button");
   await filters.nth(1).click();
   await expect(filters.nth(1)).toHaveAttribute("aria-pressed", "true");
-  expect(await cards.count()).toBeLessThan(9);
+  expect(await cards.count()).toBeLessThan(10);
   await filters.first().click();
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(10);
   await page.getByRole("link", { name: /The Last Shadow of Time/ }).first().click();
   await expect(page).toHaveURL(/#\/work\/the-last-shadow-of-time$/);
   await expect(page.locator("main h1")).toHaveText("The Last Shadow of Time");
@@ -131,6 +150,51 @@ test("work index filters projects and opens a project with its story, drawings a
   await page.keyboard.press("Escape");
   await expect(box).toBeHidden();
   await expect(page.locator(".sx-next a, a.sx-next").first()).toBeVisible();
+});
+
+test("physical education faculty: Work card, labelled AI cover, drawings without floor plans, Persian, search", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#/work");
+  const card = page.getByTestId("work-card").filter({ hasText: "Faculty of Physical Education" });
+  await expect(card).toHaveCount(1);
+  await expect(card.getByTestId("ai-cover")).toHaveText("AI concept image");
+  await card.click();
+  await expect(page).toHaveURL(/#\/work\/physical-education-faculty$/);
+  await expect(page.locator("main h1")).toHaveText("Faculty of Physical Education");
+  await expect(page.getByTestId("ai-cover")).toBeVisible();
+  await expect(page.locator(".sx-facts")).toContainText("+12.00");
+  await expect(page.getByTestId("plan-viewer")).toBeVisible();
+  // six drawings: two elevations, three sections and the site plan; no floor plans yet
+  await expect(page.locator("header.sx-sec-head", { has: page.locator("#sx-proj-drawings") }).locator(".sx-mono")).toHaveText("6");
+  const html = await page.content();
+  expect(html).not.toMatch(/Plan — level|Ground floor plan|Basement plan/i);
+  await expect(page.locator(".sx-gallery button")).toHaveCount(2);
+  await page.goto("/#/search?q=physical");
+  await expect(page.locator(".av-search-results").first()).toContainText("Faculty of Physical Education");
+});
+
+test("big display lines stay in English on the Persian site", async ({ page }) => {
+  await prefs(page, "fa", "dark");
+  await page.goto("/#/");
+  const h1 = page.locator("main h1");
+  await expect(h1).toHaveAttribute("lang", "en");
+  await expect(h1).toHaveText("Architecture,drawnwith intent.");
+  expect(await h1.locator(".sx-serif").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Instrument Serif");
+  const cta = page.locator("#sx-cta-title");
+  await expect(cta).toHaveAttribute("lang", "en");
+  await expect(cta).toContainText("Let’s draw");
+  for (const el of [h1, cta]) {
+    const fit = await el.evaluate((e) => e.scrollWidth <= e.clientWidth + 1);
+    expect(fit).toBeTruthy();
+  }
+  await expect(page.locator(".sx-cover-intro")).toContainText("محمدامین");
+});
+
+test("physical education faculty reads in Persian", async ({ page }) => {
+  await page.addInitScript(() => { localStorage.setItem("archvanta:unified-preferences:v1", "1"); localStorage.setItem("signal-ai:locale", "fa"); });
+  await page.goto("/#/work/physical-education-faculty");
+  await expect(page.locator("main h1")).toHaveText("دانشکده تربیت بدنی");
+  await expect(page.getByTestId("ai-cover")).toHaveText("تصویر مفهومی هوش مصنوعی");
 });
 
 test("plan viewer zooms, fits, switches sheets and keeps the sheet in the URL", async ({ page }) => {
@@ -178,11 +242,11 @@ test("Persian layout is right-to-left with Persian copy and fonts", async ({ pag
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator("main h1")).toHaveText("آخرین سایه‌ی زمان");
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Vazirmatn");
+  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Estedad");
   await page.locator(".sx-header .sx-lang").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page).toHaveURL(/#\/work\/the-last-shadow-of-time$/);
-  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Geist");
+  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Manrope");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   expect(await page.evaluate(() => localStorage.getItem("signal-ai:locale"))).toBe("en");
@@ -232,7 +296,10 @@ test("data-center projects lead the work index as redacted text with no drawings
   const group = page.getByTestId("work-dc");
   await expect(group).toBeVisible();
   await expect(group.getByTestId("work-card")).toHaveCount(6);
-  await expect(group.locator("img")).toHaveCount(0);
+  // client entries carry no pictures; the only images in the group are the labelled AI concept views
+  await expect(group.getByTestId("work-card").locator("img")).toHaveCount(0);
+  const groupImgs = await group.locator("img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute("src") ?? ""));
+  expect(groupImgs.every((s) => s.startsWith("/images/data-hall/"))).toBe(true);
   // The data-center group comes before every other project.
   const first = await page.getByTestId("work-card").first().getAttribute("href");
   expect(first).toBe("#/work/modular-data-centre");
@@ -336,18 +403,96 @@ test("social and icon metadata point at the new brand files", async ({ page }) =
   await expect(page).toHaveTitle(/ARCHVANTA/);
 });
 
-test("home page introduces the site without showing project work", async ({ page }) => {
+test("home page leads with one headline, the four data hall views and the three featured projects", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/");
-  const projectImages = await page
-    .locator("main img")
-    .evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute("src") ?? "").filter((src) => src.includes("/work-media/") && !src.endsWith("/v00.webp")));
-  expect(projectImages).toEqual([]);
+  await expect(page.locator("main h1")).toHaveCount(1);
+  // the headline the owner approved: three lines, the last word in the italic serif accent
+  const h1 = page.locator("main h1");
+  await expect(h1.locator(".sx-line")).toHaveCount(3);
+  await expect(h1).toHaveText("Architecture,drawnwith intent.");
+  const accent = h1.locator(".sx-serif");
+  await expect(accent).toHaveText("intent.");
+  expect(await accent.evaluate((el) => [getComputedStyle(el).fontStyle, getComputedStyle(el).fontFamily])).toEqual(["italic", expect.stringContaining("Instrument Serif")]);
+  expect(await page.locator(".sx-brand .sx-wordmark").first().evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Geist");
+  const hero = page.getByTestId("hero-hall");
+  await expect(hero.getByText("AI-generated concept views")).toBeVisible();
+  await expect(hero.getByText("01 / 04", { exact: true })).toBeVisible();
+  await expect(hero.locator(".sx-hero-hall-thumbs button")).toHaveCount(4);
+  await hero.getByRole("button", { name: "Next view" }).click();
+  await expect(hero.getByText("02 / 04", { exact: true })).toBeVisible();
+  await expect(hero.locator(".sx-hero-hall-thumbs button").nth(1)).toHaveAttribute("aria-current", "true");
+  await hero.locator(".sx-hall-open").click();
+  await expect(page.locator("dialog.sx-hall-viewer")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog.sx-hall-viewer")).toHaveCount(0);
+  await expect(page.locator(".pmc, .pmc-static")).toHaveCount(3);
   await expect(page.getByTestId("plan-viewer")).toHaveCount(0);
   const map = page.getByTestId("site-map");
   await expect(map.locator("a")).toHaveCount(6);
-  await page.getByRole("button", { name: "What is on this site" }).click();
+  await page.getByRole("link", { name: "What is on this site" }).click();
   await expect(map).toBeInViewport();
   await map.getByRole("link", { name: /Drawings/ }).click();
   await expect(page).toHaveURL(/#\/drawings$/);
+});
+
+test("data hall: Home opens the four views on Work, the viewer closes back, and Back restores Home", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#/");
+  const dc = page.getByTestId("home-dc");
+  await dc.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  await dc.getByRole("link", { name: "View all four images" }).click();
+  await expect(page).toHaveURL(/#\/work\?view=data-hall$/);
+  const heading = page.getByRole("heading", { name: "Inside a data hall" });
+  await expect(heading).toBeFocused();
+  const gallery = page.getByTestId("data-hall");
+  await expect(gallery).toHaveCount(1);
+  // the gallery sits in the data center area, above the client entries, and is not a project card
+  const order = await page.evaluate(() => {
+    const g = document.querySelector('[data-testid="data-hall"]')!;
+    const firstCard = document.querySelector('[data-testid="work-dc"] [data-testid="work-card"]')!;
+    return !!(g.compareDocumentPosition(firstCard) & Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  expect(order).toBe(true);
+  await expect(page.getByTestId("work-dc").getByTestId("work-card")).toHaveCount(6);
+  const thumbs = gallery.locator(".sx-hall-thumbs button");
+  const seen = new Set<string>();
+  for (let i = 0; i < 4; i++) {
+    await thumbs.nth(i).click();
+    await expect(thumbs.nth(i)).toHaveAttribute("aria-current", "true");
+    seen.add(await gallery.locator(".sx-hall-active img").evaluate((e) => (e as HTMLImageElement).currentSrc.replace(/-\d+\.(webp|jpg)$/, "")));
+  }
+  expect(seen.size).toBe(4);
+  await thumbs.nth(0).click();
+  await gallery.locator(".sx-hall-open").click();
+  const viewer = page.locator("dialog.sx-hall-viewer");
+  await expect(viewer).toBeVisible();
+  await expect(viewer.getByRole("button", { name: "Close viewer" })).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(viewer.getByText("Between the rows")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(gallery.locator(".sx-hall-open")).toBeFocused();
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/$/);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 40);
+});
+
+test("architecture film is scrubbed by scrolling, and is a still under reduced motion", async ({ page }) => {
+  await page.goto("/#/");
+  const film = page.getByTestId("arch-film");
+  await film.scrollIntoViewIfNeeded();
+  const video = film.locator("video");
+  await expect(video).toHaveCount(1);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0);
+  const start = await page.evaluate(() => document.querySelector(".sx-film-run")!.getBoundingClientRect().top + scrollY);
+  const span = await page.evaluate(() => (document.querySelector(".sx-film-run") as HTMLElement).offsetHeight - innerHeight);
+  await page.evaluate((y) => scrollTo(0, y), start + span * 0.5);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(8);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(page.getByTestId("arch-film").locator("video")).toHaveCount(0);
+  await expect(page.getByTestId("arch-film").locator("img.sx-film-media")).toHaveCount(1);
 });

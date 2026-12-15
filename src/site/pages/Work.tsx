@@ -7,8 +7,14 @@ import { I } from '../icons';
 import { Mark } from '../Logo';
 import { PlanViewer } from '../PlanViewer';
 import { Arrow, ContactCta, PageHead, SecHead, useScrollReveal } from '../shared';
+import { DataHallGallery } from '../DataHallGallery';
+import { HALL_QUERY } from '../dataHall';
+import { entryIsFresh } from '../../lib/historyEntry';
 
 const DC = 'Data Center Design';
+/** A cover made with an image generator is labelled where it is shown, never passed off as a photograph. */
+const AI_COVER = { en: 'AI concept image', fa: 'تصویر مفهومی هوش مصنوعی' };
+const aiCover = (x: PortfolioProject) => /AI-generated/i.test(x.cover?.label ?? '');
 
 function WorkCard({ x, n }: { x: PortfolioProject; n?: number }) {
   const { locale } = useI18n();
@@ -19,6 +25,7 @@ function WorkCard({ x, n }: { x: PortfolioProject; n?: number }) {
         <div className="sx-card-media">
           <img src={x.cover.src} alt={tr(x.cover.label ?? x.title, locale)} loading="lazy" decoding="async" />
           <span className="sx-chip">{tr(x.status, locale)}</span>
+          {aiCover(x) && <span className="sx-chip sx-chip--ai" data-testid="ai-cover">{pick(AI_COVER, locale)}</span>}
         </div>
       ) : (
         <div className="sx-card-media sx-card-media--plain sx-grid-bg" data-testid="work-card-placeholder">
@@ -28,7 +35,7 @@ function WorkCard({ x, n }: { x: PortfolioProject; n?: number }) {
           {dc && <span className="sx-mono sx-fa-ok sx-card-pending"><I name="lock" /> {pick(copy.work.dcPending, locale)}</span>}
         </div>
       )}
-      <div className="sx-card-meta"><span className="sx-mono sx-fa-ok">{tr(x.category, locale)}</span><span className="sx-mono">{x.year}</span></div>
+      <div className="sx-card-meta"><span className="sx-mono sx-fa-ok">{tr(x.category, locale)}</span>{x.year && <span className="sx-mono">{x.year}</span>}</div>
       <h3>{tr(x.title, locale)}</h3>
       <p>{tr(x.summary, locale)}</p>
     </a>
@@ -46,13 +53,31 @@ function PendingCard() {
   );
 }
 
-export function WorkPage() {
+export function WorkPage({ params }: { params?: URLSearchParams }) {
   const { locale } = useI18n();
   const p = copy.page;
   const w = copy.work;
   const list = projects();
   const cats = useMemo(() => Array.from(new Set(list.map((x) => x.category))), [list]);
   const [cat, setCat] = useState<string | null>(null);
+  const toHall = params?.get('view') === HALL_QUERY.view;
+  // #/work?view=data-hall (from Home): show the data center area and move focus to the gallery heading.
+  // Back/Forward keep the reader's own position instead. Wait two frames so layout and fonts settle.
+  useEffect(() => {
+    if (!toHall || !entryIsFresh()) return;
+    let b = 0;
+    const a = requestAnimationFrame(() => {
+      b = requestAnimationFrame(() => {
+        const h = document.getElementById('sx-hall-title');
+        h?.closest('section')?.scrollIntoView({ block: 'start' });
+        h?.focus({ preventScroll: true });
+      });
+    });
+    return () => {
+      cancelAnimationFrame(a);
+      cancelAnimationFrame(b);
+    };
+  }, [toHall]);
   useScrollReveal(`${locale}${cat}`);
   const shown = list.filter((x) => !cat || x.category === cat);
   const dc = list.filter((x) => x.category === DC);
@@ -70,15 +95,24 @@ export function WorkPage() {
           ))}
         </div>
         {cat ? (
-          <div className="sx-cards">
-            {shown.map((x) => <WorkCard key={x.slug} x={x} />)}
-          </div>
+          <>
+            {cat === DC && (
+              <>
+                <p className="sx-work-note sx-reveal"><I name="lock" /> {pick(w.dcNote, locale)}</p>
+                <DataHallGallery />
+              </>
+            )}
+            <div className="sx-cards">
+              {shown.map((x) => <WorkCard key={x.slug} x={x} />)}
+            </div>
+          </>
         ) : (
           <>
             {dc.length > 0 && (
               <div className="sx-work-group sx-work-group--dc" data-testid="work-dc">
                 <SecHead id="sx-work-dc" label={w.dcLabel} title={w.dcTitle} />
                 <p className="sx-work-note sx-reveal"><I name="lock" /> {pick(w.dcNote, locale)}</p>
+                <DataHallGallery />
                 <div className="sx-cards">
                   {dc.map((x, k) => <WorkCard key={x.slug} x={x} n={k + 1} />)}
                 </div>
@@ -180,12 +214,13 @@ export function ProjectPage({ slug }: { slug?: string }) {
     <article>
       <header className={`sx-proj-hero${pr.cover ? '' : ' sx-proj-hero--plain sx-grid-bg'}`}>
         {pr.cover && <img src={pr.cover.src} alt={tr(pr.cover.label ?? pr.title, locale)} fetchPriority="high" />}
+        {aiCover(pr) && <span className="sx-chip sx-proj-hero-ai" data-testid="ai-cover">{pick(AI_COVER, locale)}</span>}
         <div className="sx-proj-hero-text">
           <div className="sx-wrap" style={{ display: 'grid', gap: 18 }}>
             <nav className="sx-crumbs sx-mono sx-fa-ok" aria-label={locale === 'fa' ? 'مسیر' : 'Breadcrumb'}>
               <a href={brandHref('/work')}>{pick(copy.nav.work, locale)}</a>
               <span aria-hidden="true">/</span>
-              <span>{tr(pr.category, locale)} · {pr.year}</span>
+              <span>{[tr(pr.category, locale), pr.year].filter(Boolean).join(' · ')}</span>
             </nav>
             <h1>{tr(pr.title, locale)}</h1>
           </div>

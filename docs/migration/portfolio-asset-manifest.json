@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/archvanta/portfolio",
   "projectCount": 3,
-  "imageCount": 66,
+  "imageCount": 72,
   "modelCount": 5,
   "assets": {
     "cv-ramsar2.webp": "/work-media/images/cv-ramsar2.webp",
@@ -16,9 +16,6 @@
     "v36.webp": "/work-media/images/v36.webp",
     "v37.webp": "/work-media/images/v37.webp",
     "v38.webp": "/work-media/images/v38.webp",
-    "v34.webp": "/work-media/images/v34.webp",
-    "v35.webp": "/work-media/images/v35.webp",
-    "v39.webp": "/work-media/images/v39.webp",
     "v40.webp": "/work-media/images/v40.webp",
     "v41.webp": "/work-media/images/v41.webp",
     "v42.webp": "/work-media/images/v42.webp",
@@ -60,7 +57,6 @@
     "pp-ramsar-urban-baseline-study-36.webp": "/work-media/images/pp-ramsar-urban-baseline-study-36.webp",
     "pp-ramsar-urban-baseline-study-37.webp": "/work-media/images/pp-ramsar-urban-baseline-study-37.webp",
     "pp-ramsar-urban-baseline-study-38.webp": "/work-media/images/pp-ramsar-urban-baseline-study-38.webp",
-    "tv-01.webp": "/work-media/images/tv-01.webp",
     "tv-02.webp": "/work-media/images/tv-02.webp",
     "tv-03.webp": "/work-media/images/tv-03.webp",
     "tv-04.webp": "/work-media/images/tv-04.webp",
@@ -68,7 +64,14 @@
     "tv-06.webp": "/work-media/images/tv-06.webp",
     "tv-b1.webp": "/work-media/images/tv-b1.webp",
     "tv-b2.webp": "/work-media/images/tv-b2.webp",
-    "tv-b3.webp": "/work-media/images/tv-b3.webp",
-    "rm-cover.webp": "/work-media/images/rm-cover.webp"
+    "rm-cover.webp": "/work-media/images/rm-cover.webp",
+    "pe-aerial.webp": "/work-media/images/pe-aerial.webp",
+    "pe-campus-3d.webp": "/work-media/images/pe-campus-3d.webp",
+    "pe-south-elevation.webp": "/work-media/images/pe-south-elevation.webp",
+    "pe-east-elevation.webp": "/work-media/images/pe-east-elevation.webp",
+    "pe-entry-section.webp": "/work-media/images/pe-entry-section.webp",
+    "pe-stair-section.webp": "/work-media/images/pe-stair-section.webp",
+    "pe-lift-section.webp": "/work-media/images/pe-lift-section.webp",
+    "pe-site-plan.webp": "/work-media/images/pe-site-plan.webp"
   }
 }

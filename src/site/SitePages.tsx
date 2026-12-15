@@ -1,4 +1,4 @@
-import { lazy, useEffect } from 'react';
+import { lazy } from 'react';
 import type { AppRoute } from '../lib/unifiedRouter';
 import Home from './pages/Home';
 import { DrawingsPage, ProjectPage, WorkPage } from './pages/Work';
@@ -11,9 +11,6 @@ const LegacyBrandPages = lazy(() => import('../brand/pages/BrandPages'));
 type BrandRoute = Extract<AppRoute, { kind: 'brand' }>;
 
 export default function SitePages({ route }: { route: BrandRoute }) {
-  useEffect(() => {
-    if (route.page !== 'project') window.scrollTo({ top: 0 });
-  }, [route.page]);
   let body;
   switch (route.page) {
     case 'home':
@@ -21,7 +18,7 @@ export default function SitePages({ route }: { route: BrandRoute }) {
       break;
     case 'work':
     case 'projects':
-      body = <WorkPage />;
+      body = <WorkPage params={route.params} />;
       break;
     case 'project':
       body = <ProjectPage slug={route.slug} />;

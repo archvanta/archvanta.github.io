@@ -5,6 +5,14 @@ export type Theme = 'dark' | 'light';
 /** Same key and default as `public/theme-init.js`, which applies the saved theme before first paint. */
 const STORAGE_KEY = 'signal-ai:theme';
 const THEME_COLOR: Record<Theme, string> = { dark: '#000000', light: '#ffffff' };
+/** ARCHVANTA portfolio routes paint warm paper / graphite instead of FRONTIER's black and white. */
+const BRAND_THEME_COLOR: Record<Theme, string> = { dark: '#101110', light: '#ffffff' };
+
+/** Keeps the browser chrome colour in step with the theme and with which site (portfolio or FRONTIER) is showing. */
+export function syncThemeColor(theme: Theme = currentTheme()): void {
+  const colours = document.documentElement.dataset.site === 'brand' ? BRAND_THEME_COLOR : THEME_COLOR;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colours[theme]);
+}
 
 const listeners = new Set<() => void>();
 
@@ -23,7 +31,7 @@ export function currentTheme(): Theme {
 function apply(theme: Theme) {
   const root = document.documentElement;
   root.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
+  syncThemeColor(theme);
   listeners.forEach((l) => l());
 }
 

@@ -38,7 +38,7 @@ export function SecHead({ id, label, title, action }: { id?: string; label: L; t
   return (
     <header className="sx-sec-head sx-reveal">
       <span className="sx-mono sx-fa-ok">{pick(label, locale)}</span>
-      <h2 id={id}>{pick(title, locale)}</h2>
+      <h2 id={id} tabIndex={-1}>{pick(title, locale)}</h2>
       {action}
     </header>
   );
@@ -68,10 +68,11 @@ export function ContactCta() {
   const c = copy.cta;
   return (
     <section className="sx-cta sx-wrap" aria-labelledby="sx-cta-title">
-      <h2 id="sx-cta-title" className="sx-reveal">
-        {pick(c.title1, locale)}
+      {/* Display line stays English in both languages, as the owner asked. */}
+      <h2 id="sx-cta-title" className="sx-reveal" lang="en" dir="ltr">
+        Let’s draw
         <br />
-        <span className="sx-serif">{pick(c.title2, locale)}</span>
+        <span className="sx-serif">something.</span>
       </h2>
       <p className="sx-reveal" style={{ color: 'var(--sx-ink-2)' }}>{pick(c.body, locale)}</p>
       <a className="sx-mail sx-reveal" href="mailto:sadeghimohammadamin83@gmail.com">sadeghimohammadamin83@gmail.com</a>
