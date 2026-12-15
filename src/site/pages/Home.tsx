@@ -204,7 +204,7 @@ function SelectedWork() {
   );
 }
 
-const PREVIEW_SHEETS = ['ls-sheet', 'v38', 'tv-04', 'tv-05'];
+const PREVIEW_SHEETS = ['ls-sheet', 'v38', 'pe-south-elevation', 'pe-entry-section'];
 
 function DrawingPreview() {
   const { locale } = useI18n();

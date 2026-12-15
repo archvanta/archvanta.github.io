@@ -30,10 +30,11 @@ const PICKS: Record<string, Scene[]> = {
     { src: '/work-media/images/v38.webp', alt: t('Section through the central void', 'برش از میان حیاط مرکزی'), w: 1500, h: 478, fit: 'contain' },
     { src: '/work-media/images/ls-exploded.webp', alt: t('Exploded diagram: kinetic façade skin over the main volume (AI-generated concept visual)', 'دیاگرام انفجاری: پوستهٔ متحرک نما روی حجم اصلی (تصویر مفهومی ساخته‌شده با هوش مصنوعی)'), w: 2000, h: 972, fit: 'contain' },
   ],
-  'tennis-volleyball-complex': [
-    { src: '/work-media/images/tv-02.webp', alt: t('Aerial from the south-west along the player approach', 'نمای هوایی از جنوب‌غرب در امتداد ورودی بازیکنان'), w: 1500, h: 1014, fit: 'cover' },
-    { src: '/work-media/images/tv-04.webp', alt: t('Site plan', 'پلان سایت'), w: 1100, h: 1713, fit: 'contain' },
-    { src: '/work-media/images/tv-05.webp', alt: t('Section A–A through both courts', 'برش A–A از میان هر دو زمین'), w: 1800, h: 332, fit: 'contain' },
+  'physical-education-faculty': [
+    { src: '/work-media/images/pe-aerial.webp', alt: t('Aerial view of the faculty (AI-generated concept visual)', 'نمای هوایی دانشکده (تصویر مفهومی ساخته‌شده با هوش مصنوعی)'), w: 1500, h: 1436, fit: 'cover' },
+    { src: '/work-media/images/pe-campus-3d.webp', alt: t('Campus model, 3D view', 'مدل مجموعه، نمای سه‌بعدی'), w: 2000, h: 1369, fit: 'cover' },
+    { src: '/work-media/images/pe-south-elevation.webp', alt: t('South elevation', 'نمای جنوبی'), w: 2400, h: 489, fit: 'contain' },
+    { src: '/work-media/images/pe-entry-section.webp', alt: t('Entrance section', 'برش ورودی'), w: 2400, h: 595, fit: 'contain' },
   ],
   'ramsar-urban-baseline-study': [
     { src: '/work-media/images/cv-ramsar2.webp', alt: t('Hypsometry and hillshade of Ramsar county', 'هیپسومتری و سایه‌روشن شهرستان رامسر'), w: 1635, h: 1128, fit: 'cover' },

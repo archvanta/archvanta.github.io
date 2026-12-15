@@ -112,7 +112,7 @@ function SelectedWork() {
           .filter((p) =>
             [
               "the-last-shadow-of-time",
-              "tennis-volleyball-complex",
+              "physical-education-faculty",
               "ramsar-urban-baseline-study",
             ].includes(p.slug),
           )}

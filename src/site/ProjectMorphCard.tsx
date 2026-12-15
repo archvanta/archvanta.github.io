@@ -46,6 +46,7 @@ const copyFor = {
   show: { en: 'Show picture', fa: 'نمایش تصویر' },
   of: { en: 'of', fa: 'از' },
   failed: { en: 'This picture did not load.', fa: 'این تصویر بارگذاری نشد.' },
+  ai: { en: 'AI concept image', fa: 'تصویر مفهومی هوش مصنوعی' },
 };
 
 export function ProjectMorphCard({ item }: { item: Featured }) {
@@ -358,6 +359,8 @@ export function ProjectMorphCard({ item }: { item: Featured }) {
   const counter = `${(current + 1).toLocaleString(rtl ? 'fa-IR' : 'en-US')} ${pick(copyFor.of, locale)} ${n.toLocaleString(rtl ? 'fa-IR' : 'en-US')}`;
   const sceneAlt = scenes[current] ? pick(scenes[current].alt, locale) : '';
 
+  const aiNote = (sc: Featured['scenes'][number]): ReactNode =>
+    /AI-generated/i.test(sc.alt.en) ? <span className="pmc-ai" data-testid="morph-ai">{pick(copyFor.ai, locale)}</span> : null;
   const media = (j: number, sc: Featured['scenes'][number]): ReactNode =>
     failed.has(j) ? (
       <span className="pmc-failed">{pick(copyFor.failed, locale)}</span>
@@ -382,6 +385,7 @@ export function ProjectMorphCard({ item }: { item: Featured }) {
         {sc ? (
           <div className={`pmc-static-media pmc-fit-${sc.fit}`}>
             {media(current, sc)}
+            {aiNote(sc)}
             {n > 1 && (
               <div className="pmc-static-ctl">
                 <button type="button" className="pmc-arrow" onClick={() => go(-1)} aria-label={pick(copyFor.prev, locale)}><I name="arrow" className="pmc-prev" /></button>
@@ -601,6 +605,7 @@ export function ProjectMorphCard({ item }: { item: Featured }) {
             aria-hidden={j === current ? undefined : true}
           >
             {media(j, sc)}
+            {aiNote(sc)}
           </div>
         ))}
         <div

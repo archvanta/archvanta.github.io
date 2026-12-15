@@ -110,17 +110,18 @@ test("older links still land on the right pages", async ({ page }) => {
   }
 });
 
-test("the sports complex south-east aerial and its isometric sheet are not used anywhere", async ({ page, request }) => {
-  for (const f of ["tv-01.webp", "tv-b3.webp"]) {
+test("the tennis and volleyball complex is gone; old links land on Work", async ({ page, request }) => {
+  for (const f of ["tv-01.webp", "tv-02.webp", "tv-04.webp", "tv-b1.webp"]) {
     const r = await request.get(`/work-media/images/${f}`);
     expect(r.status() === 404 || !(r.headers()["content-type"] || "").startsWith("image/")).toBeTruthy();
   }
-  for (const path of ["/#/", "/#/work", "/#/work/tennis-volleyball-complex"]) {
+  await page.goto("/#/work/tennis-volleyball-complex");
+  await expect(page.locator("main h1")).toContainText(/Work|Projects/);
+  for (const path of ["/#/", "/#/work", "/#/drawings", "/#/search?q=tennis"]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     const html = await page.content();
-    expect(html).not.toContain("tv-01");
-    expect(html).not.toContain("tv-b3");
+    expect(html, path).not.toMatch(/tennis|volleyball|\/tv-/i);
   }
 });
 
@@ -128,13 +129,13 @@ test("work index filters projects and opens a project with its story, drawings a
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/work");
   const cards = page.getByTestId("work-card");
-  await expect(cards).toHaveCount(10);
+  await expect(cards).toHaveCount(9);
   const filters = page.locator(".sx-filter button");
   await filters.nth(1).click();
   await expect(filters.nth(1)).toHaveAttribute("aria-pressed", "true");
-  expect(await cards.count()).toBeLessThan(10);
+  expect(await cards.count()).toBeLessThan(9);
   await filters.first().click();
-  await expect(cards).toHaveCount(10);
+  await expect(cards).toHaveCount(9);
   await page.getByRole("link", { name: /The Last Shadow of Time/ }).first().click();
   await expect(page).toHaveURL(/#\/work\/the-last-shadow-of-time$/);
   await expect(page.locator("main h1")).toHaveText("The Last Shadow of Time");
@@ -172,6 +173,30 @@ test("physical education faculty: Work card, labelled AI cover, drawings without
   await page.goto("/#/search?q=physical");
   await expect(page.locator(".av-search-results").first()).toContainText("Faculty of Physical Education");
 });
+
+for (const locale of ["fa", "en"]) {
+  test(`home fits laptop screens without spilling sideways (${locale})`, async ({ page }) => {
+    await prefs(page, locale, "dark");
+    for (const [width, height] of [[1280, 720], [1366, 768], [1440, 900], [1536, 864], [1024, 683], [960, 640], [853, 512]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/#/");
+      await page.waitForLoadState("networkidle");
+      const r = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+        const hero = box("[data-testid=hero-hall]");
+        const h1 = box("main h1");
+        return { sw: document.documentElement.scrollWidth, vw, hero: [hero.left, hero.right, hero.bottom], h1: [h1.left, h1.right] };
+      });
+      const label = `${locale} ${width}x${height}`;
+      expect(r.sw, label).toBeLessThanOrEqual(r.vw);
+      for (const x of [r.hero[0], r.h1[0]]) expect(x, label).toBeGreaterThanOrEqual(0);
+      for (const x of [r.hero[1], r.h1[1]]) expect(x, label).toBeLessThanOrEqual(r.vw);
+      // side-by-side layouts keep the whole picture, caption and thumbnails on the first screen
+      if (width > 900) expect(r.hero[2], label).toBeLessThanOrEqual(height);
+    }
+  });
+}
 
 test("big display lines stay in English on the Persian site", async ({ page }) => {
   await prefs(page, "fa", "dark");
