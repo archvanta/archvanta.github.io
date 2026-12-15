@@ -76,13 +76,13 @@ function Hero() {
       <div className="sx-cover-grid">
         <div className="sx-cover-text">
           <p className="sx-identity">{pick(h.identity, locale)}</p>
-          <h1 id="sx-hero-title">
-            <span className="sx-line"><span>{pick(h.l1, locale)}</span></span>
-            <span className="sx-line"><span>{pick(h.l2, locale)}</span></span>
+          {/* The owner's headline: three lines, English in both languages (never translated). */}
+          <h1 id="sx-hero-title" lang="en" dir="ltr">
+            <span className="sx-line"><span>Architecture,</span></span>
+            <span className="sx-line"><span>drawn</span></span>
             <span className="sx-line">
               <span>
-                {pick(h.l3a, locale)}
-                <span className="sx-serif sx-accent">{pick(h.l3b, locale)}</span>
+                with <span className="sx-serif sx-accent">intent.</span>
               </span>
             </span>
           </h1>

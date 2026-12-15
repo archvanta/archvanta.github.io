@@ -173,6 +173,23 @@ test("physical education faculty: Work card, labelled AI cover, drawings without
   await expect(page.locator(".av-search-results").first()).toContainText("Faculty of Physical Education");
 });
 
+test("big display lines stay in English on the Persian site", async ({ page }) => {
+  await prefs(page, "fa", "dark");
+  await page.goto("/#/");
+  const h1 = page.locator("main h1");
+  await expect(h1).toHaveAttribute("lang", "en");
+  await expect(h1).toHaveText("Architecture,drawnwith intent.");
+  expect(await h1.locator(".sx-serif").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Instrument Serif");
+  const cta = page.locator("#sx-cta-title");
+  await expect(cta).toHaveAttribute("lang", "en");
+  await expect(cta).toContainText("Let’s draw");
+  for (const el of [h1, cta]) {
+    const fit = await el.evaluate((e) => e.scrollWidth <= e.clientWidth + 1);
+    expect(fit).toBeTruthy();
+  }
+  await expect(page.locator(".sx-cover-intro")).toContainText("محمدامین");
+});
+
 test("physical education faculty reads in Persian", async ({ page }) => {
   await page.addInitScript(() => { localStorage.setItem("archvanta:unified-preferences:v1", "1"); localStorage.setItem("signal-ai:locale", "fa"); });
   await page.goto("/#/work/physical-education-faculty");

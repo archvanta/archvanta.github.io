@@ -8,7 +8,6 @@
 @import '@fontsource-variable/estedad/wght.css';
 @import '@fontsource-variable/geist-mono/wght.css';
 @import '@fontsource/instrument-serif/400-italic.css';
-@import '@fontsource-variable/noto-naskh-arabic/wght.css';
 
 :root {
   --sx-font: 'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -17,8 +16,6 @@
   --sx-mono: 'Geist Mono Variable', 'JetBrains Mono Variable', 'Estedad Variable', ui-monospace, monospace;
   --sx-serif: 'Instrument Serif', 'Times New Roman', serif;
   --sx-fa: 'Estedad Variable', 'Vazirmatn Variable', Tahoma, sans-serif;
-  /* Persian counterpart of the italic serif accent word */
-  --sx-fa-accent: 'Noto Naskh Arabic Variable', 'Estedad Variable', serif;
   --sx-gutter: clamp(18px, 5vw, 96px);
   --sx-max: 1504px;
   --sx-header: 64px;
@@ -90,7 +87,7 @@ html[lang='fa'] .sx-footer { font-family: var(--sx-fa); }
   margin: 0;
   color: var(--sx-ink);
 }
-html[lang='fa'] :where(.sx-site, .sx-header, .sx-footer) :where(h1, h2, h3, h4) { font-family: var(--sx-fa); letter-spacing: 0; line-height: 1.35; font-weight: 600; }
+html[lang='fa'] :where(.sx-site, .sx-header, .sx-footer) :where(h1, h2, h3, h4):where(:not(:lang(en))) { font-family: var(--sx-fa); letter-spacing: 0; line-height: 1.35; font-weight: 600; }
 :where(.sx-site) p { margin: 0; }
 :where(.sx-site) a { color: inherit; text-decoration: none; }
 :where(.sx-site) img { display: block; max-inline-size: 100%; }
@@ -108,7 +105,7 @@ html[lang='fa'] :where(.sx-site, .sx-header, .sx-footer) :where(h1, h2, h3, h4) 
 html[lang='fa'] :is(.sx-mono, .sx-facts dt, .sx-chip, .sx-portrait figcaption, .sx-footer h3, .sx-sheets small) { letter-spacing: 0; }
 html[lang='fa'] .sx-mono.sx-fa-ok { font-family: var(--sx-fa); text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .sx-serif { font-family: var(--sx-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
-html[lang='fa'] .sx-serif { font-family: var(--sx-fa-accent); font-style: normal; font-weight: 600; font-size: 1.1em; line-height: 1; letter-spacing: 0; color: var(--sx-accent-ink); }
+html[lang='fa'] .sx-serif:not(:lang(en)) { font-family: inherit; font-style: normal; color: var(--sx-accent-ink); }
 .sx-accent { color: var(--sx-accent-ink); }
 .sx-visually-hidden { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -269,7 +266,7 @@ html[lang='fa'] .sx-drawer nav a { letter-spacing: 0; }
   letter-spacing: -0.055em;
   font-weight: 480;
 }
-html[lang='fa'] .sx-hero h1 { font-size: clamp(40px, 7.6vw, 118px); line-height: 1.12; letter-spacing: 0; font-weight: 700; }
+html[lang='fa'] .sx-hero h1:not(:lang(en)) { font-size: clamp(40px, 7.6vw, 118px); line-height: 1.12; letter-spacing: 0; font-weight: 700; }
 .sx-hero h1 .sx-line { display: block; overflow: clip; padding-block-end: 0.04em; }
 .sx-hero h1 .sx-line > span { display: inline-block; animation: sx-rise 1.1s var(--sx-ease) both; }
 .sx-hero h1 .sx-line:nth-child(2) > span { animation-delay: 0.12s; }
@@ -504,8 +501,8 @@ html[lang='fa'] .sx-cv > h3 { font-family: var(--sx-fa); letter-spacing: 0; text
 
 /* ---------- Contact CTA ---------- */
 .sx-cta { border-block-start: 1px solid var(--sx-line-2); padding-block: var(--sx-section); text-align: center; display: grid; gap: 28px; justify-items: center; }
-.sx-cta h2 { font-size: clamp(48px, 10vw, 168px); letter-spacing: -0.06em; line-height: 0.9; }
-html[lang='fa'] .sx-cta h2 { font-size: clamp(40px, 7.4vw, 112px); line-height: 1.25; }
+.sx-cta h2 { font-family: var(--sx-display); font-size: clamp(48px, 10vw, 168px); letter-spacing: -0.06em; line-height: 0.9; }
+html[lang='fa'] .sx-cta h2:not(:lang(en)) { font-size: clamp(40px, 7.4vw, 112px); line-height: 1.25; }
 .sx-cta a.sx-mail { overflow-wrap: anywhere; max-inline-size: 100%; font-size: clamp(18px, 3vw, 40px); letter-spacing: -0.03em; border-block-end: 1px solid var(--sx-line-2); padding-block-end: 6px; transition: color 0.3s, border-color 0.3s; direction: ltr; }
 .sx-cta a.sx-mail:hover { color: var(--sx-accent-ink); border-color: var(--sx-accent); }
 
@@ -668,3 +665,7 @@ html[lang='fa'] .sx-card-kicker { font-family: var(--sx-fa); font-style: normal;
 
 /* Portfolio routes: shared text roles use the site faces (Manrope / Estedad); FRONTIER keeps its own. */
 html[data-site='brand'] { --font-latin: var(--sx-font); --font-fa: var(--sx-fa); }
+
+/* English display lines inside the Persian site: same face as English, set to the RTL column's edge. */
+html[lang='fa'] .sx-cover h1:lang(en) { font-family: var(--sx-display); letter-spacing: -0.055em; line-height: 0.92; text-align: right; }
+html[lang='fa'] .sx-cta h2:lang(en) { font-family: var(--sx-display); letter-spacing: -0.06em; line-height: 0.9; text-align: right; }

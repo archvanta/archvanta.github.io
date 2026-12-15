@@ -34,11 +34,6 @@ export const copy = {
     home: { en: 'ARCHVANTA home', fa: 'صفحه اصلی ARCHVANTA' },
   },
   hero: {
-    // Kept as the owner approved it: three lines, the last word in the italic serif accent.
-    l1: { en: 'Architecture,', fa: 'معماری،' },
-    l2: { en: 'drawn', fa: 'ترسیم‌شده' },
-    l3a: { en: 'with ', fa: 'با ' },
-    l3b: { en: 'intent.', fa: 'دقت.' },
     body: {
       en: 'I am MohammadAmin Sadeghi, an architectural designer in Tehran. I design buildings and technical spaces, model them in BIM, and turn dense information into drawings people can read.',
       fa: 'من محمدامین صادقی هستم، طراح معماری در تهران. ساختمان و فضاهای فنی طراحی می‌کنم، آن‌ها را در BIM مدل می‌کنم و اطلاعات پیچیده را به نقشه‌هایی تبدیل می‌کنم که همه بتوانند بخوانند.',
@@ -181,8 +176,6 @@ export const copy = {
     },
   },
   cta: {
-    title1: { en: 'Let’s draw', fa: 'بیایید با هم' },
-    title2: { en: 'something.', fa: 'طراحی کنیم.' },
     body: { en: 'Open to architectural, BIM and visualisation work.', fa: 'آماده همکاری در طراحی معماری، BIM و مصورسازی.' },
     resume: { en: 'Download résumé (PDF)', fa: 'دانلود رزومه (PDF)' },
   },
