@@ -2,10 +2,23 @@
   "dist": "dist",
   "base": "/",
   "origin": "https://archvanta.github.io/",
-  "pages": ["/", "/fa/", "/work/", "/work/the-last-shadow-of-time/", "/about/"],
+  "pages": [
+    "/",
+    "/fa/",
+    "/work/",
+    "/work/the-last-shadow-of-time/",
+    "/about/"
+  ],
   "runs": 3,
-  "ignore": ["/work-media/models/"],
-  "external": ["/frontier/", "/cheghad/"],
-  "lighthouse": { "performance": 0.7, "accessibility": 1, "best-practices": 1, "seo": 1 },
+  "external": [
+    "/frontier/",
+    "/cheghad/"
+  ],
+  "lighthouse": {
+    "performance": 0.7,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1
+  },
   "maxCls": 0.05
 }

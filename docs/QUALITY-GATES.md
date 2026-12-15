@@ -13,4 +13,4 @@ Every pull request runs `.github/workflows/ci.yml`. Any failing step fails the c
 
 To make a failing gate block merging, turn on branch protection for `main` with the CI check required (Settings → Branches).
 
-Performance budget is the lab score measured on the CI runner (simulated throttling), which was 76–81 when the gate was added; raise it as the site gets faster. The four standalone 3D viewer pages in `public/work-media/models/*.html` are skipped: nothing links to them and they load a missing `three-d-stage.js` (TODO(amin): keep or delete).
+Performance budget is the lab score measured on the CI runner (simulated throttling), which was 76–81 when the gate was added; raise it as the site gets faster.
