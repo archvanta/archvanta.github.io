@@ -24,6 +24,14 @@ jobs:
       - run: node scripts/check-bundle-keys.mjs dist
       - run: npm run check:media -- dist
       - run: node scripts/check-confidential.mjs public src dist
+      # Built-file checks (CSP, inline scripts, rel=noopener, links, sitemap), mobile screenshots,
+      # Lighthouse budgets from quality-budgets.json. A failure fails this job.
+      - run: npm run quality
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: quality-report
+          path: quality-report
       - run: npm run build:mock
       - run: npm run test:e2e
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

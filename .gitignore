@@ -18,3 +18,4 @@ pw.local.config.ts
 .shot.mjs
 .shots.sh
 .overflow*.mjs
+quality-report/
