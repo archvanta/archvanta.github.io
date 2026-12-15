@@ -119,7 +119,11 @@ for (const path of budgets.pages) {
   const lcp = a['largest-contentful-paint'].numericValue;
   const cls = a['cumulative-layout-shift'].numericValue;
   lines.push(`| ${path} | ${Math.round(s.performance * 100)} | ${Math.round(s.accessibility * 100)} | ${Math.round(s['best-practices'] * 100)} | ${Math.round(s.seo * 100)} | ${(lcp / 1000).toFixed(1)} s | ${cls.toFixed(3)} | ${Math.round(a['total-blocking-time'].numericValue)} ms |`);
-  for (const [k, v] of Object.entries(min)) if (s[k] < v) fail(`${path}: Lighthouse ${k} ${Math.round(s[k] * 100)} < ${Math.round(v * 100)}`);
+  for (const [k, v] of Object.entries(min)) {
+    if (s[k] >= v) continue;
+    const why = lhr.categories[k].auditRefs.filter((r) => r.weight > 0 && (lhr.audits[r.id].score ?? 1) < 1).map((r) => r.id);
+    fail(`${path}: Lighthouse ${k} ${Math.round(s[k] * 100)} < ${Math.round(v * 100)}${why.length ? ` (${why.join(', ')})` : ''}`);
+  }
   if (budgets.maxLcpMs && lcp > budgets.maxLcpMs) fail(`${path}: LCP ${Math.round(lcp)} ms > ${budgets.maxLcpMs} ms`);
   if (budgets.maxCls !== undefined && cls > budgets.maxCls) fail(`${path}: CLS ${cls.toFixed(3)} > ${budgets.maxCls}`);
 }
