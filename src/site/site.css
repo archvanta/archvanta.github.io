@@ -3,16 +3,22 @@
  * White and graphite grounds, hairline drafting grid, title-block metadata, one survey-orange accent.
  * Everything here is scoped to .sx-* classes so the FRONTIER editorial styles stay untouched.
  */
+@import '@fontsource-variable/geist/wght.css';
 @import '@fontsource-variable/manrope/wght.css';
 @import '@fontsource-variable/estedad/wght.css';
 @import '@fontsource-variable/geist-mono/wght.css';
 @import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/noto-naskh-arabic/wght.css';
 
 :root {
   --sx-font: 'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  /* display face: headlines, wordmark, big type (the owner's chosen grotesk) */
+  --sx-display: 'Geist Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --sx-mono: 'Geist Mono Variable', 'JetBrains Mono Variable', 'Estedad Variable', ui-monospace, monospace;
   --sx-serif: 'Instrument Serif', 'Times New Roman', serif;
   --sx-fa: 'Estedad Variable', 'Vazirmatn Variable', Tahoma, sans-serif;
+  /* Persian counterpart of the italic serif accent word */
+  --sx-fa-accent: 'Noto Naskh Arabic Variable', 'Estedad Variable', serif;
   --sx-gutter: clamp(18px, 5vw, 96px);
   --sx-max: 1504px;
   --sx-header: 64px;
@@ -77,14 +83,14 @@ html[lang='fa'] .sx-site,
 html[lang='fa'] .sx-header,
 html[lang='fa'] .sx-footer { font-family: var(--sx-fa); }
 :where(.sx-site, .sx-header, .sx-footer) :where(h1, h2, h3, h4) {
-  font-family: inherit;
+  font-family: var(--sx-display);
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.02;
   margin: 0;
   color: var(--sx-ink);
 }
-html[lang='fa'] :where(.sx-site) :where(h1, h2, h3, h4) { letter-spacing: 0; line-height: 1.35; font-weight: 600; }
+html[lang='fa'] :where(.sx-site, .sx-header, .sx-footer) :where(h1, h2, h3, h4) { font-family: var(--sx-fa); letter-spacing: 0; line-height: 1.35; font-weight: 600; }
 :where(.sx-site) p { margin: 0; }
 :where(.sx-site) a { color: inherit; text-decoration: none; }
 :where(.sx-site) img { display: block; max-inline-size: 100%; }
@@ -102,7 +108,7 @@ html[lang='fa'] :where(.sx-site) :where(h1, h2, h3, h4) { letter-spacing: 0; lin
 html[lang='fa'] :is(.sx-mono, .sx-facts dt, .sx-chip, .sx-portrait figcaption, .sx-footer h3, .sx-sheets small) { letter-spacing: 0; }
 html[lang='fa'] .sx-mono.sx-fa-ok { font-family: var(--sx-fa); text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .sx-serif { font-family: var(--sx-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
-html[lang='fa'] .sx-serif { font-family: inherit; font-style: normal; color: var(--sx-accent-ink); }
+html[lang='fa'] .sx-serif { font-family: var(--sx-fa-accent); font-style: normal; font-weight: 600; font-size: 1.1em; line-height: 1; letter-spacing: 0; color: var(--sx-accent-ink); }
 .sx-accent { color: var(--sx-accent-ink); }
 .sx-visually-hidden { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -175,7 +181,7 @@ html[lang='fa'] .sx-btn { font-family: var(--sx-fa); }
 }
 .sx-brand { display: inline-flex; align-items: center; gap: 12px; color: var(--sx-ink); text-decoration: none; flex: none; }
 .sx-brand .sx-mark { inline-size: 30px; block-size: 30px; }
-.sx-wordmark { font: 700 15px/1 var(--sx-font); letter-spacing: 0.24em; margin-inline-end: -0.24em; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.sx-wordmark { font: 500 18px/1 var(--sx-display); letter-spacing: -0.03em; margin-inline-end: 0; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 .sx-nav { margin-inline-start: auto; }
 .sx-nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .sx-nav a {
@@ -588,7 +594,7 @@ html[lang='fa'] .sx-footer h3 { font-family: var(--sx-fa); letter-spacing: 0; fo
 .sx-footer a { color: var(--sx-ink-2); text-decoration: none; transition: color 0.2s; }
 .sx-footer a:hover { color: var(--sx-ink); }
 .sx-footer-about p { color: var(--sx-ink-2); max-inline-size: 36ch; margin-block-start: 16px; }
-.sx-footer-big { display: block; color: var(--sx-ink); opacity: 0.95; padding-block: 8px 24px; font: 800 clamp(44px, 13.2vw, 212px)/0.9 var(--sx-font); letter-spacing: -0.02em; white-space: nowrap; direction: ltr; text-align: start; overflow: hidden; }
+.sx-footer-big { display: block; color: var(--sx-ink); opacity: 0.95; padding-block: 8px 24px; font: 600 clamp(44px, 13.2vw, 212px)/0.9 var(--sx-display); letter-spacing: -0.055em; white-space: nowrap; direction: ltr; text-align: start; overflow: hidden; }
 .sx-footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 18px 28px; border-block-start: 1px solid var(--sx-line); }
 @media (max-width: 860px) { .sx-footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sx-footer-about { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .sx-footer-top { grid-template-columns: minmax(0, 1fr); } }

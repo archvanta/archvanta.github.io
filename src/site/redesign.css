@@ -9,7 +9,6 @@
   --sx-radius-glass: 14px;
   --sx-t-fast: 180ms;
   --sx-t-mid: 240ms;
-  --sx-display: var(--sx-font);
   --sx-glass-bg: rgb(16 17 16 / 0.52);
   --sx-glass-line: rgb(255 255 255 / 0.22);
   --sx-glass-solid: #1c1d1b;
@@ -65,9 +64,9 @@ html[lang='fa'] .sx-identity { font-family: var(--sx-fa); font-size: 14px; }
 .sx-cover h1 {
   font-family: var(--sx-display);
   font-size: clamp(46px, 5.7vw, 96px);
-  line-height: 0.94;
-  letter-spacing: -0.05em;
-  font-weight: 560;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  font-weight: 500;
   /* the headline stays in its six columns, clear of the picture */
   max-inline-size: 100%;
 }
@@ -75,6 +74,7 @@ html[lang='fa'] .sx-cover h1 { font-family: var(--sx-fa); font-size: clamp(38px,
 .sx-cover h1 .sx-line { display: block; overflow: clip; padding-block-end: 0.06em; }
 .sx-cover h1 .sx-line > span { display: inline-block; animation: sx-cover-rise 560ms var(--sx-ease) both; }
 .sx-cover h1 .sx-line:nth-child(2) > span { animation-delay: 90ms; }
+.sx-cover h1 .sx-line:nth-child(3) > span { animation-delay: 180ms; }
 @keyframes sx-cover-rise { from { transform: translateY(38%); opacity: 0.15; } to { transform: none; opacity: 1; } }
 .sx-cover-intro { max-inline-size: 46ch; color: var(--sx-ink-2); font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; }
 html[lang='fa'] .sx-cover-intro { line-height: 1.95; max-inline-size: 40em; }

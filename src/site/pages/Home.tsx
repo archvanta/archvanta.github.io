@@ -78,10 +78,11 @@ function Hero() {
           <p className="sx-identity">{pick(h.identity, locale)}</p>
           <h1 id="sx-hero-title">
             <span className="sx-line"><span>{pick(h.l1, locale)}</span></span>
+            <span className="sx-line"><span>{pick(h.l2, locale)}</span></span>
             <span className="sx-line">
               <span>
-                {pick(h.l2a, locale)}
-                <span className="sx-accent">{pick(h.l2b, locale)}</span>
+                {pick(h.l3a, locale)}
+                <span className="sx-serif sx-accent">{pick(h.l3b, locale)}</span>
               </span>
             </span>
           </h1>

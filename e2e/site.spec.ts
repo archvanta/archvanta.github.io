@@ -110,6 +110,20 @@ test("older links still land on the right pages", async ({ page }) => {
   }
 });
 
+test("the sports complex south-east aerial and its isometric sheet are not used anywhere", async ({ page, request }) => {
+  for (const f of ["tv-01.webp", "tv-b3.webp"]) {
+    const r = await request.get(`/work-media/images/${f}`);
+    expect(r.status() === 404 || !(r.headers()["content-type"] || "").startsWith("image/")).toBeTruthy();
+  }
+  for (const path of ["/#/", "/#/work", "/#/work/tennis-volleyball-complex"]) {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const html = await page.content();
+    expect(html).not.toContain("tv-01");
+    expect(html).not.toContain("tv-b3");
+  }
+});
+
 test("work index filters projects and opens a project with its story, drawings and gallery", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/work");
@@ -348,6 +362,14 @@ test("home page leads with one headline, the four data hall views and the three 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/");
   await expect(page.locator("main h1")).toHaveCount(1);
+  // the headline the owner approved: three lines, the last word in the italic serif accent
+  const h1 = page.locator("main h1");
+  await expect(h1.locator(".sx-line")).toHaveCount(3);
+  await expect(h1).toHaveText("Architecture,drawnwith intent.");
+  const accent = h1.locator(".sx-serif");
+  await expect(accent).toHaveText("intent.");
+  expect(await accent.evaluate((el) => [getComputedStyle(el).fontStyle, getComputedStyle(el).fontFamily])).toEqual(["italic", expect.stringContaining("Instrument Serif")]);
+  expect(await page.locator(".sx-brand .sx-wordmark").first().evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Geist");
   const hero = page.getByTestId("hero-hall");
   await expect(hero.getByText("AI-generated concept views")).toBeVisible();
   await expect(hero.getByText("01 / 04", { exact: true })).toBeVisible();

@@ -791,7 +791,6 @@
         [
           "Views",
           [
-            "/work-media/images/tv-01.webp",
             "/work-media/images/tv-02.webp"
           ]
         ],
@@ -808,8 +807,7 @@
           "Presentation sheets",
           [
             "/work-media/images/tv-b1.webp",
-            "/work-media/images/tv-b2.webp",
-            "/work-media/images/tv-b3.webp"
+            "/work-media/images/tv-b2.webp"
           ]
         ]
       ],
@@ -826,8 +824,8 @@
       ],
       "type": "Outdoor sports complex — architectural design project",
       "cover": {
-        "src": "/work-media/images/tv-01.webp",
-        "label": "Aerial from the south-east",
+        "src": "/work-media/images/tv-02.webp",
+        "label": "Aerial from the south-west",
         "aspect": "wide",
         "r": 1.48
       },
@@ -862,13 +860,6 @@
       "approach": "Spectators enter from the higher north side and walk along paved concourses at the top of the stands, stepping down four rows towards each court. Players and service enter from the lower south side, where the lockers sit at +0.05, and reach the court floors by ramps. The scheme was built as one 3D model first; the site plan, both sections and every view on the sheets are taken from that model.",
       "solution": "Two sunken court bowls tied together by a spectator link above and a player plaza below — the site’s own slope does the work of the terracing, and the two circulation systems stay apart from gate to court.",
       "gallery": [
-        {
-          "src": "/work-media/images/tv-01.webp",
-          "label": "Aerial — south-east",
-          "caption": "Volleyball court in the foreground, tennis beyond.",
-          "aspect": "wide",
-          "r": 1.48
-        },
         {
           "src": "/work-media/images/tv-02.webp",
           "label": "Aerial — south-west",
@@ -919,13 +910,6 @@
             "src": "/work-media/images/tv-b2.webp",
             "label": "Sheet 02",
             "caption": "Architectural sections.",
-            "aspect": "board",
-            "r": 1.41
-          },
-          {
-            "src": "/work-media/images/tv-b3.webp",
-            "label": "Sheet 03",
-            "caption": "3D isometric study.",
             "aspect": "board",
             "r": 1.41
           }

@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/archvanta/portfolio",
   "projectCount": 3,
-  "imageCount": 66,
+  "imageCount": 64,
   "modelCount": 5,
   "assets": {
     "cv-ramsar2.webp": "/work-media/images/cv-ramsar2.webp",
@@ -57,7 +57,6 @@
     "pp-ramsar-urban-baseline-study-36.webp": "/work-media/images/pp-ramsar-urban-baseline-study-36.webp",
     "pp-ramsar-urban-baseline-study-37.webp": "/work-media/images/pp-ramsar-urban-baseline-study-37.webp",
     "pp-ramsar-urban-baseline-study-38.webp": "/work-media/images/pp-ramsar-urban-baseline-study-38.webp",
-    "tv-01.webp": "/work-media/images/tv-01.webp",
     "tv-02.webp": "/work-media/images/tv-02.webp",
     "tv-03.webp": "/work-media/images/tv-03.webp",
     "tv-04.webp": "/work-media/images/tv-04.webp",
@@ -65,7 +64,6 @@
     "tv-06.webp": "/work-media/images/tv-06.webp",
     "tv-b1.webp": "/work-media/images/tv-b1.webp",
     "tv-b2.webp": "/work-media/images/tv-b2.webp",
-    "tv-b3.webp": "/work-media/images/tv-b3.webp",
     "rm-cover.webp": "/work-media/images/rm-cover.webp"
   }
 }

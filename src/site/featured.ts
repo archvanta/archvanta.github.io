@@ -31,7 +31,6 @@ const PICKS: Record<string, Scene[]> = {
     { src: '/work-media/images/ls-exploded.webp', alt: t('Exploded diagram: kinetic façade skin over the main volume (AI-generated concept visual)', 'دیاگرام انفجاری: پوستهٔ متحرک نما روی حجم اصلی (تصویر مفهومی ساخته‌شده با هوش مصنوعی)'), w: 2000, h: 972, fit: 'contain' },
   ],
   'tennis-volleyball-complex': [
-    { src: '/work-media/images/tv-01.webp', alt: t('Aerial from the south-east, volleyball court in front', 'نمای هوایی از جنوب‌شرق، زمین والیبال در جلو'), w: 1600, h: 1079, fit: 'cover' },
     { src: '/work-media/images/tv-02.webp', alt: t('Aerial from the south-west along the player approach', 'نمای هوایی از جنوب‌غرب در امتداد ورودی بازیکنان'), w: 1500, h: 1014, fit: 'cover' },
     { src: '/work-media/images/tv-04.webp', alt: t('Site plan', 'پلان سایت'), w: 1100, h: 1713, fit: 'contain' },
     { src: '/work-media/images/tv-05.webp', alt: t('Section A–A through both courts', 'برش A–A از میان هر دو زمین'), w: 1800, h: 332, fit: 'contain' },
