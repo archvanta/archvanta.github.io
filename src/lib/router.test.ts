@@ -38,7 +38,7 @@ describe('parseHash', () => {
     expect(parseHash('#/privacy')).toEqual({ name: 'privacy' });
   });
   it('builds hrefs without empty params', () => {
-    expect(href('/explore', { q: 'claude', c: '', page: undefined })).toBe('#/frontier/explore?q=claude');
+    expect(href('/explore', { q: 'claude', c: '', page: undefined })).toBe('/frontier/#/explore?q=claude');
   });
 });
 

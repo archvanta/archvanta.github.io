@@ -222,7 +222,7 @@ export function FrontierPage() {
               </div>
             )}
             <div className="sx-hero-actions">
-              <a className="sx-btn sx-btn--solid" href="#/frontier/">{pick(t('Open FRONTIER', 'باز کردن FRONTIER'), locale)} <Arrow /></a>
+              <a className="sx-btn sx-btn--solid" href="/frontier/">{pick(t('Open FRONTIER', 'باز کردن FRONTIER'), locale)} <Arrow /></a>
               <a className="sx-btn" href="https://github.com/archvanta/frontier" target="_blank" rel="noopener noreferrer"><I name="github" /> {pick(t('Source', 'کد منبع'), locale)}</a>
             </div>
           </div>

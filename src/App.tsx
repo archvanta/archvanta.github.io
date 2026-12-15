@@ -5,9 +5,7 @@ import {
   useLayoutEffect,
   useMemo,
   useRef,
-  useState,
 } from "react";
-import { EditorialNav } from "./components/GlobalHeader";
 import { SiteHeader, SiteFooter } from "./site/SiteChrome";
 import "./site/site.css";
 import "./site/redesign.css";
@@ -19,7 +17,6 @@ import type { AccountConfig } from "./lib/account/config";
 import type { AccountBackend } from "./lib/account/types";
 import { createDataSource, type DataSource } from "./lib/data";
 import { DataProvider } from "./lib/dataContext";
-import { useAsync } from "./lib/hooks";
 import { useI18n } from "./lib/i18n";
 import { useHash, routePath } from "./lib/router";
 import { appRoute } from "./lib/unifiedRouter";
@@ -28,10 +25,8 @@ import { syncThemeColor } from "./lib/theme";
 import { projectCatalog } from "./content/catalog";
 import { restoreScroll, useSmoothScroll } from "./lib/smoothScroll";
 import { claimEntry } from "./lib/historyEntry";
+import { frontierUrlFromHash } from "./lib/frontierLink";
 const SitePages = lazy(() => import("./site/SitePages"));
-const EditorialPage = lazy(() =>
-  import("./EditorialPage").then((m) => ({ default: m.EditorialPage })),
-);
 export function App({
   source,
   account,
@@ -43,13 +38,6 @@ export function App({
   const { t, locale } = useI18n();
   const hash = useHash();
   const route = useMemo(() => appRoute(hash), [hash]);
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 60000);
-    return () => clearInterval(id);
-  }, []);
-  const [heroSlot, setHeroSlot] = useState<HTMLElement | null>(null);
-  const meta = useAsync(() => data.meta(), [data]);
   const positions = useRef(new Map<string, number>());
   const path = routePath(hash);
   useSmoothScroll();
@@ -90,9 +78,7 @@ export function App({
           </p>
         )}
         <SiteHeader route={route} />
-        {route.kind === "editorial" && <EditorialNav route={route.route} />}
         <main id="main" tabIndex={-1}>
-          <div ref={setHeroSlot} className="hero-slot" />
           <Suspense
             fallback={
               <div className="container">
@@ -103,14 +89,7 @@ export function App({
             {route.kind === "brand" ? (
               <SitePages key={path} route={route} />
             ) : (
-              <div className="container site-main route-view" key={path}>
-                <EditorialPage
-                  route={route.route}
-                  now={now}
-                  meta={meta.status === "ready" ? meta.data : null}
-                  heroSlot={heroSlot}
-                />
-              </div>
+              <FrontierHandover hash={hash} />
             )}
           </Suspense>
         </main>
@@ -118,5 +97,25 @@ export function App({
         <AccountToast />
       </AccountProvider>
     </DataProvider>
+  );
+}
+
+/**
+ * Old in-site FRONTIER addresses (#/frontier/..., #/picks/weekly, …) open the standalone FRONTIER at
+ * /frontier/. The link stays on screen in case the redirect is blocked.
+ */
+function FrontierHandover({ hash }: { hash: string }) {
+  const { locale } = useI18n();
+  const target = frontierUrlFromHash(hash);
+  useEffect(() => {
+    // GitHub Pages serves the FRONTIER repository at /frontier/; never redirect from there (no loop).
+    if (!window.location.pathname.startsWith("/frontier")) window.location.replace(target);
+  }, [target]);
+  return (
+    <div className="sx-site">
+      <p className="sx-wrap" style={{ paddingBlock: 64 }}>
+        <a href={target}>{locale === "fa" ? "رفتن به FRONTIER" : "Go to FRONTIER"}</a>
+      </p>
+    </div>
   );
 }

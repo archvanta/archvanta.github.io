@@ -34,7 +34,7 @@ for (const locale of ["en", "fa"])
       await prefs(page, locale);
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
-      for (const route of [...BRAND_ROUTES, "/#/frontier/"]) {
+      for (const route of BRAND_ROUTES) {
         await page.goto(route);
         await expect(page.locator("main h1"), route).toHaveCount(1);
         await expect(page.locator(".sx-header-in .sx-brand")).toBeVisible();
@@ -49,7 +49,7 @@ for (const locale of ["en", "fa"])
 
 for (const locale of ["en", "fa"])
   for (const theme of ["dark", "light"])
-    for (const route of [...BRAND_ROUTES, "/#/frontier/"])
+    for (const route of BRAND_ROUTES)
       test(`accessibility ${locale} ${theme} ${route}`, async ({ page }) => {
         await prefs(page, locale, theme);
         await page.emulateMedia({ reducedMotion: "reduce" });
@@ -89,12 +89,8 @@ test("header navigation marks the current section and links every page", async (
   await expect(page.locator("main h1")).toContainText(/Contact|talk/i);
   await expect(contact).toHaveAttribute("aria-current", "page");
   await nav.getByRole("link", { name: "FRONTIER", exact: true }).click();
-  await expect(page).toHaveURL(/#\/frontier\/$/);
-  await expect(page.locator("html")).toHaveAttribute("data-site", "editorial");
-  await expect(page.locator(".story-card").first()).toBeAttached();
-  await page.locator(".sx-header-in .sx-brand").click();
-  await expect(page).toHaveURL(/#\/$/);
-  await expect(page.locator("html")).toHaveAttribute("data-site", "brand");
+  // FRONTIER is its own site at /frontier/ (archvanta/frontier), not a copy inside this one
+  await expect(page).toHaveURL(/\/frontier\/$/);
 });
 
 test("older links still land on the right pages", async ({ page }) => {
@@ -374,7 +370,7 @@ test("ventures link FRONTIER inside the site and the other products outside it",
   await expect(page).toHaveURL(/#\/ventures\/frontier$/);
   await expect(page.getByTestId("frontier-stats")).toBeVisible();
   await page.getByRole("link", { name: /Open FRONTIER|Visit FRONTIER|Open the site/i }).first().click();
-  await expect(page).toHaveURL(/#\/frontier\//);
+  await expect(page).toHaveURL(/\/frontier\/$/);
 });
 
 test("global search covers portfolio and FRONTIER articles", async ({ page }) => {
@@ -383,39 +379,21 @@ test("global search covers portfolio and FRONTIER articles", async ({ page }) =>
   await page.goto("/#/search?q=OpenAI");
   await expect(page.locator(".av-search-results")).toContainText("FRONTIER");
   await page.locator(".av-search-results a").first().click();
-  await expect(page).toHaveURL(/#\/frontier\/story\//);
+  await expect(page).toHaveURL(/\/frontier\/#\/story\//);
 });
 
-test("FRONTIER saved stories survive route changes and reload", async ({ page }) => {
-  await page.goto("/#/frontier/");
-  await expect(page.locator(".story-card").first()).toBeAttached();
-  await page.locator(".story-card").first().getByRole("button", { name: "Save story", exact: true }).click();
-  await page.goto("/#/frontier/saved");
-  await page.reload();
-  await expect(page.locator("[data-testid=saved-row]")).toHaveCount(1);
-  await page.locator(".sx-header-in .sx-brand").click();
-  await expect(page.locator("html")).toHaveAttribute("data-site", "brand");
-  await page.goto("/#/frontier/saved");
-  await expect(page.locator("[data-testid=saved-row]")).toHaveCount(1);
-});
-
-test("FRONTIER discovery routes and source attribution keep working", async ({ page }) => {
-  for (const route of [
-    "/#/frontier/picks/weekly",
-    "/#/frontier/archive",
-    "/#/frontier/sources",
-    "/#/frontier/explore?q=OpenAI",
-    "/#/frontier/ai-games",
-    "/#/frontier/data-centers",
-    "/#/frontier/videos",
-  ]) {
-    await page.goto(route);
-    await expect(page.locator("main h1"), route).toHaveCount(1);
+test("old in-site FRONTIER addresses hand over to the standalone FRONTIER", async ({ page }) => {
+  for (const [from, to] of [
+    ["/#/frontier/", "/frontier/"],
+    ["/#/frontier/picks/weekly", "/frontier/#/picks/weekly"],
+    ["/#/frontier/explore?q=OpenAI", "/frontier/#/explore?q=OpenAI"],
+    ["/#/frontier/story/2026-10-28/abcdef0123456789", "/frontier/#/story/2026-10-28/abcdef0123456789"],
+    ["/#/picks/weekly", "/frontier/#/picks/weekly"],
+    ["/#/saved", "/frontier/#/saved"],
+  ] as const) {
+    await page.goto(from);
+    await expect(page, from).toHaveURL((u) => u.pathname + u.search + u.hash === to);
   }
-  await page.goto("/#/picks/weekly");
-  await expect(page.locator("main h1")).toContainText("Weekly");
-  await page.goto("/#/frontier/");
-  await expect(page.locator(".nh-slide.is-active a[target=_blank]").first()).toHaveAttribute("rel", "noopener noreferrer");
 });
 
 test("3D models stay behind an explicit request", async ({ page }) => {
