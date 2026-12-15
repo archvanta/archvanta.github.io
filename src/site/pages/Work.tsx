@@ -37,7 +37,7 @@ function WorkCard({ x, n }: { x: PortfolioProject; n?: number }) {
           {dc && <span className="sx-mono sx-fa-ok sx-card-pending"><I name="lock" /> {pick(copy.work.dcPending, locale)}</span>}
         </div>
       )}
-      <div className="sx-card-meta"><span className="sx-mono sx-fa-ok">{tr(x.category, locale)}</span>{x.year && <span className="sx-mono">{x.year}</span>}</div>
+      <div className="sx-card-meta"><span className="sx-mono sx-fa-ok">{tr(x.category, locale)}</span>{x.context && <span className="sx-mono sx-fa-ok">{pick(copy.page[x.context], locale)}</span>}{x.year && <span className="sx-mono">{formatYear(x.year, locale)}</span>}</div>
       <h3>{tr(x.title, locale)}</h3>
       <p>{tr(x.summary, locale)}</p>
     </a>
@@ -146,7 +146,21 @@ function Lightbox({ items, index, onClose, onIndex }: { items: PortfolioImage[];
     return () => document.documentElement.classList.remove('lenis-stopped');
   }, []);
   const it = items[index] ?? items[0]!;
-  const go = (k: number) => onIndex((index + k + items.length) % items.length);
+  const [zoom, setZoom] = useState(false);
+  const fig = useRef<HTMLElement>(null);
+  const go = (k: number) => {
+    setZoom(false);
+    onIndex((index + k + items.length) % items.length);
+  };
+  // Zoom to 2.5x around the point that was clicked; the figure then scrolls to pan.
+  const zoomAt = (on: boolean, fx = 0.5, fy = 0.5) => {
+    setZoom(on);
+    if (!on) return;
+    requestAnimationFrame(() => {
+      const f = fig.current;
+      if (f) f.scrollTo({ left: fx * f.scrollWidth - f.clientWidth / 2, top: fy * f.scrollHeight - f.clientHeight / 2 });
+    });
+  };
   return (
     <dialog
       ref={d}
@@ -155,6 +169,8 @@ function Lightbox({ items, index, onClose, onIndex }: { items: PortfolioImage[];
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight') go(locale === 'fa' ? -1 : 1);
         if (e.key === 'ArrowLeft') go(locale === 'fa' ? 1 : -1);
+        if (e.key === '+' || e.key === '=') zoomAt(true);
+        if (e.key === '-' || e.key === '0') zoomAt(false);
       }}
       aria-label={tr(it.label, locale)}
     >
@@ -162,13 +178,21 @@ function Lightbox({ items, index, onClose, onIndex }: { items: PortfolioImage[];
         <div className="sx-lightbox-bar">
           <span className="sx-mono">{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
           <div style={{ display: 'flex', gap: 8 }}>
+            <button type="button" className="sx-icon-btn" onClick={() => zoomAt(!zoom)} aria-pressed={zoom} aria-label={pick(zoom ? p.zoomOut : p.zoomIn, locale)} data-testid="lightbox-zoom"><span aria-hidden="true" style={{ fontSize: 20, lineHeight: 1 }}>{zoom ? '−' : '+'}</span></button>
             <button type="button" className="sx-icon-btn" onClick={() => go(-1)} aria-label={pick(p.prevImage, locale)}><I name="arrow" style={{ transform: locale === 'fa' ? undefined : 'scaleX(-1)' }} /></button>
             <button type="button" className="sx-icon-btn" onClick={() => go(1)} aria-label={pick(p.nextImage, locale)}><I name="arrow" className="sx-flip" /></button>
             <button type="button" className="sx-icon-btn" onClick={() => d.current?.close()} aria-label={pick(p.closeImage, locale)} autoFocus><I name="close" /></button>
           </div>
         </div>
-        <figure>
-          <img src={it.src} alt={tr(it.label, locale)} />
+        <figure ref={fig} className={zoom ? 'is-zoomed' : undefined}>
+          <img
+            src={it.src}
+            alt={tr(it.label, locale)}
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              zoomAt(!zoom, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+            }}
+          />
         </figure>
         <figcaption>{tr(it.label, locale)}{it.caption ? ` — ${tr(it.caption, locale)}` : ''}</figcaption>
       </div>
@@ -197,13 +221,15 @@ export function ProjectPage({ slug }: { slug?: string }) {
   const drawIds = new Set(drawingSheets.map((s) => s.src));
   const images = (pr.gallery ?? []).filter((g) => !drawIds.has(g.src));
   const boards = pr.boards?.items ?? [];
+  // Same core facts, in the same order, on every project; then the project's own figures.
   const facts = ([
+    [pick(p.context, locale), pr.context ? pick(p[pr.context], locale) : ''],
     [pick(p.type, locale), tr(pr.type ?? pr.category, locale)],
     [pick(p.role, locale), tr(pr.role, locale)],
     [pick(p.year, locale), pr.timeline ? tr(pr.timeline, locale) : pr.year ?? ''],
     [pick(p.status, locale), tr(pr.status, locale)],
-    ...(pr.facts ?? []).map((f) => [tr(f[0], locale), tr(f[1], locale)]),
     [pick(p.tools, locale), (pr.tools ?? []).join(' · ')],
+    ...(pr.facts ?? []).map((f) => [tr(f[0], locale), tr(f[1], locale)]),
   ] as [string, string][]).filter(([, v]) => v);
   const story = (['overview', 'challenge', 'approach', 'solution', 'learned'] as const).filter((k) => pr[k]);
   const proposal = pr.proposal
@@ -225,6 +251,7 @@ export function ProjectPage({ slug }: { slug?: string }) {
               <span>{[tr(pr.category, locale), pr.year ? formatYear(pr.year, locale) : ''].filter(Boolean).join(' · ')}</span>
             </nav>
             <h1>{tr(pr.title, locale)}</h1>
+            {pr.context && <span className="sx-chip sx-proj-context" data-testid="project-context">{pick(p[pr.context], locale)}</span>}
           </div>
         </div>
       </header>
@@ -254,6 +281,9 @@ export function ProjectPage({ slug }: { slug?: string }) {
                 </div>
               </aside>
             )}
+            <p className="sx-no-print">
+              <button type="button" className="sx-btn" onClick={() => window.print()} data-testid="project-pdf"><I name="download" /> {pick(p.savePdf, locale)}</button>
+            </p>
             {pr.model && (
               <p><a className="sx-btn" href={brandHref(`/lab/${pr.model}`)}>{pick(p.model, locale)} <Arrow /></a></p>
             )}

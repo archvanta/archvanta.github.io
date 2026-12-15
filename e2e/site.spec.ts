@@ -187,6 +187,9 @@ test("work index filters projects and opens a project with its story, drawings a
   await expect(page).toHaveURL(/\/work\/the-last-shadow-of-time\/$/);
   await expect(page.locator("main h1")).toHaveText("The Last Shadow of Time");
   await expect(page.getByTestId("project-credit")).toBeVisible();
+  await expect(page.getByTestId("project-context")).toHaveText("Academic project");
+  await expect(page.locator(".sx-facts dt").first()).toHaveText("Context");
+  await expect(page.getByTestId("project-pdf")).toBeVisible();
   await expect(page.locator(".sx-story-part").first()).toBeVisible();
   await expect(page.getByTestId("plan-viewer")).toBeVisible();
   const shots = page.locator(".sx-gallery button");
@@ -194,7 +197,12 @@ test("work index filters projects and opens a project with its story, drawings a
   await shots.first().click();
   const box = page.locator("dialog.sx-lightbox");
   await expect(box).toBeVisible();
+  const zoom = box.getByTestId("lightbox-zoom");
+  await zoom.click();
+  await expect(zoom).toHaveAttribute("aria-pressed", "true");
+  await expect(box.locator("figure.is-zoomed")).toBeVisible();
   await page.keyboard.press("ArrowRight");
+  await expect(box.locator("figure.is-zoomed")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(box).toBeHidden();
   await expect(page.locator(".sx-next a, a.sx-next").first()).toBeVisible();

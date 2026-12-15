@@ -586,6 +586,22 @@ html[lang='fa'] .sx-story .sx-lede { line-height: 1.5; letter-spacing: 0; font-s
 .sx-lightbox-bar .sx-icon-btn { color: #f3efe6; border-color: rgb(255 255 255 / 0.2); }
 .sx-lightbox figure { margin: 0; display: grid; place-items: center; min-block-size: 0; padding: 0 var(--sx-gutter); }
 .sx-lightbox img { max-inline-size: 100%; max-block-size: 78dvh; object-fit: contain; }
+.sx-lightbox img { cursor: zoom-in; }
+.sx-lightbox figure.is-zoomed { display: block; overflow: auto; overscroll-behavior: contain; padding: 0; }
+.sx-lightbox figure.is-zoomed img { max-inline-size: none; max-block-size: none; inline-size: 250%; block-size: auto; cursor: zoom-out; }
+.sx-proj-context { justify-self: start; }
+
+/* Print / "Save as PDF" on a project page: the story, facts and images on white, without site chrome. */
+@media print {
+  .sx-header, .sx-footer, .sx-no-print, .sx-next, .sx-plan-tools, .sx-skip, dialog { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .sx-reveal { opacity: 1 !important; transform: none !important; }
+  .sx-proj-hero { block-size: auto !important; min-block-size: 0 !important; }
+  .sx-proj-hero img { position: static !important; inline-size: 100% !important; block-size: auto !important; max-block-size: 60vh; object-fit: contain; }
+  .sx-proj-hero-text { position: static !important; color: #000 !important; background: none !important; }
+  .sx-gallery figure, .sx-story-part, .sx-facts > div { break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+}
 .sx-lightbox figcaption { padding: 14px var(--sx-gutter) 22px; text-align: center; color: rgb(243 239 230 / 0.7); font-size: 14px; }
 .sx-next { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding-block: 48px; border-block-start: 1px solid var(--sx-line-2); color: var(--sx-ink); text-decoration: none; }
 .sx-next h2 { font-size: clamp(40px, 7vw, 112px); letter-spacing: -0.055em; transition: color 0.3s; }
