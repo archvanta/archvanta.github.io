@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/archvanta/portfolio",
   "projectCount": 3,
-  "imageCount": 64,
+  "imageCount": 72,
   "modelCount": 5,
   "assets": {
     "cv-ramsar2.webp": "/work-media/images/cv-ramsar2.webp",
@@ -64,6 +64,14 @@
     "tv-06.webp": "/work-media/images/tv-06.webp",
     "tv-b1.webp": "/work-media/images/tv-b1.webp",
     "tv-b2.webp": "/work-media/images/tv-b2.webp",
-    "rm-cover.webp": "/work-media/images/rm-cover.webp"
+    "rm-cover.webp": "/work-media/images/rm-cover.webp",
+    "pe-aerial.webp": "/work-media/images/pe-aerial.webp",
+    "pe-campus-3d.webp": "/work-media/images/pe-campus-3d.webp",
+    "pe-south-elevation.webp": "/work-media/images/pe-south-elevation.webp",
+    "pe-east-elevation.webp": "/work-media/images/pe-east-elevation.webp",
+    "pe-entry-section.webp": "/work-media/images/pe-entry-section.webp",
+    "pe-stair-section.webp": "/work-media/images/pe-stair-section.webp",
+    "pe-lift-section.webp": "/work-media/images/pe-lift-section.webp",
+    "pe-site-plan.webp": "/work-media/images/pe-site-plan.webp"
   }
 }

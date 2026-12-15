@@ -28,9 +28,9 @@ describe("canonical application boundaries", () => {
   });
   it("preserves actual portfolio projects separately from concept studies", () => {
     const items = projectCatalog("en");
-    expect(items).toHaveLength(12);
+    expect(items).toHaveLength(13);
     expect(items.filter((p) => p.kind === "concept")).toHaveLength(3);
-    expect(portfolio.projects).toHaveLength(9);
+    expect(portfolio.projects).toHaveLength(10);
     expect(portfolio.objects).toHaveLength(5);
     expect(
       items.find((p) => p.slug === "the-last-shadow-of-time")?.source?.credit,

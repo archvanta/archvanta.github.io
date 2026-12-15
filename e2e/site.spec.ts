@@ -128,13 +128,13 @@ test("work index filters projects and opens a project with its story, drawings a
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/work");
   const cards = page.getByTestId("work-card");
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(10);
   const filters = page.locator(".sx-filter button");
   await filters.nth(1).click();
   await expect(filters.nth(1)).toHaveAttribute("aria-pressed", "true");
-  expect(await cards.count()).toBeLessThan(9);
+  expect(await cards.count()).toBeLessThan(10);
   await filters.first().click();
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(10);
   await page.getByRole("link", { name: /The Last Shadow of Time/ }).first().click();
   await expect(page).toHaveURL(/#\/work\/the-last-shadow-of-time$/);
   await expect(page.locator("main h1")).toHaveText("The Last Shadow of Time");
@@ -150,6 +150,34 @@ test("work index filters projects and opens a project with its story, drawings a
   await page.keyboard.press("Escape");
   await expect(box).toBeHidden();
   await expect(page.locator(".sx-next a, a.sx-next").first()).toBeVisible();
+});
+
+test("physical education faculty: Work card, labelled AI cover, drawings without floor plans, Persian, search", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#/work");
+  const card = page.getByTestId("work-card").filter({ hasText: "Faculty of Physical Education" });
+  await expect(card).toHaveCount(1);
+  await expect(card.getByTestId("ai-cover")).toHaveText("AI concept image");
+  await card.click();
+  await expect(page).toHaveURL(/#\/work\/physical-education-faculty$/);
+  await expect(page.locator("main h1")).toHaveText("Faculty of Physical Education");
+  await expect(page.getByTestId("ai-cover")).toBeVisible();
+  await expect(page.locator(".sx-facts")).toContainText("+12.00");
+  await expect(page.getByTestId("plan-viewer")).toBeVisible();
+  // six drawings: two elevations, three sections and the site plan; no floor plans yet
+  await expect(page.locator("header.sx-sec-head", { has: page.locator("#sx-proj-drawings") }).locator(".sx-mono")).toHaveText("6");
+  const html = await page.content();
+  expect(html).not.toMatch(/Plan — level|Ground floor plan|Basement plan/i);
+  await expect(page.locator(".sx-gallery button")).toHaveCount(2);
+  await page.goto("/#/search?q=physical");
+  await expect(page.locator(".av-search-results").first()).toContainText("Faculty of Physical Education");
+});
+
+test("physical education faculty reads in Persian", async ({ page }) => {
+  await page.addInitScript(() => { localStorage.setItem("archvanta:unified-preferences:v1", "1"); localStorage.setItem("signal-ai:locale", "fa"); });
+  await page.goto("/#/work/physical-education-faculty");
+  await expect(page.locator("main h1")).toHaveText("دانشکده تربیت بدنی");
+  await expect(page.getByTestId("ai-cover")).toHaveText("تصویر مفهومی هوش مصنوعی");
 });
 
 test("plan viewer zooms, fits, switches sheets and keeps the sheet in the URL", async ({ page }) => {

@@ -531,6 +531,8 @@ html[lang='fa'] .sx-filter button { font-family: var(--sx-fa); }
 .sx-card-media img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform 1.2s var(--sx-ease); }
 .sx-card:hover .sx-card-media img { transform: scale(1.05); }
 .sx-card-media .sx-chip { position: absolute; inset-block-start: 12px; inset-inline-start: 12px; }
+.sx-card-media .sx-chip--ai, .sx-proj-hero-ai { inset-inline-start: auto; inset-inline-end: 12px; }
+.sx-proj-hero-ai { position: absolute; z-index: 2; inset-block-start: calc(var(--sx-header) + 16px); inset-inline-end: var(--sx-gutter); }
 .sx-card-meta { display: flex; justify-content: space-between; gap: 12px; }
 .sx-card h3 { font-size: clamp(26px, 2.8vw, 40px); letter-spacing: -0.035em; }
 .sx-card p { color: var(--sx-ink-2); max-inline-size: 52ch; }

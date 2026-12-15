@@ -12,6 +12,9 @@ import { HALL_QUERY } from '../dataHall';
 import { entryIsFresh } from '../../lib/historyEntry';
 
 const DC = 'Data Center Design';
+/** A cover made with an image generator is labelled where it is shown, never passed off as a photograph. */
+const AI_COVER = { en: 'AI concept image', fa: 'تصویر مفهومی هوش مصنوعی' };
+const aiCover = (x: PortfolioProject) => /AI-generated/i.test(x.cover?.label ?? '');
 
 function WorkCard({ x, n }: { x: PortfolioProject; n?: number }) {
   const { locale } = useI18n();
@@ -22,6 +25,7 @@ function WorkCard({ x, n }: { x: PortfolioProject; n?: number }) {
         <div className="sx-card-media">
           <img src={x.cover.src} alt={tr(x.cover.label ?? x.title, locale)} loading="lazy" decoding="async" />
           <span className="sx-chip">{tr(x.status, locale)}</span>
+          {aiCover(x) && <span className="sx-chip sx-chip--ai" data-testid="ai-cover">{pick(AI_COVER, locale)}</span>}
         </div>
       ) : (
         <div className="sx-card-media sx-card-media--plain sx-grid-bg" data-testid="work-card-placeholder">
@@ -31,7 +35,7 @@ function WorkCard({ x, n }: { x: PortfolioProject; n?: number }) {
           {dc && <span className="sx-mono sx-fa-ok sx-card-pending"><I name="lock" /> {pick(copy.work.dcPending, locale)}</span>}
         </div>
       )}
-      <div className="sx-card-meta"><span className="sx-mono sx-fa-ok">{tr(x.category, locale)}</span><span className="sx-mono">{x.year}</span></div>
+      <div className="sx-card-meta"><span className="sx-mono sx-fa-ok">{tr(x.category, locale)}</span>{x.year && <span className="sx-mono">{x.year}</span>}</div>
       <h3>{tr(x.title, locale)}</h3>
       <p>{tr(x.summary, locale)}</p>
     </a>
@@ -210,12 +214,13 @@ export function ProjectPage({ slug }: { slug?: string }) {
     <article>
       <header className={`sx-proj-hero${pr.cover ? '' : ' sx-proj-hero--plain sx-grid-bg'}`}>
         {pr.cover && <img src={pr.cover.src} alt={tr(pr.cover.label ?? pr.title, locale)} fetchPriority="high" />}
+        {aiCover(pr) && <span className="sx-chip sx-proj-hero-ai" data-testid="ai-cover">{pick(AI_COVER, locale)}</span>}
         <div className="sx-proj-hero-text">
           <div className="sx-wrap" style={{ display: 'grid', gap: 18 }}>
             <nav className="sx-crumbs sx-mono sx-fa-ok" aria-label={locale === 'fa' ? 'مسیر' : 'Breadcrumb'}>
               <a href={brandHref('/work')}>{pick(copy.nav.work, locale)}</a>
               <span aria-hidden="true">/</span>
-              <span>{tr(pr.category, locale)} · {pr.year}</span>
+              <span>{[tr(pr.category, locale), pr.year].filter(Boolean).join(' · ')}</span>
             </nav>
             <h1>{tr(pr.title, locale)}</h1>
           </div>

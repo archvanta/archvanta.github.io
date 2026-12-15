@@ -917,6 +917,99 @@
       }
     },
     {
+      "slug": "physical-education-faculty",
+      "kind": "Education",
+      "status": "DESIGN PROJECT",
+      "discipline": "Education & sport",
+      "title": "Faculty of Physical Education",
+      "kicker": "Teaching, sport and water around one courtyard",
+      "category": "Architecture",
+      "tier": "featured",
+      "summary": "A physical education faculty on four storeys over a basement: a teaching wing along the south street, a sports hall and a swimming hall behind it, and lawns and an outdoor court tied together by a courtyard link.",
+      "role": "Revit model · drawing set",
+      "tools": [
+        "Revit"
+      ],
+      "type": "Faculty building — architectural design project",
+      "cover": {
+        "src": "/work-media/images/pe-aerial.webp",
+        "label": "Aerial concept (AI-generated)",
+        "aspect": "wide",
+        "r": 1.04
+      },
+      "facts": [
+        [
+          "Levels",
+          "Basement −4.50 · ground ±0.00 · L1 +4.20 · L2 +8.10 · L3 +12.00 · roof +15.60"
+        ],
+        [
+          "Spaces",
+          "Sports hall with stands · swimming hall · auditorium · library · classrooms · east court"
+        ],
+        [
+          "Entrance",
+          "From the south, across the forecourt"
+        ],
+        [
+          "Drawings",
+          "Revit sheets A-101 to A-303 — site plan 1:250, plans 1:200, sections 1:100 and 1:200"
+        ]
+      ],
+      "overview": "The teaching wing faces the street and the south forecourt. Behind it, to the north, sit the sports hall with its stands and the swimming hall; between the two, a courtyard link, lawns and the east court give the faculty its open ground. Every drawing here comes from one Revit model, and the sections run through the entrance, the main stair and the main lift core.",
+      "gallery": [
+        {
+          "src": "/work-media/images/pe-aerial.webp",
+          "label": "Aerial concept (AI-generated)",
+          "caption": "AI-generated concept visual, not a photograph of a built project.",
+          "aspect": "wide",
+          "r": 1.04
+        },
+        {
+          "src": "/work-media/images/pe-campus-3d.webp",
+          "label": "Campus model — 3D view",
+          "caption": "Axonometric view of the Revit model.",
+          "aspect": "wide",
+          "r": 1.46
+        },
+        {
+          "src": "/work-media/images/pe-south-elevation.webp",
+          "label": "South elevation",
+          "aspect": "wide",
+          "r": 4.91
+        },
+        {
+          "src": "/work-media/images/pe-east-elevation.webp",
+          "label": "East elevation",
+          "aspect": "wide",
+          "r": 5.04
+        },
+        {
+          "src": "/work-media/images/pe-entry-section.webp",
+          "label": "Entrance section",
+          "aspect": "wide",
+          "r": 4.03
+        },
+        {
+          "src": "/work-media/images/pe-stair-section.webp",
+          "label": "Main stair section",
+          "aspect": "tall",
+          "r": 0.53
+        },
+        {
+          "src": "/work-media/images/pe-lift-section.webp",
+          "label": "Main lift section",
+          "aspect": "tall",
+          "r": 0.47
+        },
+        {
+          "src": "/work-media/images/pe-site-plan.webp",
+          "label": "Site plan",
+          "aspect": "tall",
+          "r": 0.86
+        }
+      ]
+    },
+    {
       "slug": "ramsar-urban-baseline-study",
       "kind": "Urban study",
       "deliver": [
