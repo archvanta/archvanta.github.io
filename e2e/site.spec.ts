@@ -201,7 +201,7 @@ test("brand pages are light-only, with no theme toggle; FRONTIER keeps its store
 test("mobile menu opens as a dialog, traps focus and closes back to its button", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/");
-  const opener = page.locator(".sx-menu-btn");
+  const opener = page.locator(".sx-header-in .sx-menu-btn");
   await opener.click();
   const drawer = page.locator("dialog.sx-drawer");
   await expect(drawer).toBeVisible();
