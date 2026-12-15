@@ -19,7 +19,8 @@
     "check:media": "node scripts/check-work-media.mjs",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run check:media -- dist && npm run check:confidential",
     "check:confidential": "node scripts/check-confidential.mjs public src",
-    "check:strings": "node scripts/find-hardcoded-en.mjs src/site"
+    "check:strings": "node scripts/find-hardcoded-en.mjs src/site",
+    "quality": "node scripts/quality-gates.mjs quality-budgets.json"
   },
   "dependencies": {
     "@fontsource-variable/estedad": "^5.3.1",
@@ -56,10 +57,12 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "chrome-launcher": "^1.2.3",
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.13.0",
     "jsdom": "^29.1.1",
+    "lighthouse": "^12.8.2",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.72.0",
