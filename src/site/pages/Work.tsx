@@ -11,6 +11,7 @@ import { DataHallGallery } from '../DataHallGallery';
 import { HALL_QUERY } from '../dataHall';
 import { entryIsFresh } from '../../lib/historyEntry';
 import { formatNum, formatYear } from '../../lib/faText';
+import { responsive, SIZES } from '../responsive';
 
 const DC = 'Data Center Design';
 /** A cover made with an image generator is labelled where it is shown, never passed off as a photograph. */
@@ -24,7 +25,7 @@ function WorkCard({ x, n }: { x: PortfolioProject; n?: number }) {
     <a className={`sx-card sx-reveal${dc ? ' sx-card--dc' : ''}`} href={brandHref(`/work/${x.slug}`)} data-testid="work-card">
       {x.cover ? (
         <div className="sx-card-media">
-          <img src={x.cover.src} alt={tr(x.cover.label ?? x.title, locale)} loading="lazy" decoding="async" />
+          <img src={x.cover.src} {...responsive(x.cover.src, SIZES.card)} alt={tr(x.cover.label ?? x.title, locale)} loading="lazy" decoding="async" />
           <span className="sx-chip">{tr(x.status, locale)}</span>
           {aiCover(x) && <span className="sx-chip sx-chip--ai" data-testid="ai-cover">{pick(AI_COVER, locale)}</span>}
         </div>
@@ -214,7 +215,7 @@ export function ProjectPage({ slug }: { slug?: string }) {
   return (
     <article>
       <header className={`sx-proj-hero${pr.cover ? '' : ' sx-proj-hero--plain sx-grid-bg'}`}>
-        {pr.cover && <img src={pr.cover.src} alt={tr(pr.cover.label ?? pr.title, locale)} fetchPriority="high" />}
+        {pr.cover && <img src={pr.cover.src} {...responsive(pr.cover.src, SIZES.full)} alt={tr(pr.cover.label ?? pr.title, locale)} fetchPriority="high" />}
         {aiCover(pr) && <span className="sx-chip sx-proj-hero-ai" data-testid="ai-cover">{pick(AI_COVER, locale)}</span>}
         <div className="sx-proj-hero-text">
           <div className="sx-wrap" style={{ display: 'grid', gap: 18 }}>
@@ -272,7 +273,7 @@ export function ProjectPage({ slug }: { slug?: string }) {
             {[...images, ...boards, ...proposal].map((g, k, all) => (
               <figure key={g.src} className={`sx-reveal ${k % 5 === 0 ? 'is-wide' : ''}`}>
                 <button type="button" onClick={() => setLb({ items: all, i: k })} style={{ ['--r' as string]: k % 5 === 0 ? '16 / 8' : '4 / 3' }} aria-label={tr(g.label, locale)}>
-                  <img src={g.src} alt="" loading="lazy" decoding="async" />
+                  <img src={g.src} {...responsive(g.src, SIZES.card)} alt="" loading="lazy" decoding="async" />
                 </button>
                 <figcaption><span>{tr(g.label, locale)}</span><span className="sx-mono">{String(k + 1).padStart(2, '0')}</span></figcaption>
               </figure>

@@ -6,6 +6,7 @@ import { pick } from './content';
 import { statsFor, synopsisFor, type Featured, type Stat } from './featured';
 import { I } from './icons';
 import { inkCut, isHorizontalSwipe, lead, lerp, ringOffset, seg, springStep, stepTo } from './morph';
+import { responsive, SIZES } from './responsive';
 
 /**
  * A featured project card with two faces, adapted from the "reading morph card" reference.
@@ -367,6 +368,7 @@ export function ProjectMorphCard({ item }: { item: Featured }) {
     ) : seen.has(j) ? (
       <img
         src={sc.src}
+        {...responsive(sc.src, SIZES.full)}
         alt={j === current ? pick(sc.alt, locale) : ''}
         width={sc.w}
         height={sc.h}

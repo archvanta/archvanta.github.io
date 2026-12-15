@@ -4,6 +4,7 @@ import { tr } from '../content/portfolio';
 import { copy, pick, projects, type Sheet } from './content';
 import { I } from './icons';
 import { formatNum, joinList } from '../lib/faText';
+import { responsive, SIZES } from './responsive';
 
 interface View { s: number; x: number; y: number }
 const MIN = 0.05;
@@ -265,7 +266,7 @@ export function PlanViewer({
           {sheets.map((s) => (
             <li key={s.id}>
               <button type="button" aria-current={s.id === sheet.id} onClick={() => choose(s.id)}>
-                <span className="sx-thumb"><img src={s.src} alt="" loading="lazy" decoding="async" /></span>
+                <span className="sx-thumb"><img src={s.src} {...responsive(s.src, SIZES.thumb)} alt="" loading="lazy" decoding="async" /></span>
                 <span>
                   <strong>{pick(s.title, locale)}</strong>
                   <small data-sheet={s.id}>{sheetSub(s, locale)}</small>

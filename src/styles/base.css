@@ -1,0 +1,774 @@
+/*
+ * Base layer for the ARCHVANTA pages: tokens, resets, element defaults and the few shared
+ * component rules (skip link, buttons, empty/loading states, account toast, smooth scroll)
+ * that the portfolio pages actually use. Generated from styles/app.css, motion.css,
+ * account.css and generated-experience.css by a selector-coverage pass over every brand
+ * route (EN/FA, light/dark, 390/800/1440 px); the FRONTIER copy keeps the full files and
+ * loads them in its own lazy chunk (EditorialPage.tsx).
+ */
+@import './tokens.css';
+/*  ---- from src/styles/app.css ----  *//* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: calc(var(--header-h) + var(--header-top) + 32px);
+}
+
+html[lang='fa'] {
+  font-family: var(--font-fa);
+  line-height: 1.8;
+}
+
+html[lang='fa'] body,
+html[lang='fa'] :is(button, input, select, textarea) {
+  font-family: var(--font-fa);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+/* The page is the theme's ground colour; the only decoration is a faint horizon at the very top. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--bg-navy) 0%, var(--bg) 32rem);
+}
+
+/* Fine film grain, very low opacity. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#root {
+  position: relative;
+  z-index: 2;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+html[lang='fa'] :is(h1, h2, h3, h4) {
+  font-family: var(--font-fa);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+p {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--s-4);
+  inset-block-start: -100px;
+  z-index: 100;
+  padding: var(--s-2) var(--s-4);
+  background: var(--accent-strong);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skip-link:focus-visible {
+  inset-block-start: var(--s-2);
+}
+
+html[lang='fa'] .mock-banner {
+  font-family: var(--font-fa);
+  letter-spacing: 0;
+}
+
+.mock-banner {
+  position: relative;
+  z-index: 60;
+  margin: 0;
+  padding: var(--s-2) var(--gutter);
+  background: repeating-linear-gradient(-45deg, #2a2200, #2a2200 12px, #332a00 12px, #332a00 24px);
+  color: var(--warn);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-align: center;
+  border-block-end: 1px solid rgba(255, 179, 71, 0.4);
+}
+
+/* ---------- Surfaces ----------
+   Opaque, hairline-edged panels; no blur anywhere on the site.
+   .surface: a filter panel or card-like container.  .pill-track: the dark track behind segmented tabs and chips. */
+
+/* ---------- Buttons & chips ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-block-size: 44px;
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--btn-secondary-line);
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-ink);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.btn:hover {
+  background: var(--btn-secondary-hover);
+  color: var(--btn-secondary-ink);
+}
+
+/* Primary: a solid white pill with dark type (near-black with white type in the light theme). */
+.btn.is-primary {
+  background: var(--btn-primary-bg);
+  border-color: transparent;
+  color: var(--btn-primary-ink);
+}
+
+.btn.is-primary:hover {
+  background: var(--btn-primary-hover);
+  color: var(--btn-primary-ink);
+}
+
+/* Utility pill, the dark one beside the primary in the header. */
+.btn.is-dark {
+  background: var(--btn-dark-bg);
+  border-color: transparent;
+  color: var(--btn-dark-ink);
+}
+
+.btn.is-dark:hover {
+  background: var(--btn-dark-hover);
+  color: var(--btn-dark-ink);
+}
+
+/* Large call-to-action pair (hero): roomier, rounder. */
+.btn.is-lg {
+  min-block-size: 54px;
+  padding: 0.8rem 1.6rem;
+  border-radius: 20px;
+  font-size: var(--fs-md);
+}
+
+/* ---------- Header ----------
+   A full-width bar on a near-black gradient with a faint warm glow: wordmark on the inline-start side, plain nav links
+   (chevrons mark drop-downs), a dark utility pill group and a white call-to-action pill on the inline-end side. */
+
+/* The FRONTIER F is the same mark used by the favicon. */
+
+/* Current page: brighter type and a short accent underline. */
+
+/* Drop-down: a dark glossy rounded panel, hairline border, rows with a rounded icon tile, white title over grey caption. */
+
+/* ---------- Main ---------- */
+
+/* ---------- Hero backdrop ----------
+   Slides without a usable photo sit on a deep navy-to-violet glow (CSS only; no canvas, no WebGL). */
+
+/* ---------- News hero carousel ----------
+   Full-bleed, edge to edge, directly under the header bar. White type, one accent (category + active indicator). */
+
+/* The column below keeps its own top padding; after the hero it gets a little more air. */
+
+/* Two frames side by side on wide screens: the slider takes about 70% of the width, the card for the next story the other 30%. Below 1000px
+   the card sits under the slider (the slider alone fills the first screen). */
+
+/* The next story, in the same red gradient card as Top Signals #2-3; it changes with the slider, every 5 seconds. */
+
+/* The copy's children become the card's grid items so the photo can sit beside the rank and category, top end, as on the red card. */
+
+@media (max-width: 999px) {
+  /* Stacked under the slider the card is as tall as its text; nothing is cut. */
+}
+
+/* Changing story: the old slide is gone before the new one fades in, so two headlines are never readable on top of each other. */
+
+/* One template for every story: the copy on the start side, one rounded frame of a fixed size on the end side (stacked above the copy on
+   phones), filled edge to edge by the photo. Without a usable photo the frame stays, with a quiet gradient and the category icon. */
+
+/* Blends the foot of the hero into the page (dark theme); the light theme keeps a clean edge instead. */
+
+/* Copy block: in flow at the bottom of the slide, so a long headline pushes the hero taller instead of poking out above it.
+   Bottom padding keeps clear of the controls. */
+
+/* The template fills the slide, so the frame sits at exactly the same place on every story (centred on the end side); the copy keeps to
+   the foot of the slide. */
+.nh-slide.is-active .nh-content > :nth-child(1) {
+  animation-delay: 0.1s;
+}
+.nh-slide.is-active .nh-content > :nth-child(2) {
+  animation-delay: 0.16s;
+}
+.nh-slide.is-active .nh-content > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+.nh-slide.is-active .nh-content > :nth-child(4) {
+  animation-delay: 0.3s;
+}
+.nh-slide.is-active .nh-content > :nth-child(5) {
+  animation-delay: 0.36s;
+}
+
+/* Every entrance ends fully opaque and in place (no fill state is left behind if a slide changes mid-way). */
+
+/* Headline: never clamped. `--nh-scale` (set by fitSlides) shrinks it just enough for the copy to fit the first screen. */
+
+.nh-actions .btn:focus-visible {
+  border-radius: 20px;
+}
+
+/* Brand intro: shown while stories load, or when there are none. */
+
+/* Controls: compact and quiet along the foot of the hero, always inside it. */
+
+/* Phones and tablets: the same template stacked, the frame above the copy at one fixed height. */
+@media (max-width: 899px) {
+  /* The copy follows the frame directly, and the slider is as tall as its tallest story instead of filling the screen. */
+}
+
+@media (max-width: 760px) {
+  .nh-actions .btn.is-lg {
+    min-block-size: 46px;
+    padding: 0.55rem 1rem;
+    border-radius: 16px;
+    font-size: var(--fs-sm);
+  }
+}
+
+/* Short screens: a two-line summary and a smaller picture keep the headline and the buttons in view. */
+
+/* ---------- Marquee (port of the 21st.dev "3D testimonials" Marquee, plain CSS) ---------- */
+
+/* ---------- Signal wall ---------- */
+
+/* Light theme: a white overlay on dark cards washes them grey and leaves the side edges hard. Instead the stage itself is masked on both axes, so the cards
+   dissolve into whatever the page colour is. Eased stops, wide side margins. */
+
+/* ---------- Section heads, tabs and chips ---------- */
+
+/* ---------- Top Signals ---------- */
+
+.picks-secondary:has(> :only-child) {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* ---------- Story cards ---------- */
+
+/* Section label on a story that also belongs to AI Games or Data Centers (home feed). */
+
+/* Persian needs more air between lines than the Latin-tuned variant values give (dots and marks collide at 1.2). */
+
+/* ---------- Gradient story cards ----------
+   Feature, split, lead and grid cards share one language: a borderless vertical gradient (tone follows the category),
+   white type with a muted label above the title, and the story's real image as an inset preview that bleeds off the bottom. */
+
+/* The gradient spans the border box. Left at the default (padding box) it tiles into the translucent rim, which then shows the opposite end of
+   the gradient as a coloured line along the top edge. Declared after the tone rules, whose `background` shorthand would reset it. */
+
+/* grid: three-up card. Icon tile and "Read" pill, title, excerpt, meta, divider, then the whole image in a framed preview with room below. */
+
+/* Narrow cards: the source gets its own line so time, score and the two buttons keep their size. */
+
+/* lead: newest story of a day, wide horizontal card */
+
+/* list: open feed row with a small thumbnail */
+
+/* tile: carousel card. Picture on top, then category, title and a source/time/bookmark line, on a neutral surface. */
+
+/* ---------- Carousel (horizontal story row) ---------- */
+
+/* The first story is the large, outlined one; the rest peek in beside it. */
+
+/* A 24px tap target around a small dot. */
+
+/* Touch screens swipe; the arrows would only cover the cards. */
+
+/* A long day folds behind a button instead of a very long page. */
+
+/* feature: large card; muted label over a big light title, image bleeding off the bottom */
+
+/* split: secondary card, copy beside a rounded image */
+
+/* A story whose photo is broken or tiny has no media block at all: the text takes the full card. */
+
+/* row: text-only ranked entry */
+
+/* ---------- Latest news layout ---------- */
+
+/* ---------- Weekly Brief & status (recommendation panels) ---------- */
+
+/* ---------- Pagination ---------- */
+
+/* ---------- States ---------- */
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  padding: var(--s-7) var(--s-4);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  color: var(--text-2);
+}
+
+.empty-state.is-error {
+  border-color: rgba(255, 107, 91, 0.5);
+}
+
+.empty-mark {
+  inline-size: 18px;
+  block-size: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.is-error .empty-mark {
+  background: var(--danger);
+}
+
+.empty-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.empty-body {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: center;
+  max-inline-size: 60ch;
+  font-size: var(--fs-sm);
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--s-5);
+}
+
+.skeleton-card {
+  display: grid;
+  gap: var(--s-3);
+  padding-block-end: var(--s-4);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-media {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-lg);
+}
+
+.skeleton-line {
+  block-size: 12px;
+  border-radius: 4px;
+}
+
+.skeleton-line.short {
+  inline-size: 55%;
+}
+
+/* ---------- Generic pages ---------- */
+
+.page-head {
+  display: grid;
+  gap: var(--s-3);
+  padding-block-end: var(--s-5);
+  border-block-end: 1px solid var(--line);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+html[lang='fa'] .eyebrow {
+  font-family: var(--font-fa);
+  letter-spacing: 0;
+}
+
+/* ---------- Score explanation ---------- */
+
+/* ---------- Footer ---------- */
+
+/* ---------- Explore / search ---------- */
+
+/* ---------- Story detail ---------- */
+
+/* ---------- Archive ---------- */
+
+/* ---------- Sources ---------- */
+
+/* ---------- Prose ---------- */
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1280px) {
+  /* Saved and Sign in keep their icons and lose the visible word, so the Sections menu fits beside them. */
+}
+
+/* Header: below this width the navigation moves into a full-width panel under the bar. */
+
+/* Below 390px the header has no room for the GitHub button; the menu panel carries the link instead. */
+
+/* Too narrow for a readable search field: it rests as an icon button and opens over the whole header while focused. */
+
+@media (max-width: 640px) {
+  :root {
+    --header-h: 60px;
+  }
+}
+
+/* ---------- Topic sections: AI Games and Data Centers ---------- */
+
+/* AI Games: the look of the studio-site reference video. A framed sheet with hairline cells, a lime ticker strip,
+   a lime headline panel next to the illustration, a hard-edged word band and plain bordered story cells.
+   Lime is this section's own accent; the rest of the site stays black and blue. */
+
+/* Cells share hairlines instead of having their own gaps and rounded corners. */
+
+/* Persian digits (Vazirmatn) run smaller than the Latin mono digits the sizes above were tuned for: give counters, rank badges and score
+   rings a little more size and weight, without tracking. */
+
+/* ---------- Slide background photo ----------
+   Behind the same template (copy at the start, frame at the end): a photo that is big and landscape enough fills the slide, darkened on the
+   copy side so the text stays readable. The gradient flips with the reading direction. */
+
+/* A restrained zoom while the slide is on screen (5 s plus the crossfade). */
+
+/* Stacked layout (phones and tablets): the copy spans the width, so darken evenly; a landscape photo is cropped to its middle. */
+
+/* ---------- Homepage intro scene and "choose what you follow" ---------- */
+/* First screen: what the site is, in one calm scene (the look of the owner's studio-site reference: a huge condensed word, a short line, a scroll
+   cue). Always dark, like the news hero below it. */
+
+/* Moving backdrop, full-motion mode only. Everything animates transform or opacity (compositor only), and it all pauses while the scene is
+   scrolled out of view. */
+
+/* The grid is drawn on a layer one tile larger than the scene and slid by exactly one tile, so the loop has no seam. */
+
+/* A soft diagonal sweep of light. */
+
+/* A few specks of light rising slowly, like signals. */
+
+/* Keep the long homepage cheap to lay out until each below-the-fold block nears the viewport. */
+
+/* The three ways in, right under the intro text. */
+
+/* Live status pill: what the collector actually knows right now (source count, newest story, most-named company). */
+
+/* The Persian heading rule (face, spacing, 1.5 line height) must not reach the wordmark: both languages show the same Latin word at the same size. */
+
+/* The canvas takes over once it is running; the text stays as the heading and as the fallback. The canvas is a little taller than the word
+   so dots can fly past its edges, and sized from the heading, so Persian and English pages get the same word. */
+
+/* The scene dissolves into the page below instead of ending on a hard edge (the page colour follows the theme). */
+
+/* The introduction follows the page theme, including the animated canvas ink. */
+
+/* Glass cards: a translucent fill and a hairline border, no backdrop blur (cheap on phones). */
+
+@media (max-width: 899px) {
+  /* Phones and tablets: three compact rows instead of three columns. */
+}
+
+/* A panel of its own between the signal wall and Latest News; the column's section gap spaces it like every other block. */
+
+/* ---------- Video stories: in-page player, card badge and the Videos page ---------- */
+/* The frame keeps 16:9 before and after play, so pressing play never moves the page. */
+
+/* The triangle sits optically centred, not geometrically. */
+
+/* "Video" label on a card's thumbnail. */
+
+/* A playable video chapter inside the homepage feed, between today's and yesterday's stories. */
+
+/*  ---- from src/styles/motion.css ----  *//* Shared smooth scrolling also applies to direct FRONTIER and internal-page loads. */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- Motion system ----------
+   Every transition and entrance on the site, in one place. Durations and curves come from tokens.css (`--ease-out`,
+   `--dur-press` … `--dur-reveal`); lib/motion.ts holds the same numbers and drives the parts that need script
+   (view transitions, scroll reveal, the sliding indicator, exit animations).
+
+   <html data-motion> is `full`, `lite` (Save-Data, 2G, low memory: shorter, no blur, nothing scroll-linked) or `reduced`
+   (prefers-reduced-motion: nothing moves). Only opacity and transform are animated, apart from the indicator's size. */
+
+/* ---------- Page, language and theme changes (View Transitions API) ----------
+   The router commits a change of page inside document.startViewTransition (lib/router.ts). The header has its own
+   snapshot and stays put; the rest of the screen (the root snapshot, i.e. exactly what was in view) fades and lifts away
+   quickly, then the new page rises in. Language and theme changes cross-fade. */
+
+/* Language: a short cross-fade so Persian and English never sit on top of each other for long. */
+
+/* Theme: a calm cross-fade of the whole screen. */
+
+/* Browsers without view transitions: the new page (keyed by route in App.tsx) plays the same entrance on its own. */
+
+/* ---------- Scroll reveal (lib/motion.ts useReveal) ----------
+   Each card and section head enters once, the first time it scrolls into view; neighbours entering together are
+   staggered by `--ri` (0–5). Animations use `backwards` fill so hover transforms work as soon as they end. */
+
+/* The featured story gets the one stronger entrance on the page. */
+
+/* The photo settles in a moment after its card: a short fade out of a soft blur, never a zoom. */
+
+/* ---------- Content swaps: filters, tab panels, search results, empty and error states ---------- */
+.swap-in,
+.skeleton-grid {
+  animation: swap-in var(--dur-overlay) var(--ease-out) backwards;
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Sliding indicator (lib/motion.ts useSlidingIndicator) ----------
+   One highlight glides under the active tab, chip or language. Until the first measurement the active item paints its
+   own background, so there is never a frame without one. */
+
+/* with reduced motion nothing glides, so the active item keeps painting its own background
+   (also what contrast checkers can see; a pseudo-element highlight is invisible to them) */
+
+/* ---------- Menus and panels: open and close ---------- */
+
+@media (max-width: 1180px) {
+  /* Inside the mobile sheet the groups are accordions: rows fade in, nothing scales. */
+}
+
+/* ---------- Micro-interactions ---------- */
+
+/* A press sinks the control a little; it answers on pointer-down, not after the click. */
+:is(.btn, .icon-btn, .tab, .filter-chip, .lang-option, .theme-toggle, .header-github, .menu-toggle, .nh-btn, .nh-dot):active {
+  transform: scale(0.96);
+  transition-duration: 60ms;
+}
+
+/* Saving a story: the bookmark pops once (only on the click that saves it, see BookmarkButton). */
+
+/* Arrows in links nudge towards where they lead. `translate` composes with the RTL flip on `transform`. */
+
+/* Cards lift a little on hover; the featured story also gathers a soft accent light. */
+
+/* ---------- Hero ---------- */
+/* The controls arrive after the first headline; the active category line carries a faint glow. */
+
+/* ---------- Reduced motion ---------- */
+
+/*  ---- from src/styles/account.css ----  *//* Accounts: sign-in, code entry, onboarding, account settings, For You, user menu.
+   Built only from tokens in tokens.css so both themes and both directions follow automatically.
+   Visual reference: a dark rounded sign-in card (HextaUI) adapted to FRONTIER's black/blue look. */
+
+:root {
+  --auth-card-bg:
+    radial-gradient(120% 80% at 50% -10%, rgba(91, 157, 255, 0.1), transparent 60%),
+    linear-gradient(180deg, #17171c 0%, #0d0d11 100%);
+  --auth-card-line: rgba(255, 255, 255, 0.09);
+  --auth-card-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --auth-field-bg: rgba(255, 255, 255, 0.055);
+  --auth-field-bg-hover: rgba(255, 255, 255, 0.08);
+  --auth-field-line: rgba(255, 255, 255, 0.08);
+  --auth-glow-1: rgba(70, 120, 255, 0.28);
+  --auth-glow-2: rgba(130, 90, 230, 0.22);
+  --auth-glow-3: rgba(40, 200, 230, 0.12);
+}
+
+html[data-theme='light'] {
+  --auth-card-bg:
+    radial-gradient(120% 80% at 50% -10%, rgba(36, 89, 214, 0.08), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f6f6fa 100%);
+  --auth-card-line: rgba(10, 10, 20, 0.1);
+  --auth-card-shadow: 0 40px 90px -46px rgba(20, 20, 60, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --auth-field-bg: rgba(10, 10, 20, 0.045);
+  --auth-field-bg-hover: rgba(10, 10, 20, 0.07);
+  --auth-field-line: rgba(10, 10, 20, 0.12);
+  --auth-glow-1: rgba(36, 89, 214, 0.16);
+  --auth-glow-2: rgba(110, 76, 190, 0.12);
+  --auth-glow-3: rgba(20, 160, 190, 0.08);
+}
+
+/* ---------- Header slot ---------- */
+
+/* ---------- Avatar ---------- */
+
+/* ---------- Sign-in stage ---------- */
+
+/* Soft blue / violet / cyan light behind the card. Static, so reduced motion needs nothing extra. */
+
+@keyframes auth-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+
+/* ---------- Notices ---------- */
+
+.account-toast-region {
+  position: fixed;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inset-inline: 0;
+  z-index: 90;
+  display: grid;
+  justify-items: center;
+  padding-inline: 1rem;
+  pointer-events: none;
+}
+
+.account-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  max-inline-size: 32rem;
+  padding: 0.55rem 0.6rem 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-bg);
+  box-shadow: var(--panel-shadow);
+  font-size: var(--fs-sm);
+  pointer-events: auto;
+  animation: auth-in var(--dur) var(--ease) both;
+}
+
+.account-toast > .icon {
+  color: var(--ok);
+  flex: none;
+}
+
+.account-toast.is-error > .icon {
+  color: var(--danger);
+}
+
+/* ---------- Choice cards (topics, companies) ---------- */
+
+/* ---------- Onboarding ---------- */
+
+/* ---------- Account settings ---------- */
+
+/* ---------- Saved & merge ---------- */
+
+/* ---------- For You ---------- */
+
+/* ---------- Small screens ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card,
+  .ob-card,
+  .account-toast,
+  .user-panel {
+    animation: none;
+  }
+}
+
+/*  ---- from src/styles/generated-experience.css ----  *//* Flat discipline symbols inherit the surrounding text color in either theme. */
+.studio-resume-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; }
+
+/* The red scene uses the existing 70/55/40/10 parallax speeds, with a one-time cast reveal. */
