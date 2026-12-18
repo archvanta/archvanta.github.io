@@ -119,10 +119,10 @@ describe('DataHallGallery', () => {
   });
   afterEach(() => localStorage.clear());
 
-  it('labels the views as concept images and marks the current thumbnail', () => {
+  it('labels the views as AI concept images and marks the current thumbnail', () => {
     render(<I18nProvider><DataHallGallery /></I18nProvider>);
     expect(screen.getByRole('heading', { name: 'Inside a data hall' })).toBeTruthy();
-    expect(screen.getAllByText('Concept views').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('AI-generated concept views').length).toBeGreaterThan(0);
     const thumbs = screen.getByRole('list', { name: 'Views' }).querySelectorAll('button');
     expect(thumbs).toHaveLength(4);
     expect(thumbs[0]!.getAttribute('aria-current')).toBe('true');

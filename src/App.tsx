@@ -5,12 +5,10 @@ import {
   useMemo,
   useRef,
 } from "react";
-import { SiteHeader, SiteFooter, SiteOverlays } from "./site/SiteChrome";
+import { SiteHeader, SiteFooter } from "./site/SiteChrome";
 import "./site/site.css";
 import "./site/redesign.css";
 import './site/frontier-look.css';
-import './site/liquid.css';
-import { useLiquidPage, useLiquidShell } from './site/liquid';
 import { AccountToast } from "./components/account/AccountToast";
 import { Loading } from "./components/States";
 import { AccountProvider } from "./lib/account/AccountProvider";
@@ -59,8 +57,6 @@ export function App({
     if (canonical !== current && route.kind === "brand") go(pathFor(canonical, locale) + window.location.hash, true);
   }, [current, route.kind, locale]);
   useSmoothScroll();
-  useLiquidShell();
-  useLiquidPage(path);
   const shownPath = useRef<string | null>(null);
   useLayoutEffect(() => {
     // New visits start at the top; Back/Forward return to the position saved for that history entry.
@@ -104,7 +100,6 @@ export function App({
           </Suspense>
         </main>
         <SiteFooter />
-        <SiteOverlays route={route} />
         <AccountToast />
       </AccountProvider>
     </DataProvider>

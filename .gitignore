@@ -19,6 +19,3 @@ pw.local.config.ts
 .shots.sh
 .overflow*.mjs
 quality-report/
-
-# Private project material: only its sealed copy in public/private/ is committed.
-/private/

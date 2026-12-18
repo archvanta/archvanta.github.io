@@ -7,7 +7,6 @@ import { capabilitySteps, copy, person, pick, sheets, type L } from '../content'
 import { I } from '../icons';
 import { VentureCards } from './Home';
 import { Arrow, ContactCta, PageHead, SecHead, useScrollReveal } from '../shared';
-import { GlassLayer } from '../GlassLayer';
 
 const t = (en: string, fa: string): L => ({ en, fa });
 
@@ -80,7 +79,7 @@ export function AboutPage() {
             </div>
             <div className="sx-hero-actions">
               <a className="sx-btn sx-btn--solid studio-resume-link" href={person.resume} download="MohammadAmin_Sadeghi_Resume.pdf"><I name="download" /> {pick(copy.cta.resume, locale)}</a>
-              <a className="sx-btn" href={person.linkedin} target="_blank" rel="noopener noreferrer"><GlassLayer /><I name="linkedin" /> LinkedIn</a>
+              <a className="sx-btn" href={person.linkedin} target="_blank" rel="noopener noreferrer"><I name="linkedin" /> LinkedIn</a>
             </div>
           </div>
         </div>
@@ -224,7 +223,7 @@ export function FrontierPage() {
             )}
             <div className="sx-hero-actions">
               <a className="sx-btn sx-btn--solid" href="/frontier/">{pick(t('Open FRONTIER', 'باز کردن FRONTIER'), locale)} <Arrow /></a>
-              <a className="sx-btn" href="https://github.com/archvanta/frontier" target="_blank" rel="noopener noreferrer"><GlassLayer /><I name="github" /> {pick(t('Source', 'کد منبع'), locale)}</a>
+              <a className="sx-btn" href="https://github.com/archvanta/frontier" target="_blank" rel="noopener noreferrer"><I name="github" /> {pick(t('Source', 'کد منبع'), locale)}</a>
             </div>
           </div>
         </div>

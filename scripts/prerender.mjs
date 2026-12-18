@@ -119,8 +119,7 @@ const shell = template
 for (const p of pages) {
   const html = shell
     // data-boot: content waiting for a scroll reveal stays visible until the app has hydrated (src/site/site.css).
-    // data-lg: the liquid-glass layer (src/site/liquid.css) is on from the first paint, so the hero entrance plays once.
-    .replace(/<html[^>]*>/, `<html lang="${p.lang}" dir="${p.dir}" data-theme="dark" data-boot="prerendered" data-lg="on">`)
+    .replace(/<html[^>]*>/, `<html lang="${p.lang}" dir="${p.dir}" data-theme="dark" data-boot="prerendered">`)
     .replace(/<title>.*?<\/title>/s, `<title>${esc(p.title)}</title>`)
     .replace('</head>', `    ${p.head.join('\n    ')}\n  </head>`)
     .replace(/<noscript[\s\S]*?<\/noscript\s*>\s*/, '')

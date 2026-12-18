@@ -213,7 +213,7 @@ test("physical education faculty: Work card, labelled AI cover, drawings without
   await page.goto("/work/");
   const card = page.getByTestId("work-card").filter({ hasText: "Faculty of Physical Education" });
   await expect(card).toHaveCount(1);
-  await expect(card.getByTestId("ai-cover")).toHaveText("Concept image");
+  await expect(card.getByTestId("ai-cover")).toHaveText("AI concept image");
   await card.click();
   await expect(page).toHaveURL(/\/work\/physical-education-faculty\/$/);
   await expect(page.locator("main h1")).toHaveText("Faculty of Physical Education");
@@ -274,7 +274,7 @@ test("physical education faculty reads in Persian", async ({ page }) => {
   await page.addInitScript(() => { localStorage.setItem("archvanta:unified-preferences:v1", "1"); localStorage.setItem("signal-ai:locale", "fa"); });
   await page.goto("/work/physical-education-faculty/");
   await expect(page.locator("main h1")).toHaveText("دانشکده تربیت بدنی");
-  await expect(page.getByTestId("ai-cover")).toHaveText("تصویر مفهومی");
+  await expect(page.getByTestId("ai-cover")).toHaveText("تصویر مفهومی هوش مصنوعی");
 });
 
 test("plan viewer zooms, fits, switches sheets and keeps the sheet in the URL", async ({ page }) => {
@@ -327,7 +327,7 @@ test("Persian layout is right-to-left with Persian copy and fonts", async ({ pag
   await page.locator(".sx-header .sx-lang").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page).toHaveURL(/\/work\/the-last-shadow-of-time\/$/);
-  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Inter");
+  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Manrope");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   expect(await page.evaluate(() => localStorage.getItem("signal-ai:locale"))).toBe("en");
@@ -360,8 +360,7 @@ test("theme toggle switches and persists", async ({ page }) => {
 test("mobile menu opens as a dialog, traps focus and closes back to its button", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  // On phones the menu opens from More on the glass tab bar.
-  const opener = page.locator(".lg-tabbar button[aria-haspopup='dialog']");
+  const opener = page.locator(".sx-menu-btn");
   await opener.click();
   const drawer = page.locator("dialog.sx-drawer");
   await expect(drawer).toBeVisible();
@@ -492,9 +491,9 @@ test("home page leads with one headline, the four data hall views and the three 
   const accent = h1.locator(".sx-serif");
   await expect(accent).toHaveText("intent.");
   expect(await accent.evaluate((el) => [getComputedStyle(el).fontStyle, getComputedStyle(el).fontFamily])).toEqual(["italic", expect.stringContaining("Instrument Serif")]);
-  expect(await page.locator(".sx-brand .sx-wordmark").first().evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Inter");
+  expect(await page.locator(".sx-brand .sx-wordmark").first().evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Geist");
   const hero = page.getByTestId("hero-hall");
-  await expect(hero.getByText("Concept views")).toBeVisible();
+  await expect(hero.getByText("AI-generated concept views")).toBeVisible();
   await expect(hero.getByText("01 / 04", { exact: true })).toBeVisible();
   await expect(hero.locator(".sx-hero-hall-thumbs button")).toHaveCount(4);
   await hero.getByRole("button", { name: "Next view" }).click();
@@ -557,8 +556,20 @@ test("data hall: Home opens the four views on Work, the viewer closes back, and 
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 40);
 });
 
-test("home has no background film", async ({ page }) => {
+test("architecture film is scrubbed by scrolling, and is a still under reduced motion", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("video")).toHaveCount(0);
-  await expect(page.getByTestId("arch-film")).toHaveCount(0);
+  const film = page.getByTestId("arch-film");
+  await film.scrollIntoViewIfNeeded();
+  const video = film.locator("video");
+  await expect(video).toHaveCount(1);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0);
+  const start = await page.evaluate(() => document.querySelector(".sx-film-run")!.getBoundingClientRect().top + scrollY);
+  const span = await page.evaluate(() => (document.querySelector(".sx-film-run") as HTMLElement).offsetHeight - innerHeight);
+  await page.evaluate((y) => scrollTo(0, y), start + span * 0.5);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(8);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(page.getByTestId("arch-film").locator("video")).toHaveCount(0);
+  await expect(page.getByTestId("arch-film").locator("img.sx-film-media")).toHaveCount(1);
 });

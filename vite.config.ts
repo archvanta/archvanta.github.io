@@ -16,7 +16,7 @@ function contentSecurityPolicy(supabaseOrigin: string | null): string {
     // Inline style attributes: the prerendered HTML carries React's style="" props, and hydration keeps them as
     // they are. <style> elements and stylesheets still come only from this origin's files.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' https: data: blob:", // blob: private images, decrypted in the browser
+    "img-src 'self' https: data:",
     "media-src 'self' https:",
     "frame-src 'self' https://www.youtube-nocookie.com",
     "font-src 'self' data:", // Vite inlines very small font subsets as data: URLs
@@ -70,7 +70,5 @@ export default defineConfig(({ mode }) => ({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
-    // The glass kernel imports its own stylesheet, so it has to go through Vite rather than plain Node.
-    server: { deps: { inline: ['@liqui-design/glass'] } },
   },
 }));

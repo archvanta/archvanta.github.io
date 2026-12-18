@@ -10,15 +10,3 @@ beforeEach(() => {
 if(typeof HTMLDialogElement!=='undefined'){HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','')};HTMLDialogElement.prototype.close=function(){this.removeAttribute('open')}}
 
 configure({asyncUtilTimeout:3000});
-
-// jsdom has no CSS.supports; the glass kernel asks it which tier to draw (here: plain frost).
-if (typeof window !== 'undefined' && typeof window.CSS?.supports !== 'function') {
-  Object.defineProperty(window, 'CSS', { value: { ...(window.CSS ?? {}), supports: () => false }, configurable: true });
-}
-if (typeof window !== 'undefined' && typeof window.ResizeObserver !== 'function') {
-  window.ResizeObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  } as unknown as typeof ResizeObserver;
-}

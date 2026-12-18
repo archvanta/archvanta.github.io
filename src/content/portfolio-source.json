@@ -690,7 +690,7 @@
         {
           "src": "/work-media/images/ls-aerial-title.webp",
           "label": "Aerial concept",
-          "caption": "Concept visual of the design, with its title.",
+          "caption": "AI-generated concept visual of the design, with its title.",
           "aspect": "wide",
           "r": 2.51
         },
@@ -725,7 +725,7 @@
         {
           "src": "/work-media/images/ls-exploded.webp",
           "label": "Exploded assembly",
-          "caption": "Concept visual: the kinetic façade skin lifted off the main volume.",
+          "caption": "AI-generated concept visual: the kinetic façade skin lifted off the main volume.",
           "aspect": "plan",
           "r": 2.06
         },
@@ -758,7 +758,7 @@
         {
           "src": "/work-media/images/ls-sheet.webp",
           "label": "Elevations & section sheet",
-          "caption": "Concept sheet: east and north elevations and section A–A.",
+          "caption": "AI-generated concept sheet: east and north elevations and section A–A.",
           "aspect": "plan",
           "r": 0.75
         }
@@ -801,7 +801,7 @@
       "type": "Faculty building — architectural design project",
       "cover": {
         "src": "/work-media/images/pe-aerial.webp",
-        "label": "Aerial concept",
+        "label": "Aerial concept (AI-generated)",
         "aspect": "wide",
         "r": 1.04
       },
@@ -827,8 +827,8 @@
       "gallery": [
         {
           "src": "/work-media/images/pe-aerial.webp",
-          "label": "Aerial concept",
-          "caption": "Concept visual, not a photograph of a built project.",
+          "label": "Aerial concept (AI-generated)",
+          "caption": "AI-generated concept visual, not a photograph of a built project.",
           "aspect": "wide",
           "r": 1.04
         },

@@ -140,8 +140,6 @@ export function pageMeta(route: AppRoute, locale: Locale): PageMeta {
       return { ...simple(copy.nav.ventures, `/lab/${r.slug ?? ''}`, copy.ventures.intro), jsonLd: [] };
     case 'contact':
       return simple(copy.nav.contact, '/contact', copy.page.contactBody);
-    case 'feed':
-      return { ...simple(copy.nav.feed, '/feed', { en: 'The latest FRONTIER stories and the newest projects by MohammadAmin Sadeghi.', fa: 'آخرین خبرهای FRONTIER و تازه‌ترین پروژه‌های محمدامین صادقی.' }), jsonLd: [] };
     case 'search':
       return { ...simple(copy.nav.search, '/search', DESCRIPTION), noindex: true, jsonLd: [] };
     default:

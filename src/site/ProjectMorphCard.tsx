@@ -47,7 +47,7 @@ const copyFor = {
   show: { en: 'Show picture', fa: 'نمایش تصویر' },
   of: { en: 'of', fa: 'از' },
   failed: { en: 'This picture did not load.', fa: 'این تصویر بارگذاری نشد.' },
-  ai: { en: 'Concept image', fa: 'تصویر مفهومی' },
+  ai: { en: 'AI concept image', fa: 'تصویر مفهومی هوش مصنوعی' },
 };
 
 export function ProjectMorphCard({ item }: { item: Featured }) {
@@ -361,7 +361,7 @@ export function ProjectMorphCard({ item }: { item: Featured }) {
   const sceneAlt = scenes[current] ? pick(scenes[current].alt, locale) : '';
 
   const aiNote = (sc: Featured['scenes'][number]): ReactNode =>
-    /concept visual/i.test(sc.alt.en) ? <span className="pmc-ai" data-testid="morph-ai">{pick(copyFor.ai, locale)}</span> : null;
+    /AI-generated/i.test(sc.alt.en) ? <span className="pmc-ai" data-testid="morph-ai">{pick(copyFor.ai, locale)}</span> : null;
   const media = (j: number, sc: Featured['scenes'][number]): ReactNode =>
     failed.has(j) ? (
       <span className="pmc-failed">{pick(copyFor.failed, locale)}</span>

@@ -78,14 +78,14 @@ export const hallViews: HallView[] = [
 
 export const hallCopy = {
   heading: { en: 'Inside a data hall', fa: 'درون سالن سرور' },
-  label: { en: 'Concept views', fa: 'تصاویر مفهومی' },
+  label: { en: 'AI-generated concept views', fa: 'تصاویر مفهومی ساخته‌شده با هوش مصنوعی' },
   intro: {
     en: 'Follow the aisle from the glazed entrance to the rows of cabinets, then look up at the cable trays that cross the room.',
     fa: 'از ورودی شیشه‌ای به راهروی بین رک‌ها نگاه کنید. در نماهای بعدی، چیدمان ردیف‌ها و مسیر سینی‌های کابل را بالای رک‌ها دنبال کنید.',
   },
   note: {
-    en: 'Concept images of the kind of space I plan. They are not photographs of a client project.',
-    fa: 'تصویرهای مفهومی از نوع فضایی که طراحی می‌کنم؛ عکس پروژهٔ کارفرما نیستند.',
+    en: 'Concept images made with AI to show the kind of space I plan. They are not photographs of a client project.',
+    fa: 'تصاویر مفهومی ساخته‌شده با هوش مصنوعی برای نشان دادن نوع فضایی که طراحی می‌کنم؛ عکس پروژهٔ کارفرما نیستند.',
   },
   viewAll: { en: 'View all four images', fa: 'مشاهدهٔ هر چهار تصویر' },
   prev: { en: 'Previous view', fa: 'نمای قبلی' },

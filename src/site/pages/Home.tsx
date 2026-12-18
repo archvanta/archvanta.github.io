@@ -7,12 +7,11 @@ import { Discipline, I } from '../icons';
 import { featured } from '../featured';
 import { ProjectMorphCard } from '../ProjectMorphCard';
 import { HeroHall } from '../DataHallGallery';
+import { ArchitectureFilm } from '../ArchitectureFilm';
 import { hallCopy, HALL_QUERY } from '../dataHall';
 import { Arrow, ContactCta, SecHead, useScrollReveal } from '../shared';
-import { FrontierStories } from '../GlassChrome';
 import { joinList } from '../../lib/faText';
 import { responsive, SIZES } from '../responsive';
-import { GlassLayer } from '../GlassLayer';
 
 
 /** Two or three translucent oblique forms behind the cover picture. Decorative only. */
@@ -92,7 +91,7 @@ function Hero() {
           <p className="sx-cover-intro">{pick(h.body, locale)}</p>
           <div className="sx-hero-actions">
             <a className="sx-btn sx-btn--solid" href={brandHref('/work')}>{pick(h.ctaWork, locale)} <Arrow /></a>
-            <a className="sx-btn" href={brandHref('/drawings')}><GlassLayer />{pick(h.ctaDrawings, locale)}</a>
+            <a className="sx-btn" href={brandHref('/drawings')}>{pick(h.ctaDrawings, locale)}</a>
           </div>
           <p className="sx-cover-links">
             <a className="sx-link" href={brandHref('/about')}>{pick(h.ctaAbout, locale)}</a>
@@ -342,7 +341,7 @@ function AboutTeaser() {
         <div className="sx-hello-body">
           <p className="sx-lede">{pick(copy.about.lede, locale)}</p>
           <p>{pick(m.aboutShort, locale)}</p>
-          <a className="sx-btn" href={brandHref('/about')}><GlassLayer />{pick(m.aboutLink, locale)} <Arrow /></a>
+          <a className="sx-btn" href={brandHref('/about')}>{pick(m.aboutLink, locale)} <Arrow /></a>
         </div>
       </div>
     </section>
@@ -365,8 +364,9 @@ export default function Home() {
     <>
       <Hero />
       <FeaturedProject />
-      <FrontierStories count={2} />
-      <SelectedWork />
+      <ArchitectureFilm>
+        <SelectedWork />
+      </ArchitectureFilm>
       <DrawingPreview />
       <AboutTeaser />
       <SiteMap />
