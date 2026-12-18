@@ -12,11 +12,13 @@ import { HALL_QUERY } from '../dataHall';
 import { entryIsFresh } from '../../lib/historyEntry';
 import { formatNum, formatYear } from '../../lib/faText';
 import { responsive, SIZES } from '../responsive';
+import { GlassLayer } from '../GlassLayer';
+import { PrivateProjectSection } from '../PrivateAccess';
 
 const DC = 'Data Center Design';
 /** A cover made with an image generator is labelled where it is shown, never passed off as a photograph. */
-const AI_COVER = { en: 'AI concept image', fa: 'تصویر مفهومی هوش مصنوعی' };
-const aiCover = (x: PortfolioProject) => /AI-generated/i.test(x.cover?.label ?? '');
+const AI_COVER = { en: 'Concept image', fa: 'تصویر مفهومی' };
+const aiCover = (x: PortfolioProject) => /\bconcept\b/i.test(x.cover?.label ?? '');
 
 function WorkCard({ x, n }: { x: PortfolioProject; n?: number }) {
   const { locale } = useI18n();
@@ -104,7 +106,7 @@ export function WorkPage({ params }: { params?: URLSearchParams }) {
                 <DataHallGallery />
               </>
             )}
-            <div className="sx-cards">
+            <div className="sx-cards lg-bento">
               {shown.map((x) => <WorkCard key={x.slug} x={x} />)}
             </div>
           </>
@@ -115,14 +117,14 @@ export function WorkPage({ params }: { params?: URLSearchParams }) {
                 <SecHead id="sx-work-dc" label={w.dcLabel} title={w.dcTitle} />
                 <p className="sx-work-note sx-reveal"><I name="lock" /> {pick(w.dcNote, locale)}</p>
                 <DataHallGallery />
-                <div className="sx-cards">
+                <div className="sx-cards lg-bento">
                   {dc.map((x, k) => <WorkCard key={x.slug} x={x} n={k + 1} />)}
                 </div>
               </div>
             )}
             <div className="sx-work-group">
               <SecHead id="sx-work-other" label={w.otherLabel} title={w.otherTitle} />
-              <div className="sx-cards">
+              <div className="sx-cards lg-bento">
                 {rest.map((x) => <WorkCard key={x.slug} x={x} />)}
                 <PendingCard />
               </div>
@@ -273,19 +275,13 @@ export function ProjectPage({ slug }: { slug?: string }) {
             ))}
             {pr.credit && <div className="sx-mono sx-fa-ok sx-credit" data-testid="project-credit">{tr(pr.credit, locale)}</div>}
             {pr.category === DC && (
-              <aside className="sx-redacted sx-reveal" data-testid="project-redacted">
-                <I name="lock" />
-                <div>
-                  <strong>{pick(copy.work.dcPending, locale)}</strong>
-                  <p>{pick(copy.work.dcNote, locale)}</p>
-                </div>
-              </aside>
+              <PrivateProjectSection slug={pr.slug} fallback={{ title: copy.work.dcPending, note: copy.work.dcNote }} />
             )}
             <p className="sx-no-print">
-              <button type="button" className="sx-btn" onClick={() => window.print()} data-testid="project-pdf"><I name="download" /> {pick(p.savePdf, locale)}</button>
+              <button type="button" className="sx-btn" onClick={() => window.print()} data-testid="project-pdf"><GlassLayer /><I name="download" /> {pick(p.savePdf, locale)}</button>
             </p>
             {pr.model && (
-              <p><a className="sx-btn" href={brandHref(`/lab/${pr.model}`)}>{pick(p.model, locale)} <Arrow /></a></p>
+              <p><a className="sx-btn" href={brandHref(`/lab/${pr.model}`)}><GlassLayer />{pick(p.model, locale)} <Arrow /></a></p>
             )}
           </div>
         </div>

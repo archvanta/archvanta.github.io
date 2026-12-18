@@ -1,4 +1,4 @@
-// Regenerates the ARCHVANTA brand files from the mark in src/site/Logo.tsx:
+// Regenerates the ARCHVANTA brand files from the mark in src/site/Logo.tsx (keep the two in step):
 // favicon.png, apple-touch-icon.png, archvanta-icon.svg, brand-mark*.svg,
 // brand-wordmark*.svg and social-preview.png (1200x630).
 //
@@ -10,12 +10,21 @@ const INK = '#f1eee7';
 const PAPER = '#0f0f0e';
 const ACCENT = '#ff6a3d';
 
+// "Fold": one folded line read as A + V, the A's crossbar as a floor line and an accent point at the free end.
+const FOLD = 'M5 41 L16 8 L27 41 L38 8';
+const FLOOR = 'M10 29.5 H22';
 const mark = (stroke, dot = ACCENT, bg) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">${
   bg ? `<rect width="48" height="48" rx="9" fill="${bg}"/>` : ''
-}<g fill="none" stroke="${stroke}" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"><rect x="2.2" y="2.2" width="43.6" height="43.6"/><path d="M8 39 L18 11 L28 39 L38 11"/><path d="M12.3 29 H23.7"/></g><circle cx="38" cy="11" r="2.2" fill="${dot}"/></svg>`;
+}<g fill="none" stroke="${stroke}" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"><path d="${FOLD}"/><path d="${FLOOR}"/></g><circle cx="42.5" cy="8" r="2.6" fill="${dot}"/></svg>`;
 
-// App icon: the mark without its outer frame, centred on a graphite tile.
-const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="14" fill="${PAPER}"/><g transform="translate(8 8)" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 39 L17 9 L28 39 L39 9"/><path d="M10.7 27.5 H23.3"/></g><circle cx="47" cy="17" r="3.2" fill="${ACCENT}"/></svg>`;
+// App icon: the mark lit like frosted glass on a graphite tile with a soft warm glow and a glass bead for the point
+// (matches the glossy mark in Logo.tsx).
+const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><defs>
+<radialGradient id="glow" cx="0.78" cy="0.12" r="0.9"><stop offset="0" stop-color="#5a3322"/><stop offset="0.55" stop-color="#1d1b1a"/><stop offset="1" stop-color="${PAPER}"/></radialGradient>
+<linearGradient id="ink" x1="4" y1="6" x2="40" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#e4e9f0"/><stop offset="1" stop-color="#9aa6b6"/></linearGradient>
+<radialGradient id="bead" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffe3c8"/><stop offset="0.45" stop-color="${ACCENT}"/><stop offset="1" stop-color="#c7401a"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.04"/><stop offset="1" stop-color="#fff" stop-opacity="0.16"/></linearGradient>
+</defs><rect width="64" height="64" rx="14" fill="url(#glow)"/><rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.3" fill="none" stroke="url(#rim)" stroke-width="1.5"/><g transform="translate(11 12) scale(0.86)"><g fill="none" stroke="url(#ink)" stroke-width="3.8" stroke-linecap="square" stroke-linejoin="miter"><path d="${FOLD}"/><path d="${FLOOR}"/></g><circle cx="42.5" cy="8" r="3.3" fill="url(#bead)"/><circle cx="41.5" cy="6.9" r="1" fill="#fff" fill-opacity="0.75"/></g></svg>`;
 
 const glyphs = [
   'M0 14 L6 0 L12 14 M2.6 9 H9.4',
@@ -38,7 +47,7 @@ writeFileSync('public/brand-mark-dark.svg', mark(INK));
 writeFileSync('public/brand-wordmark.svg', wordmark('#141412'));
 writeFileSync('public/brand-wordmark-dark.svg', wordmark(INK));
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? '/opt/pw-browsers/chromium' });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
 async function png(svg, size, path) {
   const p = await browser.newPage({ viewport: { width: size, height: size }, deviceScaleFactor: 1 });
   await p.setContent(`<style>html,body{margin:0;background:transparent}svg{width:${size}px;height:${size}px;display:block}</style>${svg}`);

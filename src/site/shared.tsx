@@ -3,6 +3,7 @@ import { useI18n } from '../lib/i18n';
 import { brandHref } from '../lib/unifiedRouter';
 import { copy, pick, type L } from './content';
 import { I } from './icons';
+import { GlassLayer } from './GlassLayer';
 
 /** Adds `.is-in` to `.sx-reveal` elements as they enter the viewport. Content stays visible without JS/IO. */
 export function useScrollReveal(dep?: unknown) {
@@ -86,7 +87,7 @@ export function ContactCta() {
       </h2>
       <p className="sx-reveal" style={{ color: 'var(--sx-ink-2)' }}>{pick(c.body, locale)}</p>
       <a className="sx-mail sx-reveal" href="mailto:sadeghimohammadamin83@gmail.com">sadeghimohammadamin83@gmail.com</a>
-      <a className="sx-btn sx-reveal" href="/documents/MohammadAmin_Sadeghi_Resume.pdf" download="MohammadAmin_Sadeghi_Resume.pdf">
+      <a className="sx-btn sx-reveal" href="/documents/MohammadAmin_Sadeghi_Resume.pdf" download="MohammadAmin_Sadeghi_Resume.pdf"><GlassLayer />
         <I name="download" /> {pick(c.resume, locale)}
       </a>
     </section>

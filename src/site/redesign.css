@@ -165,29 +165,6 @@ html[lang='fa'] .sx-cover-intro { line-height: 1.95; max-inline-size: 40em; }
 @media (max-width: 600px) {
   .sx-feature-fig, .sx-feature-fig--wide { grid-column: 1 / -1; }
 }
-
-/* ---------- Architecture film: a scroll-scrubbed background behind Selected work ---------- */
-.sx-film { position: relative; isolation: isolate; }
-.sx-film-run { position: relative; }
-.sx-film-stage { position: sticky; inset-block-start: 0; block-size: 100svh; margin-block-end: -100svh; overflow: hidden; z-index: 0; background: #0b0c0b; }
-.sx-film-media { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(calc(1 + var(--film-p, 0) * 0.02)); }
-.sx-film-scrim { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(8 9 8 / 0.7) 0%, rgb(8 9 8 / 0.22) 48%, rgb(8 9 8 / 0) 72%); }
-.sx-film-scrim { pointer-events: none; }
-.sx-film-lead { position: relative; z-index: 1; min-block-size: 190svh; }
-.sx-film-copy { position: sticky; inset-block-start: calc(100svh - 300px); z-index: 1; display: grid; gap: 12px; padding-block: 24px 48px; color: #f7f6f2; }
-.sx-film-label { margin: 0; font: 600 12px/1 var(--sx-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #ffb38f; }
-html[lang='fa'] .sx-film-label { font-family: var(--sx-fa); font-size: 14px; letter-spacing: 0; }
-.sx-film-line { margin: 0; max-inline-size: 22ch; font-size: clamp(30px, 4.2vw, 64px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; text-shadow: 0 2px 24px rgb(0 0 0 / 0.35); }
-html[lang='fa'] .sx-film-line { font-family: var(--sx-fa); letter-spacing: 0; line-height: 1.5; font-weight: 700; font-size: clamp(26px, 3.4vw, 50px); }
-.sx-film-note { margin: 0; font-size: 13px; color: rgb(247 246 242 / 0.78); }
-.sx-film-panel { position: relative; z-index: 2; margin-block-start: -34svh; background: var(--sx-bg); border-start-start-radius: 28px; border-start-end-radius: 28px; box-shadow: 0 -30px 60px -30px rgb(0 0 0 / 0.45); }
-.sx-film[data-calm='true'] .sx-film-lead { min-block-size: 100svh; }
-@media (max-width: 720px) {
-  .sx-film-lead { min-block-size: 150svh; }
-  .sx-film-copy { inset-block-start: calc(100svh - 260px); }
-  .sx-film-panel { border-start-start-radius: 20px; border-start-end-radius: 20px; }
-}
-
 /* ---------- Selected work: morph cards ---------- */
 .sx-morph-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 1.8vw, 28px); }
 @media (max-width: 1100px) { .sx-morph-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -314,7 +291,7 @@ html[lang='fa'] :is(.pmc-sv, .pmc-sl) { letter-spacing: 0; line-height: 1.6; }
 .pmc-btn:hover .pmc-solid { background: var(--sx-accent); }
 .pmc-btn:hover .pmc-bl-d { color: #ffffff; }
 .pmc-btn:focus-visible { outline: 2px solid var(--sx-accent); outline-offset: 3px; }
-.pmc :is(.pmc-arrow, .pmc-dot, .pmc-toggle):focus-visible { outline: 2px solid #ff935f; outline-offset: 2px; }
+.pmc :is(.pmc-arrow, .pmc-dot, .pmc-toggle):focus-visible { outline: 2px solid #64a8ff; outline-offset: 2px; }
 
 /* Touch disclosure: a separate control, so the project link always opens in one tap */
 .pmc-toggle {
