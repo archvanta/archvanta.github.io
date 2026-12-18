@@ -1,4 +1,5 @@
 import type { AppRoute } from '../lib/unifiedRouter';
+import { pc } from './private/copy';
 import type { Locale } from '../lib/types';
 import { absoluteUrl, SITE_ORIGIN } from '../lib/paths';
 import { tr } from '../content/portfolio';
@@ -142,6 +143,8 @@ export function pageMeta(route: AppRoute, locale: Locale): PageMeta {
       return simple(copy.nav.contact, '/contact', copy.page.contactBody);
     case 'search':
       return { ...simple(copy.nav.search, '/search', DESCRIPTION), noindex: true, jsonLd: [] };
+    case 'private':
+      return { ...simple(pc.title, '/private', pc.lede), noindex: true, jsonLd: [] };
     default:
       return notFound(locale);
   }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { pc } from './private/copy';
 import { useI18n } from '../lib/i18n';
 import { useTheme } from '../lib/theme';
 import { brandHref, type AppRoute } from '../lib/unifiedRouter';
@@ -169,6 +170,11 @@ export function SiteFooter() {
                   <a href={item.href}>{pick(copy.nav[item.key], locale)}</a>
                 </li>
               ))}
+              <li>
+                <a href={brandHref('/private')} data-testid="footer-private">
+                  <I name="lock" size={14} /> {pick(pc.crumb, locale)}
+                </a>
+              </li>
             </ul>
           </div>
           <div>
