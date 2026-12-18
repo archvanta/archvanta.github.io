@@ -20,7 +20,7 @@ export interface Featured {
 const t = (en: string, fa: string): L => ({ en, fa });
 
 /**
- * The three home-page selections, by slug. Every picture belongs to the project it is listed under
+ * The two home-page selections, by slug. Every picture belongs to the project it is listed under
  * (no borrowed imagery) and is already published in that project's own record.
  */
 const PICKS: Record<string, Scene[]> = {
@@ -35,12 +35,6 @@ const PICKS: Record<string, Scene[]> = {
     { src: '/work-media/images/pe-campus-3d.webp', alt: t('Campus model, 3D view', 'مدل مجموعه، نمای سه‌بعدی'), w: 2000, h: 1369, fit: 'cover' },
     { src: '/work-media/images/pe-south-elevation.webp', alt: t('South elevation', 'نمای جنوبی'), w: 2400, h: 489, fit: 'contain' },
     { src: '/work-media/images/pe-entry-section.webp', alt: t('Entrance section', 'برش ورودی'), w: 2400, h: 595, fit: 'contain' },
-  ],
-  'ramsar-urban-baseline-study': [
-    { src: '/work-media/images/cv-ramsar2.webp', alt: t('Hypsometry and hillshade of Ramsar county', 'هیپسومتری و سایه‌روشن شهرستان رامسر'), w: 1635, h: 1128, fit: 'cover' },
-    { src: '/work-media/images/pp-ramsar-urban-baseline-study-09.webp', alt: t('Study slide: the built-up footprint between sea and mountain', 'اسلاید مطالعه: لکهٔ ساخته‌شده میان دریا و کوه'), w: 1500, h: 843, fit: 'contain' },
-    { src: '/work-media/images/pp-ramsar-urban-baseline-study-14.webp', alt: t('Study slide: slope analysis', 'اسلاید مطالعه: تحلیل شیب'), w: 1500, h: 843, fit: 'contain' },
-    { src: '/work-media/images/pp-ramsar-urban-baseline-study-37.webp', alt: t('Study slide: final site strategy', 'اسلاید مطالعه: راهبرد نهایی سایت'), w: 1500, h: 843, fit: 'contain' },
   ],
 };
 

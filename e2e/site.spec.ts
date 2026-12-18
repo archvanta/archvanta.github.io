@@ -480,7 +480,7 @@ test("social and icon metadata point at the new brand files", async ({ page }) =
   await expect(page).toHaveTitle(/ARCHVANTA/);
 });
 
-test("home page leads with one headline, the four data hall views and the three featured projects", async ({ page }) => {
+test("home page leads with one headline, the four data hall views and the two featured projects", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator("main h1")).toHaveCount(1);
@@ -503,7 +503,7 @@ test("home page leads with one headline, the four data hall views and the three 
   await expect(page.locator("dialog.sx-hall-viewer")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog.sx-hall-viewer")).toHaveCount(0);
-  await expect(page.locator(".pmc, .pmc-static")).toHaveCount(3);
+  await expect(page.locator(".pmc, .pmc-static")).toHaveCount(2);
   await expect(page.getByTestId("plan-viewer")).toHaveCount(0);
   const map = page.getByTestId("site-map");
   await expect(map.locator("a")).toHaveCount(6);
@@ -556,20 +556,13 @@ test("data hall: Home opens the four views on Work, the viewer closes back, and 
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 40);
 });
 
-test("architecture film is scrubbed by scrolling, and is a still under reduced motion", async ({ page }) => {
+test("home shows a live strip of FRONTIER stories that open on FRONTIER", async ({ page }) => {
   await page.goto("/");
-  const film = page.getByTestId("arch-film");
-  await film.scrollIntoViewIfNeeded();
-  const video = film.locator("video");
-  await expect(video).toHaveCount(1);
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0);
-  const start = await page.evaluate(() => document.querySelector(".sx-film-run")!.getBoundingClientRect().top + scrollY);
-  const span = await page.evaluate(() => (document.querySelector(".sx-film-run") as HTMLElement).offsetHeight - innerHeight);
-  await page.evaluate((y) => scrollTo(0, y), start + span * 0.5);
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(8);
-  expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.reload();
-  await expect(page.getByTestId("arch-film").locator("video")).toHaveCount(0);
-  await expect(page.getByTestId("arch-film").locator("img.sx-film-media")).toHaveCount(1);
+  const strip = page.getByTestId("home-frontier");
+  await expect(strip.getByRole("heading", { name: "Latest from FRONTIER" })).toBeVisible();
+  const items = strip.locator(".sx-news-item");
+  await expect(items).toHaveCount(4);
+  await expect(items.first().locator("a")).toHaveAttribute("href", /^\/frontier\/#\/story\/\d{4}-\d{2}-\d{2}\/[0-9a-f]+$/);
+  await expect(strip.getByRole("link", { name: /Open FRONTIER/ })).toHaveAttribute("href", "/frontier/");
+  await expect(page.locator(".sx-nav a[href='/frontier/'] .sx-nav-live")).toHaveCount(1);
 });

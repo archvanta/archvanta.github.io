@@ -6,11 +6,11 @@
     "status": "Available for selected projects",
     "heroLine": "Technical space, resolved.",
     "heroSub": "I design data centers and the architecture around them — rack plates, containment, cooling and service routes worked out against buildings that are already standing, then documented so they can be built.",
-    "aboutLead": "An architect who works where the drawing has to be correct before it can be elegant.",
+    "aboutLead": "I work where a drawing has to be right before it is allowed to be beautiful.",
     "about": [
-      "I am an architectural designer working across data center planning, technical documentation, BIM and 3D visualisation. Most of my work is retrofit: an existing hall, a fixed column grid, a slab level that cannot move, and an equipment schedule that has to fit inside all of it.",
-      "My architectural training shaped how I think about structure, proportion, hierarchy and systems. I apply the same thinking to infrastructure — rack rows, containment, cabling and service clearances — where the difference between a good plan and a bad one is measured in whether a technician can reach the back of a cabinet.",
-      "I like turning dense technical information into drawings people can actually read, and I write my documents so that what is established and what is still open are never confused with each other."
+      "My professional work is data centers, mostly retrofit. An existing hall, a column grid that will not move, a slab that will not rise, and a list of equipment that has to fit anyway. At Padisar Informatics I lay out rack rows and containment, coordinate cooling and cable routes, check every clearance a technician will need, and turn it into BIM models and drawing sets a contractor can trust.",
+      "Architecture school gave me the eye: structure, proportion, hierarchy. I turn that same eye on infrastructure, because a good server room is still a good room. It should be easy to move through, easy to maintain, and impossible to misread.",
+      "And I build software. FRONTIER, a bilingual technology-news site that collects, ranks and publishes stories by itself every day, is mine from the data pipeline to the last pixel. Drawings and code follow the same rule for me: state exactly what is true, and nothing more."
     ],
     "email": "sadeghimohammadamin83@gmail.com",
     "socials": [

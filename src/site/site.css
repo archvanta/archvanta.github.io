@@ -65,6 +65,18 @@ html[data-site='brand'] {
   --text: var(--sx-ink);
   background: var(--sx-bg);
 }
+/* Shared (account, search) components read FRONTIER's accent tokens: on ARCHVANTA pages they follow the blue accent. */
+html[data-site='brand'],
+:root[data-site='brand'][data-theme] {
+  --accent: var(--sx-accent);
+  --accent-ink: var(--sx-on-accent);
+  --accent-faint: color-mix(in srgb, var(--sx-accent) 8%, transparent);
+  --accent-strong: var(--sx-accent);
+  --accent-line: color-mix(in srgb, var(--sx-accent) 46%, transparent);
+  --accent-soft: color-mix(in srgb, var(--sx-accent) 14%, transparent);
+  --accent-glow: color-mix(in srgb, var(--sx-accent) 40%, transparent);
+}
+:where(.sx-header, .sx-footer) a { text-decoration: none; }
 html[data-site='brand'] { --font-display: var(--sx-font); }
 html[data-site='brand'][lang='fa'] { --font-display: var(--sx-fa); }
 html[data-site='brand'] body { background: var(--sx-sheen) no-repeat, var(--sx-bg); font-family: var(--sx-font); }

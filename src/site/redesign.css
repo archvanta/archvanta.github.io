@@ -166,31 +166,8 @@ html[lang='fa'] .sx-cover-intro { line-height: 1.95; max-inline-size: 40em; }
   .sx-feature-fig, .sx-feature-fig--wide { grid-column: 1 / -1; }
 }
 
-/* ---------- Architecture film: a scroll-scrubbed background behind Selected work ---------- */
-.sx-film { position: relative; isolation: isolate; }
-.sx-film-run { position: relative; }
-.sx-film-stage { position: sticky; inset-block-start: 0; block-size: 100svh; margin-block-end: -100svh; overflow: hidden; z-index: 0; background: #0a0b0d; }
-.sx-film-media { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(calc(1 + var(--film-p, 0) * 0.02)); }
-.sx-film-scrim { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 8 11 / 0.7) 0%, rgb(7 8 11 / 0.22) 48%, rgb(7 8 11 / 0) 72%); }
-.sx-film-scrim { pointer-events: none; }
-.sx-film-lead { position: relative; z-index: 1; min-block-size: 190svh; }
-.sx-film-copy { position: sticky; inset-block-start: calc(100svh - 300px); z-index: 1; display: grid; gap: 12px; padding-block: 24px 48px; color: #f3f5f8; }
-.sx-film-label { margin: 0; font: 600 12px/1 var(--sx-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #a9c8ff; }
-html[lang='fa'] .sx-film-label { font-family: var(--sx-fa); font-size: 14px; letter-spacing: 0; }
-.sx-film-line { margin: 0; max-inline-size: 22ch; font-size: clamp(30px, 4.2vw, 64px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; text-shadow: 0 2px 24px rgb(0 0 0 / 0.35); }
-html[lang='fa'] .sx-film-line { font-family: var(--sx-fa); letter-spacing: 0; line-height: 1.5; font-weight: 700; font-size: clamp(26px, 3.4vw, 50px); }
-.sx-film-note { margin: 0; font-size: 13px; color: rgb(243 245 248 / 0.78); }
-.sx-film-panel { position: relative; z-index: 2; margin-block-start: -34svh; background: var(--sx-bg); border-start-start-radius: 28px; border-start-end-radius: 28px; box-shadow: 0 -30px 60px -30px rgb(0 0 0 / 0.45); }
-.sx-film[data-calm='true'] .sx-film-lead { min-block-size: 100svh; }
-@media (max-width: 720px) {
-  .sx-film-lead { min-block-size: 150svh; }
-  .sx-film-copy { inset-block-start: calc(100svh - 260px); }
-  .sx-film-panel { border-start-start-radius: 20px; border-start-end-radius: 20px; }
-}
-
 /* ---------- Selected work: morph cards ---------- */
-.sx-morph-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 1.8vw, 28px); }
-@media (max-width: 1100px) { .sx-morph-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sx-morph-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 1.8vw, 28px); }
 @media (max-width: 720px) { .sx-morph-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .pmc {
@@ -513,3 +490,31 @@ html[lang='fa'] .sx-hello-body .sx-lede { line-height: 1.6; letter-spacing: 0; f
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
 html[lang='fa'] .pmc-ai { font: 500 12px/1.2 var(--sx-fa); letter-spacing: 0; text-transform: none; }
+
+/* ---------- Home: live strip of FRONTIER stories ---------- */
+.sx-nav-live { inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--sx-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sx-accent) 22%, transparent); animation: sx-pulse 2s infinite; }
+.sx-news-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(3, auto); gap: clamp(12px, 1.4vw, 20px); }
+.sx-news-item a { display: flex; gap: 16px; align-items: stretch; block-size: 100%; padding: 14px; border: 1px solid var(--fx-rim); border-radius: var(--fx-radius-sm); background: var(--fx-card); color: var(--sx-ink); text-decoration: none; transition: border-color var(--sx-t-fast), transform var(--sx-t-mid) var(--sx-ease); }
+.sx-news-item a:hover { border-color: color-mix(in srgb, var(--sx-accent) 55%, var(--fx-rim)); transform: translateY(-2px); }
+.sx-news-item a:focus-visible { outline: 2px solid var(--sx-accent); outline-offset: 3px; }
+.sx-news-media { flex: none; align-self: flex-start; inline-size: clamp(96px, 9vw, 132px); aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--fx-track); }
+.sx-news-media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.sx-news-text { display: grid; gap: 8px; align-content: start; min-inline-size: 0; }
+.sx-news-text strong { font-family: var(--sx-display); font-weight: 600; font-size: 16.5px; line-height: 1.3; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sx-news-text strong:lang(fa) { font-family: var(--sx-fa); letter-spacing: 0; line-height: 1.6; }
+.sx-news-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 11.5px; letter-spacing: 0.04em; color: var(--sx-muted); }
+.sx-news-meta > span:first-child { color: var(--sx-accent-ink); }
+.sx-news-mt { padding: 1px 7px; border: 1px solid var(--fx-rim); border-radius: 999px; }
+.sx-news-ex { color: var(--sx-ink-2); font-size: 14.5px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sx-news-lead { grid-row: 1 / span 3; }
+.sx-news-lead a { flex-direction: column; padding: 0; overflow: hidden; background: var(--fx-card) var(--fx-wash); }
+.sx-news-lead .sx-news-media { inline-size: 100%; aspect-ratio: 16 / 9; border-radius: 0; }
+.sx-news-lead .sx-news-text { padding: 18px 20px 22px; gap: 10px; }
+.sx-news-lead .sx-news-text strong { font-size: clamp(20px, 1.1rem + 0.6vw, 26px); line-height: 1.2; -webkit-line-clamp: 4; }
+.sx-news-skeleton { block-size: clamp(260px, 26vw, 380px); border: 1px solid var(--fx-rim); border-radius: var(--fx-radius-sm); background: var(--fx-card); }
+.sx-news-note { color: var(--sx-muted); font-size: 14px; }
+@media (max-width: 860px) {
+  .sx-news-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .sx-news-lead { grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .sx-nav-live { animation: none; } .sx-news-item a:hover { transform: none; } }
