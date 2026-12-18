@@ -18,8 +18,8 @@
   --fx-rim-2: rgb(255 255 255 / 0.16);
   --fx-track: #0b0b0b;
   --fx-shadow: 0 30px 60px -34px rgb(0 0 0 / 0.9);
-  --fx-glow: rgb(255 116 56 / 0.45);
-  --fx-wash: radial-gradient(120% 90% at 100% 0%, rgb(255 116 56 / 0.07), transparent 55%);
+  --fx-glow: rgb(10 132 255 / 0.42);
+  --fx-wash: radial-gradient(120% 90% at 100% 0%, rgb(10 132 255 / 0.07), transparent 55%);
 }
 :root[data-theme='light'] {
   --fx-card: #ffffff;
@@ -28,8 +28,8 @@
   --fx-rim-2: rgb(10 10 20 / 0.18);
   --fx-track: #f1f1f0;
   --fx-shadow: 0 26px 50px -36px rgb(20 20 30 / 0.35);
-  --fx-glow: rgb(244 91 22 / 0.3);
-  --fx-wash: radial-gradient(120% 90% at 100% 0%, rgb(244 91 22 / 0.05), transparent 55%);
+  --fx-glow: rgb(29 78 216 / 0.28);
+  --fx-wash: radial-gradient(120% 90% at 100% 0%, rgb(29 78 216 / 0.05), transparent 55%);
 }
 
 /* A framed panel: the building block FRONTIER uses for its hero, picks and masthead. */

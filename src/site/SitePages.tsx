@@ -7,6 +7,7 @@ import { useI18n } from '../lib/i18n';
 import { brandHref } from '../lib/unifiedRouter';
 import { pick } from './content';
 import { Arrow, PageHead } from './shared';
+import { FeedPage } from './GlassChrome';
 import './site.css';
 
 // The model viewer and global search keep their earlier implementation.
@@ -44,6 +45,9 @@ export default function SitePages({ route }: { route: BrandRoute }) {
       break;
     case 'contact':
       body = <ContactPage />;
+      break;
+    case 'feed':
+      body = <FeedPage />;
       break;
     case 'not-found':
       body = <NotFound />;

@@ -360,7 +360,8 @@ test("theme toggle switches and persists", async ({ page }) => {
 test("mobile menu opens as a dialog, traps focus and closes back to its button", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const opener = page.locator(".sx-menu-btn");
+  // On phones the menu opens from More on the glass tab bar.
+  const opener = page.locator(".lg-tabbar button[aria-haspopup='dialog']");
   await opener.click();
   const drawer = page.locator("dialog.sx-drawer");
   await expect(drawer).toBeVisible();
@@ -556,20 +557,8 @@ test("data hall: Home opens the four views on Work, the viewer closes back, and 
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 40);
 });
 
-test("architecture film is scrubbed by scrolling, and is a still under reduced motion", async ({ page }) => {
+test("home has no background film", async ({ page }) => {
   await page.goto("/");
-  const film = page.getByTestId("arch-film");
-  await film.scrollIntoViewIfNeeded();
-  const video = film.locator("video");
-  await expect(video).toHaveCount(1);
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0);
-  const start = await page.evaluate(() => document.querySelector(".sx-film-run")!.getBoundingClientRect().top + scrollY);
-  const span = await page.evaluate(() => (document.querySelector(".sx-film-run") as HTMLElement).offsetHeight - innerHeight);
-  await page.evaluate((y) => scrollTo(0, y), start + span * 0.5);
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(8);
-  expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.reload();
-  await expect(page.getByTestId("arch-film").locator("video")).toHaveCount(0);
-  await expect(page.getByTestId("arch-film").locator("img.sx-film-media")).toHaveCount(1);
+  await expect(page.locator("video")).toHaveCount(0);
+  await expect(page.getByTestId("arch-film")).toHaveCount(0);
 });

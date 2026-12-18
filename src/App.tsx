@@ -5,7 +5,7 @@ import {
   useMemo,
   useRef,
 } from "react";
-import { SiteHeader, SiteFooter } from "./site/SiteChrome";
+import { SiteHeader, SiteFooter, SiteOverlays } from "./site/SiteChrome";
 import "./site/site.css";
 import "./site/redesign.css";
 import './site/frontier-look.css';
@@ -104,6 +104,7 @@ export function App({
           </Suspense>
         </main>
         <SiteFooter />
+        <SiteOverlays route={route} />
         <AccountToast />
       </AccountProvider>
     </DataProvider>

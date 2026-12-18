@@ -28,10 +28,10 @@ const PICKS: Record<string, Scene[]> = {
     { src: '/work-media/images/v29.webp', alt: t('The museum seen from the plaza', 'موزه از سمت میدان'), w: 1500, h: 894, fit: 'cover' },
     { src: '/work-media/images/v31.webp', alt: t('The fin colonnade along the glazed face', 'ردیف ستون‌های تیغه‌ای کنار نمای شیشه‌ای'), w: 1445, h: 1066, fit: 'cover' },
     { src: '/work-media/images/v38.webp', alt: t('Section through the central void', 'برش از میان حیاط مرکزی'), w: 1500, h: 478, fit: 'contain' },
-    { src: '/work-media/images/ls-exploded.webp', alt: t('Exploded diagram: kinetic façade skin over the main volume (AI-generated concept visual)', 'دیاگرام انفجاری: پوستهٔ متحرک نما روی حجم اصلی (تصویر مفهومی ساخته‌شده با هوش مصنوعی)'), w: 2000, h: 972, fit: 'contain' },
+    { src: '/work-media/images/ls-exploded.webp', alt: t('Exploded diagram: kinetic façade skin over the main volume (concept visual)', 'دیاگرام انفجاری: پوستهٔ متحرک نما روی حجم اصلی (تصویر مفهومی)'), w: 2000, h: 972, fit: 'contain' },
   ],
   'physical-education-faculty': [
-    { src: '/work-media/images/pe-aerial.webp', alt: t('Aerial view of the faculty (AI-generated concept visual)', 'نمای هوایی دانشکده (تصویر مفهومی ساخته‌شده با هوش مصنوعی)'), w: 1500, h: 1436, fit: 'cover' },
+    { src: '/work-media/images/pe-aerial.webp', alt: t('Aerial view of the faculty (concept visual)', 'نمای هوایی دانشکده (تصویر مفهومی)'), w: 1500, h: 1436, fit: 'cover' },
     { src: '/work-media/images/pe-campus-3d.webp', alt: t('Campus model, 3D view', 'مدل مجموعه، نمای سه‌بعدی'), w: 2000, h: 1369, fit: 'cover' },
     { src: '/work-media/images/pe-south-elevation.webp', alt: t('South elevation', 'نمای جنوبی'), w: 2400, h: 489, fit: 'contain' },
     { src: '/work-media/images/pe-entry-section.webp', alt: t('Entrance section', 'برش ورودی'), w: 2400, h: 595, fit: 'contain' },

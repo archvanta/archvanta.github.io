@@ -361,7 +361,7 @@ export function ProjectMorphCard({ item }: { item: Featured }) {
   const sceneAlt = scenes[current] ? pick(scenes[current].alt, locale) : '';
 
   const aiNote = (sc: Featured['scenes'][number]): ReactNode =>
-    /AI-generated/i.test(sc.alt.en) ? <span className="pmc-ai" data-testid="morph-ai">{pick(copyFor.ai, locale)}</span> : null;
+    /concept visual/i.test(sc.alt.en) ? <span className="pmc-ai" data-testid="morph-ai">{pick(copyFor.ai, locale)}</span> : null;
   const media = (j: number, sc: Featured['scenes'][number]): ReactNode =>
     failed.has(j) ? (
       <span className="pmc-failed">{pick(copyFor.failed, locale)}</span>
