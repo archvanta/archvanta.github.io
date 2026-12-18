@@ -47,7 +47,7 @@ const copyFor = {
   show: { en: 'Show picture', fa: 'نمایش تصویر' },
   of: { en: 'of', fa: 'از' },
   failed: { en: 'This picture did not load.', fa: 'این تصویر بارگذاری نشد.' },
-  ai: { en: 'AI concept image', fa: 'تصویر مفهومی هوش مصنوعی' },
+  ai: { en: 'Concept image', fa: 'تصویر مفهومی' },
 };
 
 export function ProjectMorphCard({ item }: { item: Featured }) {

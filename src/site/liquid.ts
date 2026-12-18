@@ -58,7 +58,7 @@ function ensureLayers() {
   const amb = document.createElement('div');
   amb.className = 'lg-ambient';
   amb.setAttribute('aria-hidden', 'true');
-  amb.innerHTML = '<i class="lg-orb lg-orb--a"></i><i class="lg-orb lg-orb--b"></i><i class="lg-orb lg-orb--c"></i><i class="lg-grain"></i>';
+  amb.innerHTML = '<i class="lg-photo"></i><i class="lg-orb lg-orb--a"></i><i class="lg-orb lg-orb--b"></i><i class="lg-orb lg-orb--c"></i><i class="lg-grain"></i>';
   const bar = document.createElement('div');
   bar.className = 'lg-progress';
   bar.setAttribute('aria-hidden', 'true');

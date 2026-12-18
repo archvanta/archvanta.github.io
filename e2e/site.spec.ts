@@ -213,7 +213,7 @@ test("physical education faculty: Work card, labelled AI cover, drawings without
   await page.goto("/work/");
   const card = page.getByTestId("work-card").filter({ hasText: "Faculty of Physical Education" });
   await expect(card).toHaveCount(1);
-  await expect(card.getByTestId("ai-cover")).toHaveText("AI concept image");
+  await expect(card.getByTestId("ai-cover")).toHaveText("Concept image");
   await card.click();
   await expect(page).toHaveURL(/\/work\/physical-education-faculty\/$/);
   await expect(page.locator("main h1")).toHaveText("Faculty of Physical Education");
@@ -274,7 +274,7 @@ test("physical education faculty reads in Persian", async ({ page }) => {
   await page.addInitScript(() => { localStorage.setItem("archvanta:unified-preferences:v1", "1"); localStorage.setItem("signal-ai:locale", "fa"); });
   await page.goto("/work/physical-education-faculty/");
   await expect(page.locator("main h1")).toHaveText("دانشکده تربیت بدنی");
-  await expect(page.getByTestId("ai-cover")).toHaveText("تصویر مفهومی هوش مصنوعی");
+  await expect(page.getByTestId("ai-cover")).toHaveText("تصویر مفهومی");
 });
 
 test("plan viewer zooms, fits, switches sheets and keeps the sheet in the URL", async ({ page }) => {
@@ -327,7 +327,7 @@ test("Persian layout is right-to-left with Persian copy and fonts", async ({ pag
   await page.locator(".sx-header .sx-lang").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page).toHaveURL(/\/work\/the-last-shadow-of-time\/$/);
-  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Manrope");
+  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Inter");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   expect(await page.evaluate(() => localStorage.getItem("signal-ai:locale"))).toBe("en");
@@ -491,9 +491,9 @@ test("home page leads with one headline, the four data hall views and the three 
   const accent = h1.locator(".sx-serif");
   await expect(accent).toHaveText("intent.");
   expect(await accent.evaluate((el) => [getComputedStyle(el).fontStyle, getComputedStyle(el).fontFamily])).toEqual(["italic", expect.stringContaining("Instrument Serif")]);
-  expect(await page.locator(".sx-brand .sx-wordmark").first().evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Geist");
+  expect(await page.locator(".sx-brand .sx-wordmark").first().evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Inter");
   const hero = page.getByTestId("hero-hall");
-  await expect(hero.getByText("AI-generated concept views")).toBeVisible();
+  await expect(hero.getByText("Concept views")).toBeVisible();
   await expect(hero.getByText("01 / 04", { exact: true })).toBeVisible();
   await expect(hero.locator(".sx-hero-hall-thumbs button")).toHaveCount(4);
   await hero.getByRole("button", { name: "Next view" }).click();

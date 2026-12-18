@@ -15,7 +15,7 @@ export function useSmoothScroll() {
     let dispose: (() => void) | undefined;
     void import('@studio-freight/lenis').then(({ default: Lenis }) => {
       if (!alive) return;
-      const lenis = new Lenis({ smoothWheel: true, syncTouch: false });
+      const lenis = new Lenis({ smoothWheel: true, syncTouch: false, lerp: 0.075, wheelMultiplier: 0.9 });
       active = lenis;
       let frame = 0;
       const tick = (time: number) => {

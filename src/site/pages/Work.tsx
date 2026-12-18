@@ -15,7 +15,7 @@ import { responsive, SIZES } from '../responsive';
 
 const DC = 'Data Center Design';
 /** A cover made with an image generator is labelled where it is shown, never passed off as a photograph. */
-const AI_COVER = { en: 'AI concept image', fa: 'تصویر مفهومی هوش مصنوعی' };
+const AI_COVER = { en: 'Concept image', fa: 'تصویر مفهومی' };
 const aiCover = (x: PortfolioProject) => /AI-generated/i.test(x.cover?.label ?? '');
 
 function WorkCard({ x, n }: { x: PortfolioProject; n?: number }) {
