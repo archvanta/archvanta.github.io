@@ -69,6 +69,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
         <a href={item.href} aria-current={active === item.key ? 'page' : undefined}>
           {numbered && <span>{String(i + 1).padStart(2, '0')}</span>}
           {pick(n[item.key], locale)}
+          {item.key === 'frontier' && <span className="sx-nav-live" aria-hidden="true" />}
         </a>
       </li>
     ));

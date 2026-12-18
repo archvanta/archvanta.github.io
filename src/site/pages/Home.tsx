@@ -5,9 +5,9 @@ import { brandHref } from '../../lib/unifiedRouter';
 import { copy, person, pick, practice, projects, sheets, ventures } from '../content';
 import { Discipline, I } from '../icons';
 import { featured } from '../featured';
+import { FrontierNews } from '../FrontierNews';
 import { ProjectMorphCard } from '../ProjectMorphCard';
 import { HeroHall } from '../DataHallGallery';
-import { ArchitectureFilm } from '../ArchitectureFilm';
 import { hallCopy, HALL_QUERY } from '../dataHall';
 import { Arrow, ContactCta, SecHead, useScrollReveal } from '../shared';
 import { joinList } from '../../lib/faText';
@@ -363,10 +363,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <FrontierNews />
       <FeaturedProject />
-      <ArchitectureFilm>
-        <SelectedWork />
-      </ArchitectureFilm>
+      <SelectedWork />
       <DrawingPreview />
       <AboutTeaser />
       <SiteMap />
