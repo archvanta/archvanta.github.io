@@ -19,7 +19,7 @@ export function Mark({ className = 'sx-mark', title }: { className?: string; tit
       <rect x="2.2" y="2.2" width="43.6" height="43.6" />
       <path d="M8 39 L18 11 L28 39 L38 11" />
       <path d="M12.3 29 H23.7" />
-      <circle cx="38" cy="11" r="2.2" fill="var(--sx-accent, #ff6a3d)" stroke="none" />
+      <circle cx="38" cy="11" r="2.2" fill="var(--sx-accent, #4d8dff)" stroke="none" />
     </svg>
   );
 }

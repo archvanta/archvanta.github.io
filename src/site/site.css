@@ -1,6 +1,6 @@
 /*
  * ARCHVANTA site layer — "drawing board" system.
- * White and graphite grounds, hairline drafting grid, title-block metadata, one survey-orange accent.
+ * White and graphite grounds, hairline drafting grid, title-block metadata, one blue accent.
  * Everything here is scoped to .sx-* classes so the FRONTIER editorial styles stay untouched.
  */
 @import '@fontsource-variable/geist/wght.css';
@@ -22,38 +22,41 @@
   --sx-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sx-section: clamp(56px, 9vw, 136px);
 
-  /* graphite (default) */
-  --sx-bg: #101110;
-  --sx-bg-2: #171816;
-  --sx-surface: #1c1d1b;
-  --sx-ink: #f7f4ed;
-  --sx-ink-2: #c1beb6;
-  --sx-muted: #9c998f;
-  --sx-line: #2c2d29;
-  --sx-line-2: #41423d;
-  --sx-grid: rgb(247 244 237 / 0.045);
-  --sx-accent: #ff7438;
-  --sx-accent-ink: #ff935f;
-  --sx-on-accent: #1a0a02;
-  --sx-sheet: #f7f4ed;
+  /* graphite (default): near-black with a cool grey-white tint (owner's choice, 2026-12-18) */
+  --sx-bg: #0d0e11;
+  --sx-bg-2: #14161a;
+  --sx-surface: #181a1f;
+  --sx-ink: #f3f5f8;
+  --sx-ink-2: #c3c8d0;
+  --sx-muted: #9aa0aa;
+  --sx-line: #25282e;
+  --sx-line-2: #383c44;
+  --sx-grid: rgb(236 240 247 / 0.045);
+  --sx-accent: #4d8dff;
+  --sx-accent-ink: #8fb8ff;
+  --sx-on-accent: #050c1c;
+  --sx-sheet: #f3f5f8;
   --sx-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.7);
+  /* a faint white sheen from the top of the page, so black reads as soft graphite rather than flat */
+  --sx-sheen: radial-gradient(1400px 720px at 50% -12%, rgb(220 228 240 / 0.07), transparent 70%);
 }
 :root[data-theme='light'] {
-  /* white (owner's choice, 2026-12-15): pure white ground, neutral greys, no cream */
+  /* white (owner's choice, 2026-12-15): pure white ground, cool neutral greys, no cream */
   --sx-bg: #ffffff;
-  --sx-bg-2: #f5f5f4;
+  --sx-bg-2: #f5f6f8;
   --sx-surface: #ffffff;
-  --sx-ink: #111111;
-  --sx-ink-2: #545454;
-  --sx-muted: #6b6b6b;
-  --sx-line: #ebebeb;
-  --sx-line-2: #d4d4d4;
-  --sx-grid: rgb(17 17 17 / 0.045);
-  --sx-accent: #f45b16;
-  --sx-accent-ink: #b23a00;
+  --sx-ink: #0f1115;
+  --sx-ink-2: #50555e;
+  --sx-muted: #676d77;
+  --sx-line: #e8eaee;
+  --sx-line-2: #d2d6dd;
+  --sx-grid: rgb(15 17 21 / 0.045);
+  --sx-accent: #2563eb;
+  --sx-accent-ink: #1d4ed8;
   --sx-on-accent: #ffffff;
   --sx-sheet: #ffffff;
-  --sx-shadow: 0 30px 70px -45px rgb(0 0 0 / 0.28);
+  --sx-shadow: 0 30px 70px -45px rgb(10 20 40 / 0.28);
+  --sx-sheen: none;
 }
 
 /* Brand routes take over the page ground; FRONTIER routes keep their own. */
@@ -64,7 +67,7 @@ html[data-site='brand'] {
 }
 html[data-site='brand'] { --font-display: var(--sx-font); }
 html[data-site='brand'][lang='fa'] { --font-display: var(--sx-fa); }
-html[data-site='brand'] body { background: var(--sx-bg); font-family: var(--sx-font); }
+html[data-site='brand'] body { background: var(--sx-sheen) no-repeat, var(--sx-bg); font-family: var(--sx-font); }
 html[data-site='brand'][lang='fa'] body { font-family: var(--sx-fa); }
 html[data-site='brand'] body::after,
 html[data-site='brand'] body::before { display: none; }
@@ -579,11 +582,11 @@ html[lang='fa'] .sx-story .sx-lede { line-height: 1.5; letter-spacing: 0; font-s
 .sx-gallery button:hover img { transform: scale(1.03); }
 .sx-gallery figcaption { display: flex; gap: 10px; justify-content: space-between; font-size: 13px; color: var(--sx-muted); }
 @media (max-width: 760px) { .sx-proj-grid { grid-template-columns: 1fr; } .sx-facts { position: static; } .sx-gallery figure, .sx-gallery figure.is-third { grid-column: span 6; } }
-.sx-lightbox { inline-size: 100vw; block-size: 100dvh; max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0; background: rgb(8 8 7 / 0.96); color: #f3efe6; }
+.sx-lightbox { inline-size: 100vw; block-size: 100dvh; max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0; background: rgb(7 8 11 / 0.96); color: #eef1f5; }
 .sx-lightbox::backdrop { background: rgb(0 0 0 / 0.6); }
 .sx-lightbox-in { display: grid; grid-template-rows: auto 1fr auto; block-size: 100%; }
 .sx-lightbox-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--sx-gutter); gap: 12px; }
-.sx-lightbox-bar .sx-icon-btn { color: #f3efe6; border-color: rgb(255 255 255 / 0.2); }
+.sx-lightbox-bar .sx-icon-btn { color: #eef1f5; border-color: rgb(255 255 255 / 0.2); }
 .sx-lightbox figure { margin: 0; display: grid; place-items: center; min-block-size: 0; padding: 0 var(--sx-gutter); }
 .sx-lightbox img { max-inline-size: 100%; max-block-size: 78dvh; object-fit: contain; }
 .sx-lightbox img { cursor: zoom-in; }
@@ -602,7 +605,7 @@ html[lang='fa'] .sx-story .sx-lede { line-height: 1.5; letter-spacing: 0; font-s
   .sx-gallery figure, .sx-story-part, .sx-facts > div { break-inside: avoid; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
 }
-.sx-lightbox figcaption { padding: 14px var(--sx-gutter) 22px; text-align: center; color: rgb(243 239 230 / 0.7); font-size: 14px; }
+.sx-lightbox figcaption { padding: 14px var(--sx-gutter) 22px; text-align: center; color: rgb(238 241 245 / 0.7); font-size: 14px; }
 .sx-next { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding-block: 48px; border-block-start: 1px solid var(--sx-line-2); color: var(--sx-ink); text-decoration: none; }
 .sx-next h2 { font-size: clamp(40px, 7vw, 112px); letter-spacing: -0.055em; transition: color 0.3s; }
 .sx-next:hover h2 { color: var(--sx-accent-ink); }

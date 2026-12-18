@@ -6,9 +6,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
-const INK = '#f1eee7';
-const PAPER = '#0f0f0e';
-const ACCENT = '#ff6a3d';
+const INK = '#f3f5f8';
+const PAPER = '#0d0e11';
+const ACCENT = '#4d8dff';
 
 const mark = (stroke, dot = ACCENT, bg) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">${
   bg ? `<rect width="48" height="48" rx="9" fill="${bg}"/>` : ''
@@ -33,9 +33,9 @@ const wordmark = (stroke) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-
   .join('')}</svg>`;
 
 writeFileSync('public/archvanta-icon.svg', icon);
-writeFileSync('public/brand-mark.svg', mark('#141412', '#e4572e'));
+writeFileSync('public/brand-mark.svg', mark('#0f1115', '#2563eb'));
 writeFileSync('public/brand-mark-dark.svg', mark(INK));
-writeFileSync('public/brand-wordmark.svg', wordmark('#141412'));
+writeFileSync('public/brand-wordmark.svg', wordmark('#0f1115'));
 writeFileSync('public/brand-wordmark-dark.svg', wordmark(INK));
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? '/opt/pw-browsers/chromium' });
@@ -60,13 +60,13 @@ const card = `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:G;src:url(/geist.woff2)}@font-face{font-family:M;src:url(/mono.woff2)}@font-face{font-family:S;font-style:italic;src:url(/serif.woff2)}
 html,body{margin:0}
 </style>
-<div style="width:1200px;height:630px;box-sizing:border-box;background:#0f0f0e;color:#f1eee7;position:relative;overflow:hidden;font-family:G,system-ui,sans-serif">
-  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(241,238,231,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(241,238,231,.06) 1px,transparent 1px);background-size:40px 40px"></div>
+<div style="width:1200px;height:630px;box-sizing:border-box;background:#0d0e11;color:#f3f5f8;position:relative;overflow:hidden;font-family:G,system-ui,sans-serif">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(243,245,248,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(243,245,248,.06) 1px,transparent 1px);background-size:40px 40px"></div>
   <div style="position:absolute;right:0;top:0;width:600px;height:630px;overflow:hidden"><img src="/hero.webp" style="width:100%;height:100%;object-fit:cover;object-position:60% 70%;transform:scale(1.22);transform-origin:60% 80%"/></div>
-  <div style="position:absolute;right:0;top:0;width:600px;height:630px;background:linear-gradient(90deg,#0f0f0e 0%,rgba(15,15,14,.55) 30%,rgba(15,15,14,0) 70%)"></div>
+  <div style="position:absolute;right:0;top:0;width:600px;height:630px;background:linear-gradient(90deg,#0d0e11 0%,rgba(13,14,17,.55) 30%,rgba(13,14,17,0) 70%)"></div>
   <div style="position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:18px">${mark(INK).replace('width="48" height="48"', 'width="44" height="44"')}${wordmark(INK).replace('width="356" height="32"', 'width="214" height="19"')}</div>
-  <div style="position:absolute;left:64px;top:196px;font-size:80px;line-height:1.02;letter-spacing:-3.5px;font-weight:500">Architecture,<br/><span style="font-family:S,serif;font-style:italic;font-weight:400;letter-spacing:-1px;color:#ff6a3d">drawn</span> with intent.</div>
-  <div style="position:absolute;left:64px;width:520px;bottom:48px;border-top:1px solid rgba(241,238,231,.22);padding-top:18px;font-family:M,monospace;font-size:13px;line-height:1.9;letter-spacing:1.6px;color:rgba(241,238,231,.75)"><div>MOHAMMADAMIN SADEGHI · ARCHITECTURAL DESIGNER</div><div style="color:#ff6a3d">ARCHVANTA.GITHUB.IO</div></div>
+  <div style="position:absolute;left:64px;top:196px;font-size:80px;line-height:1.02;letter-spacing:-3.5px;font-weight:500">Architecture,<br/><span style="font-family:S,serif;font-style:italic;font-weight:400;letter-spacing:-1px;color:${ACCENT}">drawn</span> with intent.</div>
+  <div style="position:absolute;left:64px;width:520px;bottom:48px;border-top:1px solid rgba(243,245,248,.22);padding-top:18px;font-family:M,monospace;font-size:13px;line-height:1.9;letter-spacing:1.6px;color:rgba(243,245,248,.75)"><div>MOHAMMADAMIN SADEGHI · ARCHITECTURAL DESIGNER</div><div style="color:${ACCENT}">ARCHVANTA.GITHUB.IO</div></div>
 </div>`;
 await page.route('http://card.local/**', (route) => {
   const path = new URL(route.request().url()).pathname;

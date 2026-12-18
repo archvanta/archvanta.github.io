@@ -6,7 +6,7 @@ export type Theme = 'dark' | 'light';
 const STORAGE_KEY = 'signal-ai:theme';
 const THEME_COLOR: Record<Theme, string> = { dark: '#000000', light: '#ffffff' };
 /** ARCHVANTA portfolio routes paint warm paper / graphite instead of FRONTIER's black and white. */
-const BRAND_THEME_COLOR: Record<Theme, string> = { dark: '#101110', light: '#ffffff' };
+const BRAND_THEME_COLOR: Record<Theme, string> = { dark: '#0d0e11', light: '#ffffff' };
 
 /** Keeps the browser chrome colour in step with the theme and with which site (portfolio or FRONTIER) is showing. */
 export function syncThemeColor(theme: Theme = currentTheme()): void {
