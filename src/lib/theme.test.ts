@@ -31,7 +31,7 @@ describe('theme', () => {
     setTheme('light');
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#ffffff');
     setTheme('dark');
-    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#101110');
+    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#0d0e11');
     delete document.documentElement.dataset.site;
   });
 

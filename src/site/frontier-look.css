@@ -12,24 +12,24 @@
   --fx-radius: 24px;
   --fx-radius-sm: 16px;
   --fx-pad: clamp(18px, 1.2rem + 1.4vw, 36px);
-  --fx-card: #151614;
-  --fx-card-2: #1b1c1a;
+  --fx-card: #131519;
+  --fx-card-2: #1a1d22;
   --fx-rim: rgb(255 255 255 / 0.09);
   --fx-rim-2: rgb(255 255 255 / 0.16);
-  --fx-track: #0b0b0b;
+  --fx-track: #08090b;
   --fx-shadow: 0 30px 60px -34px rgb(0 0 0 / 0.9);
-  --fx-glow: rgb(255 116 56 / 0.45);
-  --fx-wash: radial-gradient(120% 90% at 100% 0%, rgb(255 116 56 / 0.07), transparent 55%);
+  --fx-glow: rgb(77 141 255 / 0.45);
+  --fx-wash: radial-gradient(120% 90% at 100% 0%, rgb(77 141 255 / 0.07), transparent 55%);
 }
 :root[data-theme='light'] {
   --fx-card: #ffffff;
-  --fx-card-2: #f7f7f6;
+  --fx-card-2: #f6f7f9;
   --fx-rim: rgb(10 10 20 / 0.1);
   --fx-rim-2: rgb(10 10 20 / 0.18);
-  --fx-track: #f1f1f0;
-  --fx-shadow: 0 26px 50px -36px rgb(20 20 30 / 0.35);
-  --fx-glow: rgb(244 91 22 / 0.3);
-  --fx-wash: radial-gradient(120% 90% at 100% 0%, rgb(244 91 22 / 0.05), transparent 55%);
+  --fx-track: #f1f2f4;
+  --fx-shadow: 0 26px 50px -36px rgb(10 20 40 / 0.35);
+  --fx-glow: rgb(37 99 235 / 0.3);
+  --fx-wash: radial-gradient(120% 90% at 100% 0%, rgb(37 99 235 / 0.05), transparent 55%);
 }
 
 /* A framed panel: the building block FRONTIER uses for its hero, picks and masthead. */

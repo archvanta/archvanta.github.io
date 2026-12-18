@@ -16,7 +16,7 @@ export interface PageMeta {
   jsonLd: object[];
 }
 
-const DEFAULT_IMAGE = `${SITE_ORIGIN}/social-preview.png?v=4`;
+const DEFAULT_IMAGE = `${SITE_ORIGIN}/social-preview.png?v=5`;
 const SITE: L = { en: 'ARCHVANTA', fa: 'ARCHVANTA' };
 
 const DESCRIPTION: L = {
