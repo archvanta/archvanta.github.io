@@ -8,7 +8,7 @@ import { UserMenu } from '../components/account/UserMenu';
 import { copy, person, pick } from './content';
 import { I } from './icons';
 import { Mark, Wordmark } from './Logo';
-import { PrivateMenuRow, PrivateSignIn } from './PrivateAccess';
+import { PrivateMenuRow, PrivateSignIn, loadPrivate } from './PrivateAccess';
 import { MobileTabBar, SearchOverlay, openSearch, type TabKey } from './GlassChrome';
 
 const MENU_EVENT = 'lg:menu';
@@ -85,6 +85,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
     const d = dialog.current;
     if (!d) return;
     if (open && !d.open) {
+      loadPrivate();
       returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : opener.current;
       d.showModal();
     }

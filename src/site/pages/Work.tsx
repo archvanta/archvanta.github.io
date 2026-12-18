@@ -106,7 +106,7 @@ export function WorkPage({ params }: { params?: URLSearchParams }) {
                 <DataHallGallery />
               </>
             )}
-            <div className="sx-cards">
+            <div className="sx-cards lg-bento">
               {shown.map((x) => <WorkCard key={x.slug} x={x} />)}
             </div>
           </>
@@ -117,14 +117,14 @@ export function WorkPage({ params }: { params?: URLSearchParams }) {
                 <SecHead id="sx-work-dc" label={w.dcLabel} title={w.dcTitle} />
                 <p className="sx-work-note sx-reveal"><I name="lock" /> {pick(w.dcNote, locale)}</p>
                 <DataHallGallery />
-                <div className="sx-cards">
+                <div className="sx-cards lg-bento">
                   {dc.map((x, k) => <WorkCard key={x.slug} x={x} n={k + 1} />)}
                 </div>
               </div>
             )}
             <div className="sx-work-group">
               <SecHead id="sx-work-other" label={w.otherLabel} title={w.otherTitle} />
-              <div className="sx-cards">
+              <div className="sx-cards lg-bento">
                 {rest.map((x) => <WorkCard key={x.slug} x={x} />)}
                 <PendingCard />
               </div>

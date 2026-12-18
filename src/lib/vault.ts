@@ -25,7 +25,8 @@ export type Vault = {
   /** Projects that have private material. Only the slugs; their content is in `data`. */
   slugs: string[];
   users: Record<string, VaultUser>;
-  data: Box;
+  /** Null in the committed placeholder, before anything is sealed. */
+  data: Box | null;
 };
 
 export type PrivateImage = { file: string; type: string; alt: { en: string; fa: string } };
@@ -86,6 +87,7 @@ export async function unlock(vault: Vault, username: string, password: string): 
 }
 
 export async function readPayload(vault: Vault, raw: Uint8Array<ArrayBuffer>): Promise<VaultPayload> {
+  if (!vault.data) throw new Error('empty vault');
   const key = await contentKey(raw);
   const plain = await subtle().decrypt({ name: 'AES-GCM', iv: fromB64(vault.data.iv) }, key, fromB64(vault.data.ct));
   return JSON.parse(dec.decode(plain)) as VaultPayload;

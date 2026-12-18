@@ -70,7 +70,8 @@ async function load() {
     const res = await fetch(VAULT_PATH, { cache: 'no-cache' });
     if (!res.ok || !(res.headers.get('content-type') ?? '').includes('json')) throw new Error(String(res.status));
     vault = (await res.json()) as Vault;
-    if (vault.v !== 1) throw new Error('version');
+    // The committed placeholder vault has no people and no projects: nothing to offer.
+    if (vault.v !== 1 || !vault.slugs?.length || !Object.keys(vault.users ?? {}).length || !vault.data) throw new Error('empty');
   } catch {
     set({ status: 'none' });
     return;
@@ -88,11 +89,14 @@ async function load() {
   set({ status: 'locked', vault });
 }
 
-export function usePrivate(): State {
+export const loadPrivate = () => void load();
+
+/** `lazy`: read the state without fetching the vault (the menu fetches it when it opens). */
+export function usePrivate(lazy = false): State {
   const s = useSyncExternalStore(subscribe, () => state, () => serverState);
   useEffect(() => {
-    void load();
-  }, []);
+    if (!lazy) void load();
+  }, [lazy]);
   return s;
 }
 
@@ -318,7 +322,7 @@ export function PrivateProjectSection({ slug, fallback }: { slug: string; fallba
 /** A settings row for the menu; shown only once a vault exists. */
 export function PrivateMenuRow({ className }: { className: string }) {
   const { locale } = useI18n();
-  const s = usePrivate();
+  const s = usePrivate(true);
   if (s.status !== 'locked' && s.status !== 'open') return null;
   return (
     <button type="button" className={className} onClick={openPrivateSignIn}>

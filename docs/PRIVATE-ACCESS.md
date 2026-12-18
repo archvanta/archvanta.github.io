@@ -24,6 +24,9 @@ Limits to know:
 - The vault can be attacked offline by guessing passwords, so the script requires at least 12 characters.
   Use long, random passwords (a password manager can make them).
 
+The repository holds an empty placeholder `public/private/vault.json` (no people, no projects), so the site
+never requests a missing file. Until you seal real material, the client projects show their usual withheld note.
+
 ## Steps
 
 1. Run `npm run private:seal` once. It creates `private/` with an example.
