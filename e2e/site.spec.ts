@@ -442,6 +442,28 @@ test("global search covers portfolio and FRONTIER articles", async ({ page }) =>
   await expect(page).toHaveURL(/\/frontier\/#\/story\//);
 });
 
+test("search opens from the keyboard and understands both languages", async ({ page }) => {
+  await page.goto("/");
+  // The shortcut works once the page's script has started, so keep pressing until it does.
+  await expect(async () => {
+    await page.keyboard.press("/");
+    await expect(page).toHaveURL(/\/search\/$/, { timeout: 500 });
+  }).toPass();
+  await expect(page.locator("#global-query")).toBeFocused();
+  await page.keyboard.type("تربیت بدنی");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".av-search-results").first()).toContainText("Faculty of Physical Education");
+  await page.goto("/fa/work/");
+  await expect(async () => {
+    await page.keyboard.press("Control+k");
+    await expect(page).toHaveURL(/\/fa\/search\/$/, { timeout: 500 });
+  }).toPass();
+  await page.goto("/fa/search/?q=" + encodeURIComponent("دیتا سنتر"));
+  await expect(page.locator(".av-search-results").first()).toContainText("دیتاسنتر ماژولار");
+  const hrefs = await page.locator(".av-search-results a").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
+  expect(hrefs.join(" ")).not.toMatch(/\/work\/(threshold|coordination|infrastructure)\//);
+});
+
 test("old in-site FRONTIER addresses hand over to the standalone FRONTIER", async ({ page }) => {
   for (const [from, to] of [
     ["/#/frontier/", "/frontier/"],

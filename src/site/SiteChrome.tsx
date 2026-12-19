@@ -3,7 +3,7 @@ import { useI18n } from '../lib/i18n';
 import { useTheme } from '../lib/theme';
 import { brandHref, type AppRoute } from '../lib/unifiedRouter';
 import { pathFor } from '../lib/paths';
-import { useRoute } from '../lib/router';
+import { go, useRoute } from '../lib/router';
 import { UserMenu } from '../components/account/UserMenu';
 import { copy, person, pick } from './content';
 import { I } from './icons';
@@ -53,6 +53,24 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   const n = copy.nav;
 
   useEffect(() => setOpen(false), [route]);
+  // Keyboard way into search, with nothing new on screen: "/" or Ctrl/⌘+K from any page.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      const typing = !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+      const slash = e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !typing;
+      const cmdK = (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k';
+      if (!slash && !cmdK) return;
+      e.preventDefault();
+      const field = document.getElementById('global-query') as HTMLInputElement | null;
+      if (field) {
+        field.focus();
+        field.select();
+      } else go(brandHref('/search'));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   useEffect(() => {
     const d = dialog.current;
     if (!d) return;
@@ -76,7 +94,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
 
   const tools = (
     <>
-      <a className="sx-icon-btn sx-hide-sm" href={brandHref('/search')} aria-label={pick(n.search, locale)} title={pick(n.search, locale)}>
+      <a className="sx-icon-btn sx-hide-sm" href={brandHref('/search')} aria-label={pick(n.search, locale)} title={`${pick(n.search, locale)} (/)`} aria-keyshortcuts="/ Control+K Meta+K">
         <I name="search" />
       </a>
       {/* A real link to the same page in the other language, so both versions can be found and shared. */}

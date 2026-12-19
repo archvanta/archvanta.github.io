@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useI18n } from "../../lib/i18n";
 import { useData } from "../../lib/dataContext";
 import { useAsync } from "../../lib/hooks";
@@ -14,6 +14,11 @@ export function GlobalSearchPage({ params }: { params: URLSearchParams }) {
   const q = params.get("q") || "";
   const [input, setInput] = useState(q);
   useEffect(() => setInput(q), [q]);
+  const field = useRef<HTMLInputElement>(null);
+  // Opened from the header icon or the keyboard: put the cursor in the box straight away.
+  useEffect(() => {
+    if (!q) field.current?.focus();
+  }, [q]);
   const data = useData();
   const news = useAsync(
     () => (q.trim() ? data.searchIndex() : Promise.resolve(null)),
@@ -43,8 +48,11 @@ export function GlobalSearchPage({ params }: { params: URLSearchParams }) {
           <label htmlFor="global-query">{m.search}</label>
           <div>
             <input
+              ref={field}
               id="global-query"
               type="search"
+              enterKeyHint="search"
+              autoComplete="off"
               value={input}
               onChange={(e) => setInput(e.target.value)}
             />
@@ -67,7 +75,7 @@ export function GlobalSearchPage({ params }: { params: URLSearchParams }) {
             </h2>
             <ul>
               {matches.map((x) => (
-                <li key={x.href}>
+                <li key={x.href + x.title}>
                   <small>{type.toUpperCase()}</small>
                   <h3>
                     <a href={x.href}>{x.title}</a>
