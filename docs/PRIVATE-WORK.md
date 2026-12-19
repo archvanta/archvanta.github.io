@@ -28,6 +28,13 @@ Creating an account needs the Supabase service role, so it runs in the Edge Func
 `supabase/functions/private-users` (deployed with JWT verification). It refuses anyone whose own
 session is not an admin. The service role key exists only inside Supabase.
 
+## Live project (set up 2026-12-19)
+
+Supabase project `pgoaqljkoghziprxmmiy`: both migrations applied, Edge Function `private-users`
+deployed, admin account username `amin`. End-to-end checked against the live project: admin and
+viewer sign-in, wrong password refused, signed-out and not-invited users see nothing, viewers cannot
+write or create accounts, public bucket URL refused, removed viewer can no longer sign in.
+
 ## Owner workflow (no dashboard needed)
 
 1. Open `/private/`, sign in with the admin account, open **Manage**.

@@ -7,6 +7,7 @@
 import { PGlite } from '@electric-sql/pglite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import migration from '../../../supabase/migrations/20261219000000_private_work.sql?raw';
+import revokeAnon from '../../../supabase/migrations/20261219000100_private_work_anon_revoke.sql?raw';
 
 const SUPABASE_STUB = `
   create role anon nologin;
@@ -48,6 +49,7 @@ describe('private work: only invited viewers', () => {
     db = new PGlite();
     await db.exec(SUPABASE_STUB);
     await db.exec(migration);
+    await db.exec(revokeAnon);
     await db.exec(`
       insert into auth.users (id, email) values ('${VIEWER}', 'v@users.archvanta.invalid'), ('${STRANGER}', 's@users.archvanta.invalid'), ('${ADMIN}', 'amin@users.archvanta.invalid');
       insert into archvanta_private.admins (user_id) values ('${ADMIN}');
@@ -81,8 +83,7 @@ describe('private work: only invited viewers', () => {
   it('gives signed-out visitors no access at all', async () => {
     expect((await as(null, 'select slug from public.private_projects')).rows).toEqual([]);
     expect((await as(null, `insert into public.private_projects (slug, title) values ('x-y', '{}') returning slug`).catch((e: Error) => e.message))).toMatch(/row-level security/);
-    const anon = await as(null, 'select public.private_access() as a').then((r) => r.rows[0]?.a, (e: Error) => e.message);
-    expect(anon).toMatch(/^none$|permission denied/);
+    await expect(as(null, 'select public.private_access()')).rejects.toThrow(/permission denied/);
     expect((await as(null, 'select name from storage.objects')).rows).toEqual([]);
   });
 
@@ -98,7 +99,7 @@ describe('private work: only invited viewers', () => {
   it('keeps the viewer tools for admins only', async () => {
     for (const sql of ['select * from public.private_viewers()', `select public.private_viewer_add('${STRANGER}')`, `select public.private_viewer_remove('${VIEWER}')`]) {
       await expect(as(VIEWER, sql)).rejects.toThrow(/not allowed/);
-      await expect(as(null, sql)).rejects.toThrow(/not allowed|permission denied/);
+      await expect(as(null, sql)).rejects.toThrow(/permission denied/);
     }
     await expect(as(VIEWER, "insert into storage.objects (bucket_id, name) values ('private-work', 'x/y.webp')")).rejects.toThrow(/row-level security/);
   });
