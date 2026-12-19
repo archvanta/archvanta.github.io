@@ -27,12 +27,14 @@ jobs:
       # The build and the prerender must see the same variables, or the HTML would not match the app.
       - run: npm run build && npm run prerender
         env:
-          # Sign-in stays off until the owner sets these repository *variables*
-          # (Settings > Secrets and variables > Actions > Variables). Only the
-          # public project URL and publishable key belong here, never a secret key.
+          # Supabase project for the invite-only /private/ area (docs/PRIVATE-WORK.md).
+          # Both values are public by design (they ship in the browser bundle); the
+          # repository *variables* of the same name override them. Never put a secret
+          # or service_role key here: the build refuses one.
+          # The older FRONTIER-style accounts stay off unless ACCOUNTS_ENABLED is true.
           VITE_ACCOUNTS_ENABLED: ${{ vars.ACCOUNTS_ENABLED || 'false' }}
-          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://pgoaqljkoghziprxmmiy.supabase.co' }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_aOv4o4CyW96WkdGyVqWt6w_xvOONYD3' }}
       - run: node scripts/check-bundle-keys.mjs dist
       - run: npm run check:media -- dist
       - run: node scripts/check-confidential.mjs public src dist

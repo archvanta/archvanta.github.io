@@ -3,6 +3,7 @@ import type { AppRoute } from '../lib/unifiedRouter';
 import Home from './pages/Home';
 import { DrawingsPage, ProjectPage, WorkPage } from './pages/Work';
 import { AboutPage, ContactPage, FrontierPage, VenturesPage } from './pages/Studio';
+import PrivatePage from './pages/Private';
 import { useI18n } from '../lib/i18n';
 import { brandHref } from '../lib/unifiedRouter';
 import { pick } from './content';
@@ -44,6 +45,9 @@ export default function SitePages({ route }: { route: BrandRoute }) {
       break;
     case 'contact':
       body = <ContactPage />;
+      break;
+    case 'private':
+      body = <PrivatePage />;
       break;
     case 'not-found':
       body = <NotFound />;

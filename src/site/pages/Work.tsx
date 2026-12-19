@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { pc } from '../private/copy';
 import { useI18n } from '../../lib/i18n';
 import { brandHref } from '../../lib/unifiedRouter';
 import { portfolio, tr, type PortfolioImage, type PortfolioProject } from '../../content/portfolio';
@@ -102,6 +103,7 @@ export function WorkPage({ params }: { params?: URLSearchParams }) {
               <>
                 <p className="sx-work-note sx-reveal"><I name="lock" /> {pick(w.dcNote, locale)}</p>
                 <DataHallGallery />
+                <PrivateWorkLink />
               </>
             )}
             <div className="sx-cards">
@@ -118,6 +120,7 @@ export function WorkPage({ params }: { params?: URLSearchParams }) {
                 <div className="sx-cards">
                   {dc.map((x, k) => <WorkCard key={x.slug} x={x} n={k + 1} />)}
                 </div>
+                <PrivateWorkLink />
               </div>
             )}
             <div className="sx-work-group">
@@ -353,5 +356,20 @@ export function DrawingsPage({ params }: { params: URLSearchParams }) {
         />
       </section>
     </>
+  );
+}
+
+/** Invited guests can read the full data-center projects in the private area. */
+function PrivateWorkLink() {
+  const { locale } = useI18n();
+  return (
+    <a className="sx-private-entry sx-reveal" href={brandHref('/private')} data-testid="private-entry">
+      <I name="lock" />
+      <span>
+        <b>{pick(pc.privateLink, locale)}</b>
+        <span>{pick(pc.privateLinkBody, locale)}</span>
+      </span>
+      <Arrow />
+    </a>
   );
 }
