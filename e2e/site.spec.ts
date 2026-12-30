@@ -329,7 +329,7 @@ test("Persian layout is right-to-left with Persian copy and fonts", async ({ pag
   await page.locator(".sx-header .sx-lang").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page).toHaveURL(/\/work\/the-last-shadow-of-time\/$/);
-  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Manrope");
+  expect(await page.locator("main h1").evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Geist");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   expect(await page.evaluate(() => localStorage.getItem("signal-ai:locale"))).toBe("en");

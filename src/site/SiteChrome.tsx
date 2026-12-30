@@ -144,7 +144,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
         </form>}
         <div className="sx-tools">
           {tools}
-          <UserMenu route={route.kind === 'editorial' ? route.route : { name: 'home', page: 1 }} />
+          {!entry && <UserMenu route={route.kind === 'editorial' ? route.route : { name: 'home', page: 1 }} />}
 
           <button
             ref={opener}

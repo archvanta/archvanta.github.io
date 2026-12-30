@@ -70,6 +70,7 @@ html[data-site='brand']:lang(fa) { --sx-font:var(--sx-fa); }
   .av-inner .sx-nav ul:has(li:nth-child(5) [aria-current]) { --av-y:192px; }
   .av-inner .sx-nav ul:has(li:nth-child(6) [aria-current]) { --av-y:240px; }
   .av-inner .sx-nav ul:has(li:nth-child(7) [aria-current]) { --av-y:288px; }
+  .av-inner .sx-nav ul:has(li:nth-child(8) [aria-current]) { --av-y:336px; }
   .av-inner~main,.av-inner~footer { margin-inline-start:var(--av-rail);min-width:0; }
 }
 .av-photo,.av-feature,.av-lead figure { overflow:hidden;position:relative;isolation:isolate; }
@@ -195,6 +196,12 @@ html[data-site='brand']:lang(fa) { --sx-font:var(--sx-fa); }
 html[lang] .av-arrive .sx-menu-btn { display:none; }
 .av-top .sx-drawer .sx-brand,.av-top .sx-header-in>.sx-brand { direction:ltr; }
 .av-top .sx-nav-live { animation:none; }
+@media (min-width:901px) and (max-width:1199px) {
+  .sx-cover { padding-block-start:16px; }
+  .sx-cover .sx-cover-media { align-self:start; }
+  .sx-cover .sx-cover-text { gap:15px;padding-block:8px; }
+  .sx-cover .sx-cover-media .sx-hero-hall { inline-size:min(100%,calc((100svh - 330px) * 4 / 3)); }
+}
 .av .av-caption h2 { line-height:1.45; }
 .av .av-filters.sx-filter { background:transparent;border:0;box-shadow:none; }
 .av .av-filters.sx-filter button[aria-pressed=true] { background:var(--sx-ink);color:var(--sx-bg); }
