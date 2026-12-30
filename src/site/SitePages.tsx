@@ -1,5 +1,6 @@
 import { preloadable } from '../lib/preloadable';
 import type { AppRoute } from '../lib/unifiedRouter';
+import { Entry, Explore, Welcome } from './pages/Explore';
 import Home from './pages/Home';
 import { DrawingsPage, ProjectPage, WorkPage } from './pages/Work';
 import { AboutPage, ContactPage, FrontierPage, VenturesPage } from './pages/Studio';
@@ -19,10 +20,15 @@ export default function SitePages({ route }: { route: BrandRoute }) {
   let body;
   switch (route.page) {
     case 'home':
+      return <Entry />;
+    case 'guest':
+      return <Welcome />;
+    case 'studio':
       body = <Home />;
       break;
     case 'work':
     case 'projects':
+      if (!['data-hall', 'archive'].includes(route.params.get('view') ?? '')) return <Explore />;
       body = <WorkPage params={route.params} />;
       break;
     case 'project':
@@ -47,7 +53,7 @@ export default function SitePages({ route }: { route: BrandRoute }) {
       body = <ContactPage />;
       break;
     case 'private':
-      body = <PrivatePage />;
+      body = <PrivatePage toHome={route.params.get('next') === 'home'} />;
       break;
     case 'not-found':
       body = <NotFound />;

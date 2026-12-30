@@ -26,12 +26,12 @@ describe('theme', () => {
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#000000');
   });
 
-  it('uses paper and graphite chrome colours on the portfolio routes', () => {
+  it('uses white and black chrome colours on the portfolio routes', () => {
     document.documentElement.dataset.site = 'brand';
     setTheme('light');
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#ffffff');
     setTheme('dark');
-    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#0d0e11');
+    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#000000');
     delete document.documentElement.dataset.site;
   });
 

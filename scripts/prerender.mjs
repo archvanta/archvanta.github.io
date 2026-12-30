@@ -119,7 +119,7 @@ const shell = template
 for (const p of pages) {
   const html = shell
     // data-boot: content waiting for a scroll reveal stays visible until the app has hydrated (src/site/site.css).
-    .replace(/<html[^>]*>/, `<html lang="${p.lang}" dir="${p.dir}" data-theme="dark" data-boot="prerendered">`)
+    .replace(/<html[^>]*>/, `<html lang="${p.lang}" dir="${p.dir}" data-theme="dark" data-site="brand" data-boot="prerendered">`)
     .replace(/<title>.*?<\/title>/s, `<title>${esc(p.title)}</title>`)
     .replace('</head>', `    ${p.head.join('\n    ')}\n  </head>`)
     .replace(/<noscript[\s\S]*?<\/noscript\s*>\s*/, '')

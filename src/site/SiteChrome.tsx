@@ -7,12 +7,13 @@ import { pathFor } from '../lib/paths';
 import { go, useRoute } from '../lib/router';
 import { UserMenu } from '../components/account/UserMenu';
 import { copy, person, pick } from './content';
-import { I } from './icons';
+import { I, type IconName } from './icons';
 import { Mark, Wordmark } from './Logo';
 
-type Key = 'work' | 'drawings' | 'about' | 'ventures' | 'frontier' | 'contact';
+type Key = 'home' | 'work' | 'drawings' | 'about' | 'ventures' | 'frontier' | 'contact';
 /** Built at render time, so the links follow the language on screen. */
 const nav = (): { key: Key; href: string }[] => [
+  { key: 'home', href: brandHref('/guest') },
   { key: 'work', href: brandHref('/work') },
   { key: 'drawings', href: brandHref('/drawings') },
   { key: 'about', href: brandHref('/about') },
@@ -24,6 +25,9 @@ const nav = (): { key: Key; href: string }[] => [
 function activeKey(route: AppRoute): Key | null {
   if (route.kind === 'editorial') return 'frontier';
   switch (route.page) {
+    case 'guest':
+    case 'studio':
+      return 'home';
     case 'work':
     case 'project':
       return 'work';
@@ -52,6 +56,10 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   const opener = useRef<HTMLButtonElement>(null);
   const active = activeKey(route);
   const n = copy.nav;
+  const entry = route.kind === 'brand' && route.page === 'home';
+  const searching = route.kind === 'brand' && route.page === 'search';
+  const icons: Record<Key,IconName> = {home:'building',work:'grid',drawings:'layers',about:'user',ventures:'ink',frontier:'news',contact:'mail'};
+  const label = (k: Key) => k === 'home' ? (locale === 'fa' ? 'خانه' : 'Home') : pick(n[k],locale);
 
   useEffect(() => setOpen(false), [route]);
   // Keyboard way into search, with nothing new on screen: "/" or Ctrl/⌘+K from any page.
@@ -82,22 +90,23 @@ export function SiteHeader({ route }: { route: AppRoute }) {
     }
   }, [open]);
 
-  const links = (numbered: boolean) =>
-    (numbered ? nav() : nav().filter((x) => x.key !== 'contact')).map((item, i) => (
-      <li key={item.key}>
+  const links = () => (
+    <>
+      {nav().map(item => <li key={item.key}>
         <a href={item.href} aria-current={active === item.key ? 'page' : undefined}>
-          {numbered && <span>{String(i + 1).padStart(2, '0')}</span>}
-          {pick(n[item.key], locale)}
+          <I name={icons[item.key]} size={18} />{label(item.key)}
           {item.key === 'frontier' && <span className="sx-nav-live" aria-hidden="true" />}
         </a>
-      </li>
-    ));
-
+      </li>)}
+      <li><a href={brandHref('/private')} aria-current={route.kind === 'brand' && route.page === 'private' ? 'page' : undefined}>
+        <I name="lock" size={18} />{pick(pc.crumb, locale)}
+      </a></li>
+      <li><a href={brandHref('/')}><I name="arrow" size={18} />{locale === 'fa' ? 'صفحهٔ ورود' : 'Entry'}</a></li>
+    </>
+  );
   const tools = (
     <>
-      <a className="sx-icon-btn sx-hide-sm" href={brandHref('/search')} aria-label={pick(n.search, locale)} title={`${pick(n.search, locale)} (/)`} aria-keyshortcuts="/ Control+K Meta+K">
-        <I name="search" />
-      </a>
+      {!entry && <a className="sx-icon-btn av-person" href={brandHref('/private')} aria-label={pick(pc.crumb,locale)} title={pick(pc.crumb,locale)}><I name="user" /></a>}
       {/* A real link to the same page in the other language, so both versions can be found and shared. */}
       <a className="sx-icon-btn sx-lang" href={pathFor(here, other)} hrefLang={other} title={pick(n.langLabel, locale)}>
         <span aria-hidden="true" lang={other}>{pick(n.lang, locale)}</span>
@@ -116,21 +125,27 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   );
 
   return (
-    <header className="sx-header">
+    <header className={entry ? 'sx-header av-top av-arrive' : 'sx-header av-top av-inner'}>
       <div className="sx-header-in">
-        <a className="sx-brand" href={brandHref('/')} aria-label={pick(n.home, locale)}>
+        <a className="sx-brand" href={brandHref(entry ? '/' : '/guest')} aria-label={pick(n.home, locale)}>
           <Mark />
           <Wordmark />
         </a>
         <nav className="sx-nav" aria-label={locale === 'fa' ? 'اصلی' : 'Main'}>
-          <ul>{links(false)}</ul>
+          <ul>{links()}</ul>
         </nav>
+        {!entry && <div className="av-crumb">
+          <a href={brandHref('/guest')}>ARCHVANTA</a> / {active ? label(active) : searching ? pick(n.search,locale) : pick(pc.crumb,locale)}
+        </div>}
+        {!entry && !searching && <form className="av-quick" role="search" aria-label={pick(n.search,locale)} action={brandHref('/search')}>
+          <I name="search" size={17} />
+          <input name="q" type="search" aria-label={pick(n.search,locale)} placeholder={locale === 'fa' ? 'جستجو در سایت…' : 'Search everything…'} />
+          <button type="submit" aria-label={pick(n.search,locale)}><I name="arrow" size={17} /></button>
+        </form>}
         <div className="sx-tools">
           {tools}
-          <UserMenu route={route.kind === 'editorial' ? route.route : { name: 'home', page: 1 }} />
-          <a className="sx-btn sx-btn--sm sx-contact-btn" href={brandHref('/contact')} aria-current={active === 'contact' ? 'page' : undefined}>
-            {pick(n.contact, locale)}
-          </a>
+          {!entry && <UserMenu route={route.kind === 'editorial' ? route.route : { name: 'home', page: 1 }} />}
+
           <button
             ref={opener}
             type="button"
@@ -140,13 +155,13 @@ export function SiteHeader({ route }: { route: AppRoute }) {
             aria-expanded={open}
             aria-label={pick(n.menu, locale)}
           >
-            <I name="menu" />
+            <I key={String(open)} name={open ? "close" : "menu"} />
           </button>
         </div>
       </div>
       <dialog ref={dialog} className="sx-drawer" onClose={() => setOpen(false)} aria-label={pick(n.menu, locale)}>
         <div className="sx-drawer-top">
-          <a className="sx-brand" href={brandHref('/')} aria-label={pick(n.home, locale)}>
+          <a className="sx-brand" href={brandHref('/guest')} aria-label={pick(n.home, locale)}>
             <Mark />
             <Wordmark />
           </a>
@@ -155,7 +170,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
           </button>
         </div>
         <nav aria-label={locale === 'fa' ? 'اصلی' : 'Main'}>
-          <ol>{links(true)}</ol>
+          <ol>{links()}</ol>
         </nav>
         <div className="sx-drawer-foot">
           <a className="sx-btn" href={`mailto:${person.email}`} dir="ltr">

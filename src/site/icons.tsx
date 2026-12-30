@@ -2,6 +2,14 @@
 import type { SVGProps } from 'react';
 
 const paths = {
+  grid: <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />,
+  list: <path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13" />,
+  heart: <path d="M12 21C9 18 2 14 2 8a5 5 0 0 1 10-1A5 5 0 0 1 22 8c0 6-7 10-10 13Z" />,
+  send: <path d="M2 9l20-7-7 20-4-9zM11 13L22 2" />,
+  check: <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7 12l3 3 7-7" />,
+  building: <path d="M2 21h20M5 21V6l9-3v18m0-12h5v12M9 9v1m0 4v1" />,
+  rack: <path d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1m-1 10h1" />,
+  news: <path d="M3 5h14v14H3zM17 9h4v8a2 2 0 0 1-2 2h-2M7 9h6m-6 5h4" />,
   arrow: <path d="M4 12h15M13 6l6 6-6 6" />,
   arrowUpRight: <path d="M7 17 17 7M8 7h9v9" />,
   plus: <path d="M12 5v14M5 12h14" />,
@@ -79,8 +87,8 @@ export function I({ name, size = 20, ...rest }: { name: IconName; size?: number 
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
       {...rest}

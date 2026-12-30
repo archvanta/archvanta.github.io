@@ -7,10 +7,10 @@ let active: Lenis | null = null;
 let syncLock: (() => void) | null = null;
 
 /** One scroll controller for the whole application, loaded only when motion is allowed. */
-export function useSmoothScroll() {
+export function useSmoothScroll(enabled = true) {
   const mode = useMotionMode();
   useLayoutEffect(() => {
-    if (mode !== 'full' || typeof ResizeObserver === 'undefined') return;
+    if (!enabled || mode !== 'full' || typeof ResizeObserver === 'undefined') return;
     let alive = true;
     let dispose: (() => void) | undefined;
     void import('@studio-freight/lenis').then(({ default: Lenis }) => {
@@ -45,7 +45,7 @@ export function useSmoothScroll() {
       };
     });
     return () => { alive = false; dispose?.(); };
-  }, [mode]);
+  }, [mode, enabled]);
 }
 
 /** Route restoration must cancel the previous page's momentum before recording its new position. */

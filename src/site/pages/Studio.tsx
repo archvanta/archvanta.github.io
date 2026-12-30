@@ -1,3 +1,4 @@
+import { RequestProject } from './Explore';
 import { useI18n } from '../../lib/i18n';
 import { useData } from '../../lib/dataContext';
 import { useAsync } from '../../lib/hooks';
@@ -254,7 +255,7 @@ export function ContactPage() {
       <div className="sx-wrap"><PageHead title={copy.page.contactTitle} body={copy.page.contactBody} /></div>
       <section className="sx-section sx-wrap" style={{ paddingBlockStart: 56 }}>
         <div className="sx-contact">
-          <p className="sx-lede sx-reveal">{pick(copy.cta.body, locale)}</p>
+          <div><p className="sx-lede sx-reveal">{pick(copy.cta.body, locale)}</p><div className="av av-contact"><RequestProject /></div></div>
           <ul className="sx-contact-list sx-reveal">
             {rows.map(([label, value, url, icon]) => (
               <li key={url}>
