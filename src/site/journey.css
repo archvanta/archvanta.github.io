@@ -1,0 +1,64 @@
+/* A normal document scroll, with one sticky drawing surface. */
+.av-top.av-arrive { background:#060a10;color:#fff;border-color:#1d2633;--sx-ink:#fff;--sx-bg:#060a10;--sx-line:#354457; }
+.av-journey {
+  --sx-bg:#060a10;--sx-ink:#fff;--sx-ink-2:#dce5ef;--sx-line-2:#78859a;
+  --screen:calc(100svh - var(--sx-header,64px));
+  position:relative;isolation:isolate;background:#060a10;color:white;
+}
+.av-stage { position:sticky;top:var(--sx-header,64px);height:var(--screen);overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 70% 55%,#142841,transparent 60%),#060a10; }
+.av-stage canvas,.av-stage picture,.av-stage picture img { position:absolute;inset:0;width:100%;height:100%; }
+.av-stage canvas { opacity:calc(1 - var(--av-corridor,0)); }
+.av-stage picture { opacity:var(--av-corridor,0); }
+.av-stage picture img { object-fit:cover;transform:scale(var(--av-depth,1)); }
+.av-stage picture::after { content:'';position:absolute;inset:0;background:linear-gradient(90deg,#03070bf7 0%,#03070bd9 34%,#06112122 76%),linear-gradient(0deg,#040b17aa,transparent); }
+[dir=rtl] .av-stage picture::after { transform:scaleX(-1); }
+.av-chapter {
+  position:relative;min-height:var(--screen);display:flex;align-items:center;
+  padding:36px 7%;scroll-margin-top:var(--sx-header,64px);
+}
+.av-first { margin-top:calc(-1 * var(--screen)); }
+.av-chapter>div { max-width:min(40vw,550px); }
+.av-first>div { opacity:var(--av-intro,1); }
+.av-first>div:focus-within { opacity:1; }
+.av-chapter h1,.av-chapter h2 { margin:14px 0 18px;line-height:1.06;font:540 clamp(38px,5.4vw,88px)/1.05 var(--sx-display);letter-spacing:-.055em;text-wrap:balance; }
+.av-journey:lang(fa) .av-chapter h2 { font:650 clamp(38px,4.3vw,64px)/1.5 var(--sx-fa);letter-spacing:0; }
+.av-journey:lang(fa) .av-chapter h1 { font-family:var(--sx-display);letter-spacing:-.055em;text-align:right; }
+.av-chapter p { color:#e0e7f0;font-size:clamp(16px,1.3vw,20px);max-width:41ch; }
+.av-chapter small { color:#c1cede;display:block;margin-top:16px; }
+.av-coordinates { display:flex;align-items:center;gap:10px;text-transform:uppercase;font:500 12px/1.65 var(--sx-mono);letter-spacing:.12em;color:#bbd4f0; }
+.av-coordinates:lang(fa) { font-family:var(--sx-fa);letter-spacing:normal;font-size:14px; }
+.av-coordinates::before { content:'';background:#ffb074;width:26px;height:2px; }
+.av-chapter .av-actions { margin-top:26px; }
+.av-chapter .av-btn { min-height:48px;padding-inline:18px; }
+.av-chapter .av-btn:not(.av-solid) { color:white;background:#101926;border-color:#63758a; }
+.av-chapter .av-btn:not(.av-solid):hover { background:#23354a; }
+.av-chapter .av-scroll { margin-top:clamp(24px,7vh,80px);display:inline-flex;align-items:center;gap:10px;color:#d3e1f3;min-height:44px;font-size:14px; }
+.av-journey .av-scroll svg { transform:rotate(90deg); }
+.av-end { background:linear-gradient(0deg,#050912ea,transparent); }
+.av-journey:not(.av-mounted) .av-stage { background:linear-gradient(90deg,#060a10 9%,#060a10b0 55%,#060a1066),url('/work-media/sized/v29-960.webp') center/cover; }
+@media(max-width:799px) {
+  .av-stage { background:radial-gradient(ellipse at 50% 26%,#182f4d,transparent 57%),#060a10; }
+  .av-stage picture::after { background:linear-gradient(0deg,#04070d 5%,#04070de8 41%,transparent 86%); }
+  .av-chapter { align-items:flex-end;padding:calc(var(--screen)*.47) 6vw 5svh; }
+  .av-chapter>div { max-width:100%; }
+  .av-chapter h1,.av-chapter h2 { font-size:clamp(31px,10vw,56px);margin:9px 0 12px; }
+  .av-chapter p { font-size:16px;line-height:1.65; }
+  .av-first { align-items:center;padding-top:calc(var(--screen)*.42);padding-bottom:12px; }
+  .av-chapter .av-actions { margin-top:16px;gap:8px; }
+  .av-chapter .av-btn { min-height:46px;padding-inline:11px;font-size:14px; }
+  .av-chapter small { margin-top:12px; }
+  .av-chapter .av-scroll { margin-top:10px; }
+  .av-journey:lang(fa) .av-chapter h2 { font-size:30px; }
+}
+@media(max-height:600px) {
+  .av-first { padding-top:14px;padding-bottom:12px;align-items:center; }
+  .av-first>div { max-width:450px;padding:12px;background:#060a10db;border-radius:15px; }
+  .av-first .av-scroll { display:none; }
+  .av-first .av-actions { margin-top:10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .av-journey .av-stage { position:relative;top:0; }
+  .av-journey .av-stage picture { display:none; }
+  .av-journey .av-chapter:not(.av-first) { min-height:auto;padding-block:64px; }
+  .av-journey .av-racks { background:linear-gradient(#03070bc9,#03070bf2),url('/images/data-hall/aisle-960.jpg') center/cover; }
+}

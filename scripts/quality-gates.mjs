@@ -98,6 +98,10 @@ for (const width of [360, 390, 768]) {
   await page.close();
 }
 const chromePath = process.env.PW_CHROMIUM_PATH || chromium.executablePath();
+if (process.env.GITHUB_EVENT_NAME === 'pull_request') {
+  const { captureReview } = await import('./capture-review.mjs');
+  await captureReview(browser, host, dist, out);
+}
 await browser.close();
 lines.push(`Screenshots: ${budgets.pages.length} pages × 360/390/768 px in quality-report/screens.`);
 

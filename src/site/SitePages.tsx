@@ -10,7 +10,6 @@ import { brandHref } from '../lib/unifiedRouter';
 import { pick } from './content';
 import { Arrow, PageHead } from './shared';
 import './site.css';
-import './explore.css';
 
 // The model viewer and global search keep their earlier implementation.
 export const LegacyBrandPages = preloadable(() => import('../brand/pages/BrandPages'));

@@ -13,7 +13,7 @@ html[data-site='brand']:lang(fa) { --sx-font:var(--sx-fa); }
 .av :where(h1,h2,h3,p,figure) { margin:0; }
 .av :where(h1,h2,h3) { font-family:inherit;line-height:1.23;font-weight:600;letter-spacing:-.035em; }
 .av h2,.av-row h1 { font-size:clamp(21px,2vw,26px); }
-.av h3 { font-size:16px;letter-spacing:-.02em; }
+.av h3,.av .av-caption h2 { font-size:16px;letter-spacing:-.02em; }
 .av p,.av small,.av-row>span,.av-crumb { color:var(--sx-ink-2); }
 .av p { line-height:1.75; }
 .av small { font-size:13px; }
@@ -72,18 +72,9 @@ html[data-site='brand']:lang(fa) { --sx-font:var(--sx-fa); }
   .av-inner .sx-nav ul:has(li:nth-child(7) [aria-current]) { --av-y:288px; }
   .av-inner~main,.av-inner~footer { margin-inline-start:var(--av-rail);min-width:0; }
 }
-.av-entry { min-height:calc(100svh - var(--sx-header));display:grid;grid-template-columns:1fr 1.15fr;padding:16px; }
-.av-intro { align-self:center;justify-self:center;width:min(84%,390px); }
-.av-intro h1 { font-size:clamp(30px,3vw,38px);margin-bottom:12px; }
-.av-intro p { margin-bottom:20px; }
-.av-intro .av-btn { width:100%;min-height:52px;margin-top:10px;font-size:16px; }
-.av-intro small { display:block;text-align:center;margin-top:16px; }
-.av-cover,.av-photo,.av-feature,.av-lead figure { overflow:hidden;position:relative;isolation:isolate; }
-.av-cover { border-radius:20px;display:flex;align-items:flex-end;padding:28px; }
-.av-cover img,.av-feature img,.av-photo img,.av-lead figure img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.16);z-index:-2; }
+.av-photo,.av-feature,.av-lead figure { overflow:hidden;position:relative;isolation:isolate; }
+.av-feature img,.av-photo img,.av-lead figure img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.16);z-index:-2; }
 .av-cover::before,.av-feature::before { content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 55%,#000d); }
-.av-cover span { color:#fff;font-size:14px;text-shadow:0 1px 4px #000; }
-.av-cover strong { display:block;font-size:20px; }
 .av-body,.av-home { padding:24px var(--av-pad) 54px;max-width:1500px;margin:auto; }
 .av-lead { display:grid;grid-template-columns:1fr 1.05fr;gap:4%;align-items:center;padding-block:12px 36px; }
 .av-lead h1 { font-weight:560;letter-spacing:-.055em;font-size:clamp(32px,4.3vw,72px);line-height:1.05;margin-block:16px;overflow-wrap:anywhere; }
@@ -157,11 +148,6 @@ html[data-site='brand']:lang(fa) { --sx-font:var(--sx-fa); }
   .av-quick { order:3;width:100%; }
   .av-quick button { min-height:42px; }
   .av-quick input,.av-search input { font-size:16px; }
-  .av-entry { display:flex;flex-direction:column;padding:12px 16px 30px;gap:clamp(22px,5vh,54px); }
-  .av-cover { order:-1;height:clamp(190px,37svh,360px);padding:17px; }
-  .av-intro { width:100%; }
-  .av-intro h1 { font-size:clamp(28px,8vw,36px); }
-  .av-intro p { margin-bottom:10px; }
   .av-body,.av-home { padding-top:15px; }
   .av-lead,.av-editorial { display:flex;flex-direction:column;gap:22px;align-items:stretch; }
   .av-lead { padding-block:2px 24px; }
@@ -182,7 +168,7 @@ html[data-site='brand']:lang(fa) { --sx-font:var(--sx-fa); }
   .av .av-filters button:focus-visible { outline-offset:-4px; }
   .av-list .av-photo { width:70px;height:76px; }
   .av-list .av-caption { padding:6px 9px; }
-  .av-list h3 { font-size:14px; }
+  .av .av-list .av-caption h2 { font-size:14px; }
   .av-request { padding:18px; }
 }
 @media(max-width:640px) { .av-grid { grid-template-columns:minmax(0,1fr);gap:16px; } }
@@ -201,3 +187,15 @@ html[data-site='brand']:lang(fa) { --sx-font:var(--sx-fa); }
 @media(prefers-reduced-motion:reduce) {
   .av *,.av-top *,.av-inner .sx-nav ul::before { transition:none!important;animation:none!important; }
 }
+
+@media(min-width:981px) {
+  html[lang] .av-top .sx-menu-btn { display:none; }
+  html[lang] .av-inner .sx-nav { display:block; }
+}
+html[lang] .av-arrive .sx-menu-btn { display:none; }
+.av-top .sx-drawer .sx-brand,.av-top .sx-header-in>.sx-brand { direction:ltr; }
+.av-top .sx-nav-live { animation:none; }
+.av .av-caption h2 { line-height:1.45; }
+.av .av-filters.sx-filter { background:transparent;border:0;box-shadow:none; }
+.av .av-filters.sx-filter button[aria-pressed=true] { background:var(--sx-ink);color:var(--sx-bg); }
+.av-journey .av-first h1 { font-family:var(--sx-display); }
