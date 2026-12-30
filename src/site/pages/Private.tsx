@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useI18n } from '../../lib/i18n';
+import { go } from '../../lib/router';
 import { brandHref } from '../../lib/unifiedRouter';
 import { pick, type L } from '../content';
 import { I } from '../icons';
@@ -43,7 +44,7 @@ export function useSignedUrls(api: PrivateBackend | null, paths: string[]) {
   return urls;
 }
 
-export default function PrivatePage() {
+export default function PrivatePage({ toHome = false }: { toHome?: boolean } = {}) {
   const { locale } = useI18n();
   const [state, setState] = useState<State>({ s: 'loading' });
   const [api, setApi] = useState<PrivateBackend | null>(null);
@@ -74,6 +75,10 @@ export default function PrivatePage() {
       alive = false;
     };
   }, [enter]);
+
+  useEffect(() => {
+    if (toHome && state.s === 'in' && state.access !== 'none') go(brandHref('/guest'), true);
+  }, [toHome, state]);
 
   const signOut = async () => {
     await api?.signOut().catch(() => undefined);

@@ -74,7 +74,9 @@
     }
     var root = w.document.documentElement;
     var fa = /^\/fa(\/|$)/.test(loc.pathname);
-    root.dataset.theme = store('signal-ai:theme') === 'light' ? 'light' : 'dark';
+    const savedTheme = store('signal-ai:theme');
+    root.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
+      ? savedTheme : (window.matchMedia?.('(prefers-color-scheme: light)')?.matches ? 'light' : 'dark');
     root.lang = fa ? 'fa' : 'en';
     root.dir = fa ? 'rtl' : 'ltr';
   } catch (e) {

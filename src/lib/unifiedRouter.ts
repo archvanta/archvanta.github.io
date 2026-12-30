@@ -3,6 +3,8 @@ import { getLinkLocale, pathFor } from "./paths";
 import type { Locale } from "./types";
 export type BrandPage =
   | "home"
+  | "guest"
+  | "studio"
   | "work"
   | "drawings"
   | "ventures"
@@ -89,7 +91,7 @@ export function appRoute(hash: string): AppRoute {
   if (head === "expertise" || head === "portfolio")
     return { kind: "brand", page: "about", params };
   if (head === "private") return { kind: "brand", page: "private", params };
-  if (["about", "contact", "search"].includes(head || ""))
+  if (["about", "contact", "search", "guest", "studio"].includes(head || ""))
     return { kind: "brand", page: head as BrandPage, slug, params };
   // Old root FRONTIER aliases (#/story/<day>/<id>, #/picks/weekly, …) still reach FRONTIER; anything else is not a page.
   const editorial = parseHash(hash);

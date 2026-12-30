@@ -3,6 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 
 const BRAND_ROUTES = [
   "/",
+  "/guest/",
+  "/studio/",
   "/work/",
   "/work/the-last-shadow-of-time/",
   "/work/two-level-facility/",
@@ -68,7 +70,7 @@ for (const locale of ["en", "fa"])
       });
 
 test("header navigation marks the current section and links every page", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/guest/");
   await expect(page.locator("html")).toHaveAttribute("data-site", "brand");
   const nav = page.getByRole("navigation", { name: "Main" }).first();
   for (const [name, url, heading] of [
@@ -82,8 +84,8 @@ test("header navigation marks the current section and links every page", async (
     await expect(page.locator("main h1")).toContainText(heading);
     await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("aria-current", "page");
   }
-  // Contact is the button at the end of the header, not a nav item
-  const contact = page.locator(".sx-header-in").getByRole("link", { name: "Contact", exact: true });
+  // Contact now uses the same rail as Work.
+  const contact = nav.getByRole("link", { name: "Contact", exact: true });
   await contact.click();
   await expect(page).toHaveURL(/\/contact\/$/);
   await expect(page.locator("main h1")).toContainText(/Contact|talk/i);
@@ -95,7 +97,7 @@ test("header navigation marks the current section and links every page", async (
 
 test("older links still land on the right pages, at their new addresses", async ({ page }) => {
   for (const [from, to, h1] of [
-    ["/#/", "/", /Architecture/],
+    ["/#/", "/", /ARCHVANTA/],
     ["/#/work", "/work/", /Work|Projects/],
     ["/#/work/the-last-shadow-of-time", "/work/the-last-shadow-of-time/", /The Last Shadow of Time/],
     ["/#/projects", "/work/", /Work|Projects/],
@@ -230,11 +232,11 @@ test("physical education faculty: Work card, labelled AI cover, drawings without
 });
 
 for (const locale of ["fa", "en"]) {
-  test(`home fits laptop screens without spilling sideways (${locale})`, async ({ page }) => {
+  test(`studio fits laptop screens without spilling sideways (${locale})`, async ({ page }) => {
     await prefs(page, locale, "dark");
     for (const [width, height] of [[1280, 720], [1366, 768], [1440, 900], [1536, 864], [1024, 683], [960, 640], [853, 512]]) {
       await page.setViewportSize({ width, height });
-      await page.goto("/");
+      await page.goto("/studio/");
       await page.waitForLoadState("networkidle");
       const r = await page.evaluate(() => {
         const vw = document.documentElement.clientWidth;
@@ -255,7 +257,7 @@ for (const locale of ["fa", "en"]) {
 
 test("big display lines stay in English on the Persian site", async ({ page }) => {
   await prefs(page, "fa", "dark");
-  await page.goto("/");
+  await page.goto("/studio/");
   const h1 = page.locator("main h1");
   await expect(h1).toHaveAttribute("lang", "en");
   await expect(h1).toHaveText("Architecture,drawnwith intent.");
@@ -359,7 +361,7 @@ test("theme toggle switches and persists", async ({ page }) => {
 
 test("mobile menu opens as a dialog, traps focus and closes back to its button", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/guest/");
   const opener = page.locator(".sx-menu-btn");
   await opener.click();
   const drawer = page.locator("dialog.sx-drawer");
@@ -385,9 +387,9 @@ test("about page offers the résumé PDF and describes data-center skills withou
   await expect(page.locator(".sx-capability img")).toHaveCount(0);
 });
 
-test("data-center projects lead the work index as redacted text with no drawings yet", async ({ page }) => {
+test("data-center projects lead the detailed work archive as redacted text with no drawings yet", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/work/");
+  await page.goto("/work/?view=archive");
   const group = page.getByTestId("work-dc");
   await expect(group).toBeVisible();
   await expect(group.getByTestId("work-card")).toHaveCount(6);
@@ -502,9 +504,9 @@ test("social and icon metadata point at the new brand files", async ({ page }) =
   await expect(page).toHaveTitle(/ARCHVANTA/);
 });
 
-test("home page leads with one headline, the four data hall views and the two featured projects", async ({ page }) => {
+test("studio overview leads with one headline, the four data hall views and the two featured projects", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/studio/");
   await expect(page.locator("main h1")).toHaveCount(1);
   // the headline the owner approved: three lines, the last word in the italic serif accent
   const h1 = page.locator("main h1");
@@ -537,7 +539,7 @@ test("home page leads with one headline, the four data hall views and the two fe
 
 test("data hall: Home opens the four views on Work, the viewer closes back, and Back restores Home", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/studio/");
   const dc = page.getByTestId("home-dc");
   await dc.scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => scrollY);
@@ -574,12 +576,12 @@ test("data hall: Home opens the four views on Work, the viewer closes back, and 
   await expect(viewer).toHaveCount(0);
   await expect(gallery.locator(".sx-hall-open")).toBeFocused();
   await page.goBack();
-  await expect(page).toHaveURL(/:\d+\/$/);
+  await expect(page).toHaveURL(/\/studio\/$/);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 40);
 });
 
-test("home shows a live strip of FRONTIER stories that open on FRONTIER", async ({ page }) => {
-  await page.goto("/");
+test("studio overview shows a live strip of FRONTIER stories that open on FRONTIER", async ({ page }) => {
+  await page.goto("/studio/");
   const strip = page.getByTestId("home-frontier");
   await expect(strip.getByRole("heading", { name: "Latest from FRONTIER" })).toBeVisible();
   const items = strip.locator(".sx-news-item");

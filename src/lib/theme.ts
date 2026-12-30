@@ -6,7 +6,7 @@ export type Theme = 'dark' | 'light';
 const STORAGE_KEY = 'signal-ai:theme';
 const THEME_COLOR: Record<Theme, string> = { dark: '#000000', light: '#ffffff' };
 /** ARCHVANTA portfolio routes paint warm paper / graphite instead of FRONTIER's black and white. */
-const BRAND_THEME_COLOR: Record<Theme, string> = { dark: '#0d0e11', light: '#ffffff' };
+const BRAND_THEME_COLOR: Record<Theme, string> = { dark: '#000000', light: '#ffffff' };
 
 /** Keeps the browser chrome colour in step with the theme and with which site (portfolio or FRONTIER) is showing. */
 export function syncThemeColor(theme: Theme = currentTheme()): void {
@@ -18,7 +18,9 @@ const listeners = new Set<() => void>();
 
 export function readStoredTheme(): Theme {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark';
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia?.('(prefers-color-scheme: light)')?.matches ? 'light' : 'dark';
   } catch {
     return 'dark';
   }
@@ -45,8 +47,17 @@ export function setTheme(theme: Theme): void {
 }
 
 /** Re-applies the stored theme (the inline script already did this before paint; this also syncs `theme-color`). */
+function followPreference() {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved !== 'light' && saved !== 'dark') apply(readStoredTheme());
+  } catch { /* Keep the current choice if storage is unavailable. */ }
+}
+
 export function initTheme(): void {
   apply(readStoredTheme());
+  const media = window.matchMedia?.('(prefers-color-scheme: light)');
+  media?.addEventListener?.('change', followPreference);
 }
 
 export function useTheme(): { theme: Theme; setTheme: (t: Theme) => void; toggle: () => void } {

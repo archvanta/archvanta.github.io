@@ -88,6 +88,10 @@ export function pageMeta(route: AppRoute, locale: Locale): PageMeta {
           author: { '@id': `${SITE_ORIGIN}/#person` },
         }),
       };
+    case 'guest':
+      return simple({ en: 'Home', fa: 'خانه' }, '/guest', DESCRIPTION);
+    case 'studio':
+      return simple({ en: 'Studio', fa: 'استودیو' }, '/studio', DESCRIPTION);
     case 'work':
     case 'projects':
       return simple(copy.nav.work, '/work', copy.page.workBody);

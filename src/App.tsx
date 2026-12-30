@@ -99,7 +99,7 @@ export function App({
             )}
           </Suspense>
         </main>
-        <SiteFooter />
+        {!(route.kind === "brand" && (route.page === "home" || route.page === "guest")) && <SiteFooter />}
         <AccountToast />
       </AccountProvider>
     </DataProvider>
