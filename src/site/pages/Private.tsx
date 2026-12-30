@@ -103,7 +103,7 @@ export default function PrivatePage({ toHome = false }: { toHome?: boolean } = {
         <p>{pick(pc.lede, locale)}</p>
         {state.s === 'out' && <a className="sx-link" href={brandHref('/guest')}>
           {locale === 'fa' ? 'ادامه به‌عنوان مهمان' : 'Continue as guest'} <Arrow />
-        </a>
+        </a>}
       </header>
 
       {state.s === 'loading' && <p className="sx-private-status" role="status">{pick(pc.loading, locale)}</p>}
