@@ -52,6 +52,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   const other = locale === 'en' ? 'fa' : 'en';
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const active = activeKey(route);
@@ -62,6 +63,13 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   const label = (k: Key) => k === 'home' ? (locale === 'fa' ? 'خانه' : 'Home') : pick(n[k],locale);
 
   useEffect(() => setOpen(false), [route]);
+  useEffect(() => {
+    if (entry) return;
+    const update = () => setScrolled(window.scrollY > 12);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [entry]);
   // Keyboard way into search, with nothing new on screen: "/" or Ctrl/⌘+K from any page.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -125,7 +133,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   );
 
   return (
-    <header className={entry ? 'sx-header av-top av-arrive' : 'sx-header av-top av-inner'}>
+    <header data-scrolled={!entry && scrolled ? "true" : undefined} className={entry ? 'sx-header av-top av-arrive' : 'sx-header av-top av-inner'}>
       <div className="sx-header-in">
         <a className="sx-brand" href={brandHref(entry ? '/' : '/guest')} aria-label={pick(n.home, locale)}>
           <Mark />
