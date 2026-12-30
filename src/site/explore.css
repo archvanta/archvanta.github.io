@@ -1,10 +1,10 @@
 /* The portfolio uses the existing theme and locale, including before hydration. */
 :root { --av-rail:224px; --av-pad:clamp(16px,3vw,48px); }
 :root[data-theme='dark'] {
-  --sx-bg:#000; --sx-bg-2:#0c0c0d; --sx-surface:#131314; --sx-line:#282829;
-  --sx-line-2:#444446; --sx-ink:#fafafa; --sx-ink-2:#c4c4c7; --sx-muted:#aaaab0; --sx-sheen:none;
+  --sx-bg:#0b1830; --sx-bg-2:#101f39; --sx-surface:#172946; --sx-line:#2e4565;
+  --sx-line-2:#627896; --sx-ink:#fafafa; --sx-ink-2:#c4c4c7; --sx-muted:#aaaab0; --sx-sheen:none;
 }
-:root[data-theme='light'] { --sx-bg-2:#f8f8f7; --sx-line:#e7e7e5; --sx-muted:#606165; }
+:root[data-theme='light'] { --sx-bg-2:#f4f8ff; --sx-line:#dce8f7; --sx-muted:#606165; }
 html[data-site='brand'] { --sx-font:var(--sx-display); --sx-gutter:var(--av-pad); }
 html[data-site='brand']:lang(fa) { --sx-font:var(--sx-fa); }
 .av,.av-top { font:400 15px/1.58 var(--sx-font);color:var(--sx-ink); }
@@ -227,11 +227,11 @@ html[lang] .av-arrive .sx-menu-btn { display:none; }
 
 /* Portfolio pages share the proportions and material colors of the architectural work. */
 .av-inner, .av-inner ~ main {
-  --av-material: #edeae4;
+  --av-material: #e6effb;
   --av-accent: #843c27;
 }
 :root[data-theme='dark'] :is(.av-inner,.av-inner ~ main) {
-  --av-material: #211c18;
+  --av-material: #1c3152;
   --av-accent: #ffb392;
 }
 .av-inner .sx-nav a[aria-current="page"] svg { color:var(--av-accent); }
