@@ -98,6 +98,52 @@ for (const width of [360, 390, 768]) {
   await page.close();
 }
 const chromePath = process.env.PW_CHROMIUM_PATH || chromium.executablePath();
+if (process.env.GITHUB_EVENT_NAME === 'pull_request') {
+  const routes = ['guest','work','drawings','about','ventures','contact','private'];
+  for (const [width, height, locale, colorScheme] of [[360,800,'fa','dark'], [390,844,'en','light'], [1440,900,'en','light'], [1440,900,'fa','dark']]) {
+    const page = await browser.newPage({ viewport: { width, height }, colorScheme, reducedMotion: 'reduce', hasTouch:width < 981 });
+    page.setDefaultTimeout(8000);
+    const prefix = locale === 'fa' ? '/fa/' : '/';
+    const snapshot = async (label) => {
+      await page.locator('main h1').first().waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(250);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (overflow > 1) fail(`Review: ${label} @${width}px overflows by ${overflow}px`);
+      await page.screenshot({ path:join(out, 'screens', `review-${width}-${locale}-${label}.png`) });
+    };
+    const activate = link => width < 981 ? link.tap() : link.click();
+    await page.goto(host + prefix, { waitUntil:'networkidle' });
+    await snapshot('entry');
+    for (const route of routes) {
+      const path = prefix + route + '/';
+      if (route === 'guest') {
+        await activate(page.locator('.av-intro a.av-solid'));
+      } else {
+        if (width < 981) await activate(page.locator('.sx-menu-btn'));
+        const nav = width < 981 ? '.sx-drawer' : '.sx-header-in .sx-nav';
+        await activate(page.locator(nav + ' nav a[href="' + path + '"], ' + nav + ' ul a[href="' + path + '"]').first());
+      }
+      await page.waitForURL(host + path);
+      if (route === 'guest') {
+        const hero = page.locator('.av-model img');
+        const loaded = await hero.evaluate(async image => {
+          await image.decode();
+          return image.currentSrc.endsWith('.webp') && getComputedStyle(image).objectFit === 'contain';
+        });
+        if (!loaded) fail('Home render unavailable or cropped');
+      }
+      await snapshot(route);
+      if (route === 'work') {
+        const project = prefix + 'work/the-last-shadow-of-time/';
+        await activate(page.locator('.av-feature a[href="' + project + '"]'));
+        await page.waitForURL(host + project);
+        await snapshot('project');
+      }
+    }
+    await page.close();
+  }
+}
 await browser.close();
 lines.push(`Screenshots: ${budgets.pages.length} pages × 360/390/768 px in quality-report/screens.`);
 

@@ -11,43 +11,6 @@ import { Arrow, ContactCta, PageHead, SecHead, useScrollReveal } from '../shared
 
 const t = (en: string, fa: string): L => ({ en, fa });
 
-/** A generic plan diagram of the method: existing grid, zones, clearances. It depicts no real project. */
-function CapabilityDiagram() {
-  const { locale } = useI18n();
-  return (
-    <svg viewBox="0 0 420 300" fill="none" stroke="currentColor" strokeWidth="1" role="img" aria-label={locale === 'fa' ? 'نمودار انتزاعی روش کار: شبکه، پهنه‌ها و فاصله‌های سرویس' : 'Abstract method diagram: grid, zones and clearances'}>
-      <defs>
-        <pattern id="sx-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" strokeWidth="0.6" opacity="0.45" />
-        </pattern>
-      </defs>
-      {[60, 160, 260, 360].map((x, i) => (
-        <g key={x}>
-          <line x1={x} y1="30" x2={x} y2="270" strokeDasharray="5 4" opacity="0.35" />
-          <circle cx={x} cy="18" r="10" />
-          <text x={x} y="22" textAnchor="middle" fontSize="10" fill="currentColor" stroke="none" fontFamily="monospace">{String.fromCharCode(65 + i)}</text>
-        </g>
-      ))}
-      {[70, 230].map((y, i) => (
-        <g key={y}>
-          <line x1="30" y1={y} x2="400" y2={y} strokeDasharray="5 4" opacity="0.35" />
-          <circle cx="16" cy={y} r="10" />
-          <text x="16" y={y + 4} textAnchor="middle" fontSize="10" fill="currentColor" stroke="none" fontFamily="monospace">{i + 1}</text>
-        </g>
-      ))}
-      <rect x="40" y="50" width="340" height="200" strokeWidth="2" />
-      {[60, 160, 260, 360].flatMap((x) => [70, 230].map((y) => <rect key={`${x}${y}`} x={x - 5} y={y - 5} width="10" height="10" fill="currentColor" />))}
-      <rect x="84" y="92" width="64" height="116" fill="url(#sx-hatch)" />
-      <rect x="196" y="92" width="64" height="116" fill="url(#sx-hatch)" />
-      <rect x="296" y="92" width="64" height="58" strokeDasharray="3 3" />
-      <rect x="148" y="92" width="48" height="116" stroke="var(--sx-accent)" strokeDasharray="4 3" />
-      <path d="M172 104v92M166 110l6-6 6 6M166 190l6 6 6-6" stroke="var(--sx-accent)" />
-      <path d="M296 196h64" strokeDasharray="2 3" />
-      <path d="M380 150h18M398 150l-6-4M398 150l-6 4" />
-    </svg>
-  );
-}
-
 export function AboutPage() {
   const { locale } = useI18n();
   useScrollReveal(locale);
@@ -60,16 +23,14 @@ export function AboutPage() {
   ];
   return (
     <>
-      <div className="sx-wrap">
-        <PageHead title={copy.page.aboutTitle} />
-      </div>
-      <section className="sx-section sx-wrap" style={{ paddingBlockStart: 56 }}>
+      <section className="sx-section sx-wrap av-biography">
         <div className="sx-about">
           <figure className="sx-portrait sx-reveal">
             <img src={person.portrait} alt={pick(person.name, locale)} width="791" height="798" decoding="async" />
             <figcaption><span>{pick(person.name, locale)}</span><span>{pick(person.city, locale)}</span></figcaption>
           </figure>
           <div className="sx-about-body sx-reveal">
+            <h1>{pick(copy.page.aboutTitle, locale)}</h1>
             <span className="sx-mono sx-fa-ok">{pick(person.role, locale)} · {pick(person.city, locale)}</span>
             <p className="sx-lede">{tr(prof.aboutLead, locale)}</p>
             {prof.about.map((para) => <p key={para}>{tr(para, locale)}</p>)}
@@ -88,8 +49,7 @@ export function AboutPage() {
 
       <section className="sx-section sx-wrap" aria-labelledby="sx-cap">
         <SecHead id="sx-cap" label={t('Capability', 'توانمندی')} title={t('Technical spaces: the method', 'فضاهای فنی: روش کار')} />
-        <div className="sx-capability sx-reveal">
-          <CapabilityDiagram />
+        <div className="sx-capability av-method sx-reveal">
           <div style={{ display: 'grid', gap: 20 }}>
             <p style={{ color: 'var(--sx-ink-2)' }}>
               {pick(t(
@@ -150,8 +110,11 @@ export function VenturesPage() {
   useScrollReveal(locale);
   return (
     <>
-      <div className="sx-wrap"><PageHead title={copy.page.venturesTitle} body={copy.ventures.intro} /></div>
-      <section className="sx-section sx-wrap" style={{ paddingBlockStart: 56 }}><VentureCards /></section>
+      <div className="sx-wrap av-ventures-head">
+        <PageHead title={copy.page.venturesTitle} body={copy.ventures.intro} />
+        <a className="sx-btn" href="#sx-models"><I name="layers" />{pick(t('3D objects', 'آبجکت‌های سه‌بعدی'), locale)} <Arrow /></a>
+      </div>
+      <section className="sx-section sx-wrap av-products"><VentureCards /></section>
       <section className="sx-section sx-wrap" aria-labelledby="sx-models">
         <SecHead id="sx-models" label={t('Lab', 'آزمایشگاه')} title={t('Interactive 3D objects', 'آبجکت‌های سه‌بعدی تعاملی')} />
         <ul className="sx-index">
@@ -252,10 +215,13 @@ export function ContactPage() {
   ];
   return (
     <>
-      <div className="sx-wrap"><PageHead title={copy.page.contactTitle} body={copy.page.contactBody} /></div>
-      <section className="sx-section sx-wrap" style={{ paddingBlockStart: 56 }}>
+      <section className="sx-section sx-wrap av-connect">
         <div className="sx-contact">
-          <div><p className="sx-lede sx-reveal">{pick(copy.cta.body, locale)}</p><div className="av av-contact"><RequestProject /></div></div>
+          <div className="av-contact-intro">
+            <PageHead title={copy.page.contactTitle} body={copy.page.contactBody} />
+            <div className="av av-contact"><RequestProject /></div>
+          </div>
+          <div><p className="sx-lede">{pick(copy.cta.body, locale)}</p>
           <ul className="sx-contact-list sx-reveal">
             {rows.map(([label, value, url, icon]) => (
               <li key={url}>
@@ -267,6 +233,7 @@ export function ContactPage() {
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </section>
     </>

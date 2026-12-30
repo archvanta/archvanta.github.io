@@ -83,11 +83,11 @@ function readStars(): string[] {
 }
 const rank = (p: PortfolioProject) => p.slug === featured ? 0 : p.slug === 'modular-data-centre' ? 1 : p.slug === faculty ? 2 : category(p) === 'urban' ? 3 : 4;
 
-export function Explore() {
+export function Explore({ savedOnly = false }: { savedOnly?: boolean }) {
   const t = useWords();
   const { locale } = useI18n();
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState(savedOnly ? 'saved' : 'all');
   const [list, setList] = useState(false);
   const [stars, setStars] = useState<string[] | null>(null);
   // The initial HTML is identical for all visitors. Read tab preferences only after hydration.
@@ -186,7 +186,7 @@ export function Welcome() {
   return <div className="av av-home">
     <section className="av-lead">
       <div>
-        <span className="av-label" dir="ltr">ARCHVANTA</span>
+        <span className="av-label">{t("Architecture practice · Tehran","فعالیت معماری · تهران")}</span>
         <h1>{t('Architecture and infrastructure','معماری و زیرساخت')}</h1>
         <p>{t('I’m MohammadAmin Sadeghi, an architectural designer in Tehran. ARCHVANTA brings together my design work, technical drawings and urban research.', 'من محمدامین صادقی، طراح معماری در تهران هستم. آرک‌ونتا مجموعه‌ای از پروژه‌های طراحی، نقشه‌های فنی و پژوهش‌های شهری من است.')}</p>
         <div className="av-actions">
@@ -194,11 +194,29 @@ export function Welcome() {
           <RequestProject />
         </div>
       </div>
-      <figure>
-        <img src={covers[1]} {...responsive(covers[1], SIZES.half)} alt="" fetchPriority="high" />
-        <figcaption><FeatureName /></figcaption>
+      <figure className="av-model">
+        <picture>
+          {import.meta.env.PROD && (
+            <source
+              type="image/webp"
+              srcSet="/images/architecture-model-680.webp 680w, /images/architecture-model-1180.webp 1180w, /images/architecture-model-1721.webp 1721w"
+              sizes="(max-width:980px) 94vw, (max-width:1500px) 48vw, 710px"
+            />
+          )}
+          <img
+            src="/images/architecture-model.png"
+            alt={t('Architectural rendering of a curved glass facade, vaulted roof and landscaped courtyard',
+              'رندر معماری با نمای شیشه‌ای منحنی، سقف قوسی و حیاط درخت‌کاری‌شده')}
+            fetchPriority="high" width={1721} height={914}
+          />
+        </picture>
       </figure>
     </section>
+    <nav className="av-shortcuts" aria-label={t('Studio resources','منابع استودیو')}>
+      <a href={brandHref('/drawings')}><I name="layers" />{t('Drawings','نقشه‌ها')} <I name="arrow" /></a>
+      <a href={brandHref('/ventures')}><I name="ink" />{t('Ventures','محصولات')} <I name="arrow" /></a>
+      <a href={brandHref('/work', { view: 'saved' })}><I name="heart" />{t('Saved work','آثار ذخیره‌شده')} <I name="arrow" /></a>
+    </nav>
     <div className="av-editorial">
       <div className="sx-reveal">
         <h2>{t('Fields of practice','زمینه‌های فعالیت')}</h2>

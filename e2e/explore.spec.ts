@@ -33,7 +33,16 @@ for (const [width, height] of [[360,800],[390,844],[1440,900]] as const) {
       if (width < 981) await page.locator('.sx-menu-btn').click();
       await page.locator(width < 981 ? '.sx-drawer' : '.sx-nav').getByRole('link',{name:'About',exact:true}).click();
       await expect(page).toHaveURL(/\/about\/$/);
-      await page.locator('.sx-lang').click();
+      await page.evaluate(() => window.scrollTo(0, 240));
+      await expect(page.locator('.av-inner')).toHaveAttribute('data-scrolled', 'true');
+      const language = page.locator('.sx-lang');
+      await language.click();
+      await expect(html).toHaveAttribute('dir','rtl');
+      await language.focus();
+      await expect(language).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(html).toHaveAttribute('dir','ltr');
+      await language.click();
       await expect(html).toHaveAttribute('dir','rtl');
       await page.locator('.sx-tools button[title]').first().click();
       const other = theme === 'light' ? 'dark' : 'light';
