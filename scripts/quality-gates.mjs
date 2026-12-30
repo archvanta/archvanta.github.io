@@ -98,6 +98,20 @@ for (const width of [360, 390, 768]) {
   await page.close();
 }
 const chromePath = process.env.PW_CHROMIUM_PATH || chromium.executablePath();
+if (process.env.GITHUB_EVENT_NAME === 'pull_request') {
+  const routes = ['/', '/guest/', '/work/', '/work/the-last-shadow-of-time/', '/about/', '/contact/'];
+  for (const [width, height, locale, colorScheme] of [[360,800,'fa','dark'], [390,844,'en','light'], [1440,900,'en','light']]) {
+    const page = await browser.newPage({ viewport: { width, height }, colorScheme, reducedMotion: 'reduce' });
+    for (const route of routes) {
+      await page.goto(host + (locale === 'fa' ? '/fa' : '') + route, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (overflow > 1) fail(`Review: ${route} @${width}px overflows by ${overflow}px`);
+      await page.screenshot({ path: join(out, 'screens', `review-${width}-${locale}-${route.replaceAll('/', '_')}.png`) });
+    }
+    await page.close();
+  }
+}
 await browser.close();
 lines.push(`Screenshots: ${budgets.pages.length} pages × 360/390/768 px in quality-report/screens.`);
 

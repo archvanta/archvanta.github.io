@@ -214,7 +214,6 @@ html[lang] .av-arrive .sx-menu-btn { display:none; }
 .av-cover { overflow:hidden;position:relative;isolation:isolate; }
 .av-cover { border-radius:20px;display:flex;align-items:flex-end;padding:28px; }
 .av-cover img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.16);z-index:-2; }
-.av-feature::before { content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 55%,#000d); }
 .av-cover::before { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 55%,#000d); }
 .av-cover span { color:#fff;font-size:14px;text-shadow:0 1px 4px #000; }
 .av-cover strong { display:block;font-size:20px; }
@@ -224,4 +223,43 @@ html[lang] .av-arrive .sx-menu-btn { display:none; }
   .av-intro { width:100%; }
   .av-intro h1 { font-size:clamp(28px,8vw,36px); }
   .av-intro p { margin-bottom:10px; }
+}
+
+/* Portfolio pages share the proportions and material colors of the architectural work. */
+.av-inner, .av-inner ~ main {
+  --av-material: #edeae4;
+  --av-accent: #843c27;
+}
+:root[data-theme='dark'] :is(.av-inner,.av-inner ~ main) {
+  --av-material: #211c18;
+  --av-accent: #ffb392;
+}
+.av-inner .sx-nav a[aria-current="page"] svg { color:var(--av-accent); }
+.av-inner .sx-nav ul::before { background:var(--av-material); }
+.av-home .av-lead {
+  gap:clamp(24px,4vw,68px);
+  padding-block:clamp(24px,4vw,64px);
+}
+.av-home .av-lead h1 { max-inline-size:12ch; overflow-wrap:normal; text-wrap:balance; }
+.av-home:lang(fa) .av-lead h1 { max-inline-size:14ch; }
+.av-home .av-lead figure { border-radius:3px; background:var(--av-material); }
+.av-home .av-lead img { transform:none; }
+.av-home .av-lead figcaption { border-radius:2px; }
+.av-home .av-editorial { padding-block-start:32px; }
+.av-home .av-editorial a:not(.av-author)>svg:first-child { color:var(--av-accent); }
+.av-dashboard .av-feature { border-radius:4px; border:1px solid var(--sx-line); }
+.av-dashboard .av-photo { border-radius:3px; }
+.av-inner ~ main .sx-page-head { border-block-end:1px solid var(--sx-line); }
+.av-inner ~ main .sx-page-head h1 { text-wrap:balance; }
+.av-inner ~ main .sx-proj-hero h1 { text-wrap:balance; }
+.av-inner ~ main .sx-facts { border-block-start:2px solid var(--av-accent); }
+.av-inner ~ main .sx-gallery img { object-fit:contain; background:var(--av-material); }
+@media (max-width:760px) {
+  .av-home .av-lead h1 { max-inline-size:16ch; }
+  .av-home .av-lead figure { aspect-ratio:4 / 3; }
+  .av-inner .sx-tools .sx-icon-btn { width:44px;min-width:44px;min-height:44px; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .av-inner ~ main .sx-gallery button { transition:background-color .18s ease; }
+  .av-inner ~ main .sx-gallery button:hover { background:var(--av-material); }
 }

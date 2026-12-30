@@ -186,7 +186,7 @@ export function Welcome() {
   return <div className="av av-home">
     <section className="av-lead">
       <div>
-        <span className="av-label" dir="ltr">ARCHVANTA</span>
+        <span className="av-label">{t("Architecture practice · Tehran","فعالیت معماری · تهران")}</span>
         <h1>{t('Architecture and infrastructure','معماری و زیرساخت')}</h1>
         <p>{t('I’m MohammadAmin Sadeghi, an architectural designer in Tehran. ARCHVANTA brings together my design work, technical drawings and urban research.', 'من محمدامین صادقی، طراح معماری در تهران هستم. آرک‌ونتا مجموعه‌ای از پروژه‌های طراحی، نقشه‌های فنی و پژوهش‌های شهری من است.')}</p>
         <div className="av-actions">

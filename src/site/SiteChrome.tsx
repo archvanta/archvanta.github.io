@@ -190,7 +190,7 @@ export function SiteFooter() {
       <div className="sx-wrap">
         <div className="sx-footer-top">
           <div className="sx-footer-about">
-            <a className="sx-brand" href={brandHref('/')} aria-label={pick(copy.nav.home, locale)}>
+            <a className="sx-brand" href={brandHref('/guest')} aria-label={pick(copy.nav.home, locale)}>
               <Mark />
               <Wordmark />
             </a>
