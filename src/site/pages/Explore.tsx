@@ -83,11 +83,11 @@ function readStars(): string[] {
 }
 const rank = (p: PortfolioProject) => p.slug === featured ? 0 : p.slug === 'modular-data-centre' ? 1 : p.slug === faculty ? 2 : category(p) === 'urban' ? 3 : 4;
 
-export function Explore() {
+export function Explore({ savedOnly = false }: { savedOnly?: boolean }) {
   const t = useWords();
   const { locale } = useI18n();
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState(savedOnly ? 'saved' : 'all');
   const [list, setList] = useState(false);
   const [stars, setStars] = useState<string[] | null>(null);
   // The initial HTML is identical for all visitors. Read tab preferences only after hydration.
@@ -196,9 +196,16 @@ export function Welcome() {
       </div>
       <figure>
         <img src={covers[1]} {...responsive(covers[1], SIZES.half)} alt="" fetchPriority="high" />
-        <figcaption><FeatureName /></figcaption>
+        <figcaption>
+          <a href={brandHref('/work/' + featured)}><FeatureName /> <I name="arrowUpRight" /></a>
+        </figcaption>
       </figure>
     </section>
+    <nav className="av-shortcuts" aria-label={t('Studio resources','منابع استودیو')}>
+      <a href={brandHref('/drawings')}><I name="layers" />{t('Drawings','نقشه‌ها')} <I name="arrow" /></a>
+      <a href={brandHref('/ventures')}><I name="ink" />{t('Ventures','محصولات')} <I name="arrow" /></a>
+      <a href={brandHref('/work', { view: 'saved' })}><I name="heart" />{t('Saved work','آثار ذخیره‌شده')} <I name="arrow" /></a>
+    </nav>
     <div className="av-editorial">
       <div className="sx-reveal">
         <h2>{t('Fields of practice','زمینه‌های فعالیت')}</h2>

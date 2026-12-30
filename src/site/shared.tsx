@@ -59,7 +59,7 @@ export function PageHead({ crumb, title, body }: { crumb?: L; title: L; body?: L
   return (
     <header className="sx-page-head">
       <nav className="sx-crumbs sx-mono sx-fa-ok" aria-label={locale === 'fa' ? 'مسیر' : 'Breadcrumb'}>
-        <a href={brandHref('/')}>ARCHVANTA</a>
+        <a href={brandHref('/guest')}>ARCHVANTA</a>
         <span aria-hidden="true">/</span>
         <span>{pick(crumb ?? title, locale)}</span>
       </nav>

@@ -106,6 +106,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
           {item.key === 'frontier' && <span className="sx-nav-live" aria-hidden="true" />}
         </a>
       </li>)}
+      <li className="av-saved-mobile"><a href={brandHref('/work', {view:'saved'})}><I name="heart" size={18} />{locale === 'fa' ? 'آثار ذخیره‌شده' : 'Saved work'}</a></li>
       <li><a href={brandHref('/private')} aria-current={route.kind === 'brand' && route.page === 'private' ? 'page' : undefined}>
         <I name="lock" size={18} />{pick(pc.crumb, locale)}
       </a></li>
@@ -115,11 +116,15 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   const tools = (
     <>
       {!entry && <a className="sx-icon-btn av-person" href={brandHref('/private')} aria-label={pick(pc.crumb,locale)} title={pick(pc.crumb,locale)}><I name="user" /></a>}
+      {!entry && <a className="sx-icon-btn av-saved-link" href={brandHref('/work',{ view: 'saved' })} aria-label={locale === 'fa' ? 'آثار ذخیره‌شده' : 'Saved work'}><I name="heart" /></a>}
       {/* A real link to the same page in the other language, so both versions can be found and shared. */}
+      <span className="av-languages" dir="ltr">
+      {!entry && <span className="av-current-language" lang={locale}>{locale === 'fa' ? 'فا' : 'EN'}</span>}
       <a className="sx-icon-btn sx-lang" href={pathFor(here, other)} hrefLang={other} title={pick(n.langLabel, locale)}>
         <span aria-hidden="true" lang={other}>{pick(n.lang, locale)}</span>
         <span className="sx-visually-hidden">{pick(n.langLabel, locale)}</span>
       </a>
+      </span>
       <button
         type="button"
         className="sx-icon-btn"
