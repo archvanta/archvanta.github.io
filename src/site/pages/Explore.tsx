@@ -1,5 +1,3 @@
-import { mountJourney } from '../journey';
-import { hallFallback, hallSrcSet } from '../dataHall';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useI18n } from '../../lib/i18n';
 import { brandHref } from '../../lib/unifiedRouter';
@@ -24,59 +22,17 @@ function FeatureName() {
 
 export function Entry() {
   const t = useWords();
-  const { locale } = useI18n();
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (ref.current) return mountJourney(ref.current);
-  }, [locale]);
-  return <div className="av av-journey" ref={ref}>
-    <div className="av-stage" aria-hidden="true">
-      <canvas />
-      <picture>
-        <source type="image/webp" srcSet={hallSrcSet('aisle')} sizes="100vw" />
-        <img src={hallFallback('aisle')} alt="" loading="lazy" fetchPriority="low" />
-      </picture>
+  return <div className="av av-entry">
+    <div className="av-intro">
+      <h1>{t('Explore ARCHVANTA', 'کاوش در آرک‌ونتا')}</h1>
+      <p>{t('Architecture, data center design and urban studies.', 'معماری، طراحی دیتاسنتر و مطالعات شهری.')}</p>
+      <a className="av-btn av-solid" href={brandHref('/guest')}>{t('Continue as guest','ادامه به‌عنوان مهمان')} <I name="arrow" /></a>
+      <a className="av-btn" href={brandHref('/private',{ next:'home' })}><I name="lock" />{t('Sign in','ورود')}</a>
     </div>
-    <section className="av-chapter av-first">
-      <div>
-        <span className="av-coordinates">{t('Architecture  /  Infrastructure','معماری  /  زیرساخت')}</span>
-        <h1 dir="ltr">ARCHVANTA</h1>
-        <p>{t('Architecture, data centers and urban research by MohammadAmin Sadeghi.', 'معماری، دیتاسنتر و پژوهش شهری از محمدامین صادقی.')}</p>
-        <div className="av-actions">
-          <a className="av-btn av-solid" href={brandHref('/guest')}>{t('Continue as guest','ادامه به‌عنوان مهمان')} <I name="arrow" /></a>
-          <a className="av-btn" href={brandHref('/private',{ next:'home' })}><I name="lock" />{t('Sign in','ورود')}</a>
-        </div>
-        <small>{t('Sign in with an invitation to see private work.', 'برای دیدن آثار خصوصی با دعوت‌نامه وارد شوید.')}</small>
-        <a href="#av-form" className="av-scroll">{t('Scroll to explore','کاوش با پیمایش')} <I name="arrow" size={16} /></a>
-      </div>
-    </section>
-    <section className="av-chapter" id="av-form">
-      <div>
-        <span className="av-coordinates">{t('01  /  Architecture','۰۱  /  معماری')}</span>
-        <h2>{t('From line to volume','از خط تا حجم')}</h2>
-        <p>{t('In a museum or a faculty building, the section shows how light reaches a room and how people move between floors. I use drawings and models to study both.', 'در طراحی موزه یا دانشکده، مقطع نشان می‌دهد نور چطور به اتاق می‌رسد و آدم‌ها چطور میان طبقات حرکت می‌کنند. برای بررسی هر دو از نقشه و مدل استفاده می‌کنم.')}</p>
-        <small>{t('Conceptual massing study','مطالعهٔ مفهومی حجم')}</small>
-      </div>
-    </section>
-    <section className="av-chapter av-racks">
-      <div>
-        <span className="av-coordinates">{t('02  /  Data centers','۰۲  /  دیتاسنتر')}</span>
-        <h2>{t('Inside the aisle','میان دو ردیف رک')}</h2>
-        <p>{t('The space between racks has to carry air and leave room for maintenance. My data center work brings rack layouts, cooling and service routes together in BIM.', 'فاصلهٔ میان رک‌ها باید هم مسیر هوا را باز نگه دارد و هم فضای تعمیرات را فراهم کند. در طراحی دیتاسنتر، چیدمان رک‌ها، سرمایش و مسیرهای سرویس را در مدل BIM هماهنگ می‌کنم.')}</p>
-        <small>{t('AI concept image · No client installation shown','تصویر مفهومی هوش مصنوعی · بدون نمایش تأسیسات کارفرما')}</small>
-      </div>
-    </section>
-    <section className="av-chapter av-end">
-      <div>
-        <span className="av-coordinates">{t('03  /  FRONTIER','۰۳  /  FRONTIER')}</span>
-        <h2>{t('Beyond the building','فراتر از ساختمان')}</h2>
-        <p>{t('FRONTIER follows the technology inside these buildings, with news about artificial intelligence and data centers in English and Persian.', 'فرانتیر به فناوری درون این ساختمان‌ها می‌پردازد و خبرهای هوش مصنوعی و دیتاسنتر را به فارسی و انگلیسی دنبال می‌کند.')}</p>
-        <div className="av-actions">
-          <a className="av-btn av-solid" href={brandHref('/guest')}>{t('Enter Home','ورود به خانه')} <I name="arrow" /></a>
-          <a className="av-btn" href="/frontier/">FRONTIER <I name="arrowUpRight" /></a>
-        </div>
-      </div>
-    </section>
+    <a className="av-cover" href={brandHref('/work/' + featured)}>
+      <img src={covers[0]} {...responsive(covers[0], SIZES.half)} fetchPriority="high" alt="" />
+      <span>{t('Featured project','پروژهٔ منتخب')}<strong><FeatureName /></strong></span>
+    </a>
   </div>;
 }
 
