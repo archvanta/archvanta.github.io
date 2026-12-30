@@ -337,14 +337,14 @@ export function DrawingsPage({ params }: { params: URLSearchParams }) {
   const initial = params.get('sheet') ?? undefined;
   return (
     <>
-      <section className="sx-section sx-wrap av-drawing-library">
+      <div className="sx-wrap">
         <PageHead title={copy.page.drawingsTitle} body={copy.drawings.intro} />
+      </div>
+      <section className="sx-section sx-wrap" style={{ paddingBlockStart: 40 }}>
         <div className="sx-filter" role="group" aria-label={locale === 'fa' ? 'پروژه' : 'Project'}>
           <button type="button" aria-pressed={proj === null} onClick={() => setProj(null)}>{pick(copy.page.filterAll, locale)} · {formatNum(all.length, locale)}</button>
           {byProject.map((p) => (
-            <button key={p.slug} type="button" aria-pressed={proj === p.slug} onClick={() => setProj(p.slug)}>
-              {tr(p.title, locale)} · {formatNum(all.filter(sheet => sheet.project === p.slug).length, locale)}
-            </button>
+            <button key={p.slug} type="button" aria-pressed={proj === p.slug} onClick={() => setProj(p.slug)}>{tr(p.title, locale)}</button>
           ))}
         </div>
         <PlanViewer

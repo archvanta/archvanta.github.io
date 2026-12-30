@@ -28,7 +28,7 @@ export default function SitePages({ route }: { route: BrandRoute }) {
       break;
     case 'work':
     case 'projects':
-      if (!['data-hall', 'archive'].includes(route.params.get('view') ?? '')) return <Explore key={route.params.get('view')} savedOnly={route.params.get('view') === 'saved'} />;
+      if (!['data-hall', 'archive'].includes(route.params.get('view') ?? '')) return <Explore />;
       body = <WorkPage params={route.params} />;
       break;
     case 'project':

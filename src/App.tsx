@@ -6,8 +6,6 @@ import {
   useRef,
 } from "react";
 import { SiteHeader, SiteFooter } from "./site/SiteChrome";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/vazirmatn";
 import "./site/site.css";
 import "./site/redesign.css";
 import './site/frontier-look.css';

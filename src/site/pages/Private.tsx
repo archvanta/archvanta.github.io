@@ -91,19 +91,16 @@ export default function PrivatePage({ toHome = false }: { toHome?: boolean } = {
   }, [api, state]);
 
   return (
-    <div className="sx-wrap sx-private" data-access={state.s} data-testid="private-page">
+    <div className="sx-wrap sx-private" data-testid="private-page">
       <header className="sx-page-head sx-private-head">
         <nav className="sx-crumbs sx-mono sx-fa-ok" aria-label={locale === 'fa' ? 'مسیر' : 'Breadcrumb'}>
-          <a href={brandHref('/guest')}>ARCHVANTA</a>
+          <a href={brandHref('/')}>ARCHVANTA</a>
           <span aria-hidden="true">/</span>
           <span>{pick(pc.crumb, locale)}</span>
         </nav>
         <span className="sx-private-kicker sx-mono sx-fa-ok"><I name="lock" size={14} /> {pick(pc.kicker, locale)}</span>
         <h1>{pick(pc.title, locale)}</h1>
         <p>{pick(pc.lede, locale)}</p>
-        {state.s === 'out' && <a className="sx-link" href={brandHref('/guest')}>
-          {locale === 'fa' ? 'ادامه به‌عنوان مهمان' : 'Continue as guest'} <Arrow />
-        </a>}
       </header>
 
       {state.s === 'loading' && <p className="sx-private-status" role="status">{pick(pc.loading, locale)}</p>}

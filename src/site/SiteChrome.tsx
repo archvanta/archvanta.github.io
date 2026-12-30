@@ -52,7 +52,6 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   const other = locale === 'en' ? 'fa' : 'en';
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const active = activeKey(route);
@@ -63,13 +62,6 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   const label = (k: Key) => k === 'home' ? (locale === 'fa' ? 'خانه' : 'Home') : pick(n[k],locale);
 
   useEffect(() => setOpen(false), [route]);
-  useEffect(() => {
-    if (entry) return;
-    const update = () => setScrolled(window.scrollY > 12);
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, [entry]);
   // Keyboard way into search, with nothing new on screen: "/" or Ctrl/⌘+K from any page.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -106,7 +98,6 @@ export function SiteHeader({ route }: { route: AppRoute }) {
           {item.key === 'frontier' && <span className="sx-nav-live" aria-hidden="true" />}
         </a>
       </li>)}
-      <li className="av-saved-mobile"><a href={brandHref('/work', {view:'saved'})}><I name="heart" size={18} />{locale === 'fa' ? 'آثار ذخیره‌شده' : 'Saved work'}</a></li>
       <li><a href={brandHref('/private')} aria-current={route.kind === 'brand' && route.page === 'private' ? 'page' : undefined}>
         <I name="lock" size={18} />{pick(pc.crumb, locale)}
       </a></li>
@@ -116,15 +107,11 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   const tools = (
     <>
       {!entry && <a className="sx-icon-btn av-person" href={brandHref('/private')} aria-label={pick(pc.crumb,locale)} title={pick(pc.crumb,locale)}><I name="user" /></a>}
-      {!entry && <a className="sx-icon-btn av-saved-link" href={brandHref('/work',{ view: 'saved' })} aria-label={locale === 'fa' ? 'آثار ذخیره‌شده' : 'Saved work'}><I name="heart" /></a>}
       {/* A real link to the same page in the other language, so both versions can be found and shared. */}
-      <span className="av-languages" dir="ltr">
-      {!entry && <span className="av-current-language" lang={locale}>{locale === 'fa' ? 'فا' : 'EN'}</span>}
       <a className="sx-icon-btn sx-lang" href={pathFor(here, other)} hrefLang={other} title={pick(n.langLabel, locale)}>
         <span aria-hidden="true" lang={other}>{pick(n.lang, locale)}</span>
         <span className="sx-visually-hidden">{pick(n.langLabel, locale)}</span>
       </a>
-      </span>
       <button
         type="button"
         className="sx-icon-btn"
@@ -138,7 +125,7 @@ export function SiteHeader({ route }: { route: AppRoute }) {
   );
 
   return (
-    <header data-scrolled={!entry && scrolled ? "true" : undefined} className={entry ? 'sx-header av-top av-arrive' : 'sx-header av-top av-inner'}>
+    <header className={entry ? 'sx-header av-top av-arrive' : 'sx-header av-top av-inner'}>
       <div className="sx-header-in">
         <a className="sx-brand" href={brandHref(entry ? '/' : '/guest')} aria-label={pick(n.home, locale)}>
           <Mark />
@@ -203,7 +190,7 @@ export function SiteFooter() {
       <div className="sx-wrap">
         <div className="sx-footer-top">
           <div className="sx-footer-about">
-            <a className="sx-brand" href={brandHref('/guest')} aria-label={pick(copy.nav.home, locale)}>
+            <a className="sx-brand" href={brandHref('/')} aria-label={pick(copy.nav.home, locale)}>
               <Mark />
               <Wordmark />
             </a>
