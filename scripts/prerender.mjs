@@ -56,6 +56,27 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
 const browser = await chromium.launch(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {});
+// Use the existing build browser to encode responsive copies of the white studio render.
+const modelPage = await browser.newPage();
+const model = readFileSync(join(dist, 'images', 'architecture-model.png'));
+const copies = await modelPage.evaluate(async (src) => {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  return [680, 1180, 1721].map(width => {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = Math.round(width * image.height / image.width);
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(image, 0, 0, width, canvas.height);
+    return { width, data:canvas.toDataURL('image/webp', 0.9).split(',')[1] };
+  });
+}, 'data:image/png;base64,' + model.toString('base64'));
+for (const { width, data } of copies) {
+  writeFileSync(join(dist, 'images', `architecture-model-${width}.webp`), Buffer.from(data, 'base64'));
+}
+await modelPage.close();
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'en-US' });
 // Every page is rendered as a first-time visitor sees it: no stored language or theme (like a crawler).
 await context.addInitScript(() => localStorage.clear());

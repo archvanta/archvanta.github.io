@@ -125,6 +125,14 @@ if (process.env.GITHUB_EVENT_NAME === 'pull_request') {
         await activate(page.locator(nav + ' nav a[href="' + path + '"], ' + nav + ' ul a[href="' + path + '"]').first());
       }
       await page.waitForURL(host + path);
+      if (route === 'guest') {
+        const hero = page.locator('.av-model img');
+        const loaded = await hero.evaluate(async image => {
+          await image.decode();
+          return image.currentSrc.endsWith('.webp') && getComputedStyle(image).objectFit === 'contain';
+        });
+        if (!loaded) fail('Home render unavailable or cropped');
+      }
       await snapshot(route);
       if (route === 'work') {
         const project = prefix + 'work/the-last-shadow-of-time/';

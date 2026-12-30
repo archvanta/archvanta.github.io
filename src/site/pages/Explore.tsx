@@ -194,11 +194,22 @@ export function Welcome() {
           <RequestProject />
         </div>
       </div>
-      <figure>
-        <img src={covers[1]} {...responsive(covers[1], SIZES.half)} alt="" fetchPriority="high" />
-        <figcaption>
-          <a href={brandHref('/work/' + featured)}><FeatureName /> <I name="arrowUpRight" /></a>
-        </figcaption>
+      <figure className="av-model">
+        <picture>
+          {import.meta.env.PROD && (
+            <source
+              type="image/webp"
+              srcSet="/images/architecture-model-680.webp 680w, /images/architecture-model-1180.webp 1180w, /images/architecture-model-1721.webp 1721w"
+              sizes="(max-width:980px) 94vw, (max-width:1500px) 48vw, 710px"
+            />
+          )}
+          <img
+            src="/images/architecture-model.png"
+            alt={t('Architectural rendering of a curved glass facade, vaulted roof and landscaped courtyard',
+              'رندر معماری با نمای شیشه‌ای منحنی، سقف قوسی و حیاط درخت‌کاری‌شده')}
+            fetchPriority="high" width={1721} height={914}
+          />
+        </picture>
       </figure>
     </section>
     <nav className="av-shortcuts" aria-label={t('Studio resources','منابع استودیو')}>

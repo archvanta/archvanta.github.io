@@ -245,7 +245,6 @@ html[lang] .av-arrive .sx-menu-btn { display:none; }
 .av-home:lang(fa) .av-lead h1 { max-inline-size:14ch; }
 .av-home .av-lead figure { border-radius:3px; background:var(--av-material); }
 .av-home .av-lead img { transform:none; }
-.av-home .av-lead figcaption { border-radius:2px; }
 .av-home .av-editorial { padding-block-start:32px; }
 .av-home .av-editorial a:not(.av-author)>svg:first-child { color:var(--av-accent); }
 .av-dashboard .av-feature { border-radius:4px; border:1px solid var(--sx-line); }
@@ -389,9 +388,6 @@ html[data-site='brand'] :is(.av-top,.av,.av-inner ~ main):lang(fa) {
 }
 .av-home .av-lead h1 { font-size:clamp(32px,4.4vw,70px); }
 .av-home .av-lead figure { border-radius:16px; }
-.av-home .av-lead figure img { transform:scale(1.12); }
-.av-home .av-lead figcaption { padding:0;border-radius:10px; }
-.av-home .av-lead figcaption a { display:flex;align-items:center;gap:12px;padding:12px;min-height:44px; }
 .av-home .av-label::before,.av-dashboard .av-feature>span::before {
   background:var(--av-frontier-active);
 }
@@ -492,3 +488,14 @@ html[lang=fa] .av-inner ~ main .sx-page-head h1,html[lang=fa] .av-biography h1 {
 @keyframes av-drawer-in { from { opacity:0;transform:translateY(-8px); } }
 
 .av-inner .sx-nav .av-saved-mobile { display:none; }
+
+.av-home .av-lead .av-model {
+  background:#fff;
+  margin:0;
+  min-height:0;
+  aspect-ratio:1721/914;
+  width:100%;
+  align-self:center;
+}
+.av-model picture { display:block; }
+.av-home .av-model img { object-fit:contain;transform:none;z-index:auto; }
